@@ -2,414 +2,901 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DuoClone 1–11 — Учись играя</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Котик Учит — Аккаунт и Облако</title>
+<script src="https://js.puter.com/v2/"></script>
 <style>
+  :root{
+    --green:#58cc02; --green-dark:#46a302;
+    --blue:#1cb0f6; --blue-dark:#1493d0;
+    --red:#ff4b4b; --yellow:#ffc800; --purple:#ce82ff;
+    --bg:#fff; --soft:#f7f7f7; --border:#e5e5e5;
+    --text:#3c3c3c; --muted:#9b9b9b;
+  }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f7f7;color:#3c3c3c;display:flex;justify-content:center;min-height:100vh}
-  #app{width:100%;max-width:560px;background:#fff;min-height:100vh;display:flex;flex-direction:column}
-  .content{padding:20px;flex:1;display:flex;flex-direction:column}
-  .btn{padding:14px 20px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;background:#58cc02;color:#fff;box-shadow:0 4px 0 #46a302;transition:all .1s}
-  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #46a302}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.secondary{background:#fff;color:#3c3c3c;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5}
-  .btn.secondary:active{box-shadow:0 2px 0 #e5e5e5}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#eef3f8;color:var(--text);
+    display:flex;justify-content:center;
+  }
+  #app{
+    width:100%;max-width:560px;background:var(--bg);
+    height:100vh;height:100dvh;
+    display:flex;flex-direction:column;overflow:hidden;position:relative;
+  }
+
+  @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.88)}70%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(88,204,2,.55)}100%{box-shadow:0 0 0 14px rgba(88,204,2,0)}}
+  @keyframes floatXp{0%{opacity:0;transform:translateY(10px) scale(.7)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-55px) scale(1)}}
+  @keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+  @keyframes catFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes tailWag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+  @keyframes earTwitch{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-9deg)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .anim-slide{animation:slideUp .26s cubic-bezier(.2,.8,.2,1) both}
+  .anim-pop{animation:popIn .28s cubic-bezier(.2,.8,.2,1) both}
+
+  .scroll-area{
+    flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:14px 16px 20px;
+  }
+  .bottom-bar{
+    flex-shrink:0;background:#fff;border-top:2px solid #f0f0f0;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;z-index:30;
+  }
+  .btn{
+    padding:13px 18px;border:none;border-radius:14px;font-size:16px;font-weight:800;
+    cursor:pointer;background:var(--green);color:#fff;
+    box-shadow:0 4px 0 var(--green-dark);
+    transition:transform .12s,box-shadow .12s,opacity .2s;user-select:none;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
   .btn.block{width:100%;display:block}
-  .home-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-  .home-greeting{font-size:20px;font-weight:700}
-  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px 16px}
-  .stat-card{background:#f7f7f7;border-radius:14px;padding:12px;text-align:center}
-  .stat-icon{font-size:22px}
-  .stat-value{font-weight:700;font-size:18px;margin-top:4px}
-  .stat-label{font-size:11px;color:#afafaf;margin-top:2px}
-  .progress-outer{height:12px;background:#e5e5e5;border-radius:8px;overflow:hidden}
-  .progress-inner{height:100%;background:#58cc02;transition:width .3s ease;border-radius:8px}
-  .subject-tabs{display:flex;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+  .btn.secondary{background:#fff;color:var(--text);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
+  .btn.secondary:active{box-shadow:0 1px 0 var(--border)}
+  .btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-dark)}
+  .btn.blue:active{box-shadow:0 1px 0 var(--blue-dark)}
+  .btn.purple{background:var(--purple);box-shadow:0 4px 0 #9e54cc}
+  .btn.purple:active{box-shadow:0 1px 0 #9e54cc}
+  .btn.small{padding:8px 12px;font-size:13px;border-radius:10px}
+
+  .pill{
+    font-size:11px;font-weight:800;padding:4px 9px;border-radius:100px;
+    background:#e8f8ff;color:#0b74b8;border:1px solid #c7ebff;
+  }
+  .pill.off{background:#f3f3f3;color:#888;border-color:#ddd}
+  .pill.user{background:#f3e8ff;color:#6b21a8;border-color:#dfc8ff;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* AUTH */
+  .auth-tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px}
+  .auth-tab{
+    flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800;
+    font-size:14px;cursor:pointer;color:var(--muted);
+  }
+  .auth-tab.active{background:#fff;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .field-label{font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+  .auth-error{background:#ffe7e7;color:var(--red);border:2px solid #ffb8b8;border-radius:12px;padding:10px;font-size:13px;font-weight:700;margin:10px 0}
+
+  /* КОТИК */
+  .cat-card{
+    background:linear-gradient(135deg,#fff7e8,#eef9ff);
+    border:2px solid #ffe1a8;border-radius:18px;
+    padding:12px;display:flex;gap:12px;align-items:center;
+    margin-bottom:14px;position:relative;overflow:hidden;
+  }
+  .cat-svg-wrap{width:72px;height:72px;flex-shrink:0;animation:catFloat 2.6s ease-in-out infinite}
+  .cat-svg{width:100%;height:100%;overflow:visible}
+  .cat-tail{transform-origin:64px 68px;animation:tailWag 1.4s ease-in-out infinite}
+  .cat-ear-l{transform-origin:28px 24px;animation:earTwitch 3.5s infinite}
+  .cat-ear-r{transform-origin:48px 24px;animation:earTwitch 4.1s infinite}
+  .cat-eye{transform-origin:center;animation:blink 4s infinite}
+  .cat-bubble{flex:1;font-size:13.5px;font-weight:600;line-height:1.4;color:#5b4300}
+  .cat-bubble b{color:#b26a00}
+  .cat-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .cat-mini-btn{
+    border:none;background:#ffc800;color:#4a3600;font-weight:800;
+    font-size:12px;padding:6px 10px;border-radius:10px;cursor:pointer;
+    box-shadow:0 3px 0 #d4a600;
+  }
+  .cat-mini-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d4a600}
+  .cat-mini-btn.cloud{background:#d8b4fe;color:#3b0764;box-shadow:0 3px 0 #a855f7}
+
+  .home-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+  .home-greeting{font-size:18px;font-weight:800}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat-card{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+  .stat-icon{font-size:19px}
+  .stat-value{font-weight:800;font-size:17px;margin-top:2px}
+  .stat-label{font-size:10px;color:var(--muted)}
+  .progress-outer{height:12px;background:var(--border);border-radius:8px;overflow:hidden}
+  .progress-inner{height:100%;background:var(--green);border-radius:8px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+  .subject-tabs{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
   .subject-tabs::-webkit-scrollbar{display:none}
-  .subject-tab{padding:10px 16px;border-radius:100px;border:2px solid #e5e5e5;background:#fff;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;flex-shrink:0}
-  .subject-tab.active{background:#58cc02;color:#fff;border-color:#58cc02}
-  .grade-tabs{display:flex;gap:6px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none}
+  .subject-tab{padding:9px 14px;border-radius:100px;border:2px solid var(--border);background:#fff;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0}
+  .subject-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+  .grade-tabs{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
   .grade-tabs::-webkit-scrollbar{display:none}
-  .grade-tab{padding:6px 12px;border-radius:10px;border:2px solid #e5e5e5;background:#f7f7f7;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
-  .grade-tab.active{background:#e7f6ff;border-color:#1cb0f6;color:#1cb0f6}
-  .lesson-item{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;background:#fff;border:2px solid #e5e5e5;border-radius:14px;cursor:pointer;transition:all .15s}
-  .lesson-item:hover{border-color:#1cb0f6}
-  .lesson-item.completed{background:#f0fbe7;border-color:#58cc02}
-  .lesson-circle{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;background:#e5e5e5}
-  .lesson-item.completed .lesson-circle{background:#58cc02}
+  .grade-tab{padding:6px 11px;border-radius:10px;border:2px solid var(--border);background:var(--soft);cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+  .grade-tab.active{background:#e7f6ff;border-color:var(--blue);color:var(--blue-dark)}
+
+  .internet-box{background:#f5f0ff;border:2px solid #dfd0ff;border-radius:16px;padding:12px;margin-bottom:14px}
+  .internet-box h3{font-size:14px;margin-bottom:8px;color:#5f35a8}
+  .internet-row{display:flex;gap:8px;margin-bottom:8px}
+  .internet-row select,.internet-row input{flex:1;padding:10px;border-radius:10px;border:2px solid #d8c8ff;background:#fff;font-size:13px;outline:none;font-family:inherit}
+  .internet-row select:focus,.internet-row input:focus{border-color:var(--purple)}
+
+  .lesson-item{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:10px;background:#fff;border:2px solid var(--border);border-radius:14px;cursor:pointer}
+  .lesson-item.completed{background:#f0fbe7;border-color:var(--green)}
+  .lesson-circle{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#c7c7c7;flex-shrink:0}
+  .lesson-item.completed .lesson-circle{background:var(--green)}
   .lesson-info{flex:1}
-  .lesson-title{font-weight:700;font-size:15px}
-  .lesson-meta{font-size:12px;color:#afafaf;margin-top:2px}
-  .lesson-header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:2px solid #e5e5e5}
-  .close-btn{background:none;border:none;font-size:26px;cursor:pointer;color:#afafaf;line-height:1}
-  .theory-content{line-height:1.6;font-size:15px;margin-bottom:12px}
-  .theory-content ul{padding-left:20px;line-height:1.8}
-  .formula{background:#f7f7f7;border:2px solid #e5e5e5;border-radius:12px;padding:14px;margin:12px 0;line-height:1.7}
-  .example{background:#f0fbe7;border-radius:12px;padding:12px;color:#46a302;font-weight:600;margin:8px 0}
-  .exercise-title{font-size:18px;font-weight:700;margin-bottom:14px}
-  .options{display:flex;flex-direction:column;gap:10px}
-  .option{padding:15px;border:2px solid #e5e5e5;border-radius:14px;cursor:pointer;background:#fff;transition:all .15s;font-size:16px}
-  .option:hover{border-color:#1cb0f6}
-  .option.selected{border-color:#1cb0f6;background:#e7f6ff}
-  .option.correct{border-color:#58cc02;background:#f0fbe7}
-  .option.wrong{border-color:#ff4b4b;background:#ffe7e7}
-  .text-input{width:100%;padding:15px;font-size:16px;border:2px solid #e5e5e5;border-radius:14px;outline:none;margin:10px 0;font-family:inherit}
-  .text-input:focus{border-color:#1cb0f6}
-  .text-input:disabled{background:#f7f7f7;color:#afafaf}
-  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .pair-item{padding:14px 10px;border:2px solid #e5e5e5;border-radius:12px;cursor:pointer;text-align:center;font-size:14px;background:#fff;transition:all .15s;min-height:56px;display:flex;align-items:center;justify-content:center}
-  .pair-item.selected{border-color:#1cb0f6;background:#e7f6ff}
-  .pair-item.matched{border-color:#58cc02;background:#f0fbe7;opacity:.5;pointer-events:none}
-  .feedback{padding:14px;border-radius:12px;margin:12px 0;font-weight:600;font-size:15px;animation:slideUp .2s ease-out}
-  .feedback.ok{background:#f0fbe7;color:#46a302}
-  .feedback.err{background:#ffe7e7;color:#ff4b4b}
-  @keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  .bottom-buttons{margin-top:auto;padding-top:16px;display:flex;gap:10px}
-  .bottom-buttons .btn{flex:1}
-  .summary{text-align:center;padding:16px 0}
-  .summary .badge-icon{font-size:76px;margin-bottom:12px}
-  .summary h1{font-size:24px;margin-bottom:6px}
-  .xp-gain{font-size:24px;font-weight:700;color:#58cc02;margin:14px 0}
-  .card{background:#f7f7f7;border-radius:14px;padding:16px;text-align:left;margin:12px 0;line-height:1.7}
-  .onboarding-title{font-size:24px;font-weight:700;text-align:center;margin:16px 0 6px}
-  .onboarding-subtitle{text-align:center;color:#afafaf;margin-bottom:16px;font-size:15px}
-  .section-label{font-weight:700;margin:14px 0 8px;font-size:13px;text-transform:uppercase;color:#afafaf;letter-spacing:.5px}
-  .subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-  .subject-card{padding:18px;border-radius:16px;text-align:center;cursor:pointer;border:3px solid transparent;background:#f7f7f7;transition:all .2s}
-  .subject-card.selected{border-color:#1cb0f6;background:#e7f6ff}
-  .subject-card .emoji{font-size:36px;display:block;margin-bottom:6px}
-  .subject-card .name{font-weight:700;font-size:15px}
-  .goal-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
-  .goal-option{padding:14px 8px;border-radius:12px;border:2px solid #e5e5e5;background:#fff;cursor:pointer;text-align:center;font-weight:700;font-size:14px}
-  .goal-option.selected{border-color:#1cb0f6;background:#e7f6ff;color:#1cb0f6}
-  .grade-badge{display:inline-block;background:#e7f6ff;color:#1cb0f6;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:6px}
+  .lesson-title{font-weight:800;font-size:14px;line-height:1.3}
+  .lesson-meta{font-size:11px;color:var(--muted);margin-top:3px}
+  .grade-badge{display:inline-block;background:#e7f6ff;color:var(--blue-dark);font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-right:5px}
+
+  .lesson-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid #f0f0f0;flex-shrink:0}
+  .close-btn{background:none;border:none;font-size:28px;cursor:pointer;color:var(--muted);line-height:1;padding:0 4px}
+  .theory-title{font-size:19px;font-weight:800;margin-bottom:10px}
+  .formula{background:var(--soft);border:2px solid var(--border);border-radius:14px;padding:13px;margin:10px 0;line-height:1.65;font-size:15px}
+  .example{background:#f0fbe7;border-radius:12px;padding:11px 13px;color:var(--green-dark);font-weight:700;margin:8px 0;font-size:14px}
+  .howto-box{background:#fff8e1;border:2px solid #ffe082;border-radius:14px;padding:12px;margin:10px 0 14px;font-size:13.5px;line-height:1.5}
+  .howto-box b{color:#b26a00}
+  .task-box{background:#eef7ff;border:2px solid #cce7ff;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:13.5px;line-height:1.45}
+  .task-box b{color:#0b74b8}
+  .task-type{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
+  .exercise-title{font-size:17px;font-weight:800;margin-bottom:12px;line-height:1.35}
+
+  .options{display:flex;flex-direction:column;gap:9px}
+  .option{padding:14px;border:2px solid var(--border);border-radius:14px;cursor:pointer;background:#fff;font-size:15px;font-weight:600;transition:transform .12s,border-color .15s,background .15s}
+  .option:active{transform:scale(.98)}
+  .option.selected{border-color:var(--blue);background:#e7f6ff}
+  .option.correct{border-color:var(--green);background:#f0fbe7;animation:pulseGreen .6s ease}
+  .option.wrong{border-color:var(--red);background:#ffe7e7;animation:shake .35s ease}
+
+  .text-input{width:100%;padding:14px;font-size:16px;border:2px solid var(--border);border-radius:14px;outline:none;font-family:inherit;margin-top:8px;background:#fff}
+  .text-input:focus{border-color:var(--blue)}
+
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .pair-item{padding:13px 8px;border:2px solid var(--border);border-radius:12px;cursor:pointer;text-align:center;font-size:13.5px;font-weight:600;background:#fff;min-height:54px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+  .pair-item.selected{border-color:var(--blue);background:#e7f6ff;transform:scale(1.02)}
+  .pair-item.matched{border-color:var(--green);background:#f0fbe7;opacity:.45;pointer-events:none;transform:scale(.96)}
+
+  .feedback{padding:13px;border-radius:14px;margin:12px 0;font-weight:700;font-size:14px;line-height:1.4;animation:slideUp .22s ease-out}
+  .feedback.ok{background:#f0fbe7;color:var(--green-dark);border:2px solid #b8ee8a}
+  .feedback.err{background:#ffe7e7;color:var(--red);border:2px solid #ffb8b8}
+
+  .loader{display:inline-block;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:6px}
+
+  .xp-float{position:fixed;z-index:99;pointer-events:none;font-weight:900;font-size:20px;color:var(--green);text-shadow:0 2px 0 #fff;animation:floatXp 1s ease-out forwards}
+  .confetti-piece{position:fixed;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:100;animation:confettiFall .9s ease-out forwards}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+  .modal{width:100%;max-width:560px;background:#fff;border-radius:20px 20px 0 0;padding:16px;max-height:85vh;overflow-y:auto;animation:slideUp .25s ease}
+  .modal h2{font-size:18px;margin-bottom:10px}
+  .modal textarea{width:100%;height:84px;padding:12px;border-radius:12px;border:2px solid var(--border);font-family:inherit;font-size:14px;resize:none;outline:none;margin-bottom:10px}
+  .modal textarea:focus{border-color:var(--purple)}
+  .explain-result{background:#f9f5ff;border:2px solid #e2d1ff;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;line-height:1.55;white-space:pre-wrap}
+  .summary{text-align:center;padding:6px 0}
+  .summary .badge-icon{font-size:76px;margin-bottom:10px;display:inline-block;animation:popIn .5s}
+  .xp-gain{font-size:26px;font-weight:900;color:var(--green);margin:14px 0}
+  .card{background:var(--soft);border-radius:14px;padding:14px;text-align:left;margin:10px 0;line-height:1.65;font-size:14px}
+  .toast{
+    position:fixed;left:50%;bottom:84px;transform:translateX(-50%);
+    background:#222;color:#fff;padding:10px 16px;border-radius:100px;
+    font-size:13px;font-weight:700;z-index:300;opacity:0;transition:opacity .25s;
+    pointer-events:none;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>
+<div id="toast" class="toast"></div>
 
+<script>
 /* ============================================================
-   КОМПАКТНЫЙ ГЕНЕРАТОР УРОКОВ 1–11 КЛАСС
-   Каждый урок: grade, title, theory, ex[], q[]
-   q бывает: [вопрос, [варианты], индекс_верного, пояснение]
-             [вопрос, "строка_ответа", пояснение]
+   КОТИК УЧИТ: АККАУНТ ПО ПОЧТЕ + ОБЛАКО + 1–11 КЛАСС
    ============================================================ */
 
+const CAT_SVG = `
+<svg class="cat-svg" viewBox="0 0 80 80">
+  <g class="cat-tail"><path d="M62 62 C76 60, 76 42, 68 38" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+  <ellipse cx="40" cy="68" rx="18" ry="10" fill="#fbbf24"/>
+  <polygon class="cat-ear-l" points="24,30 30,12 38,28" fill="#f59e0b"/>
+  <polygon points="27,28 30,17 35,27" fill="#fde68a"/>
+  <polygon class="cat-ear-r" points="42,28 50,12 56,30" fill="#f59e0b"/>
+  <polygon points="45,27 50,17 53,28" fill="#fde68a"/>
+  <circle cx="40" cy="40" r="19" fill="#fbbf24"/>
+  <ellipse cx="40" cy="45" rx="11" ry="8" fill="#fef3c7"/>
+  <g class="cat-eye">
+    <circle cx="32" cy="37" r="3.2" fill="#1f2937"/>
+    <circle cx="48" cy="37" r="3.2" fill="#1f2937"/>
+    <circle cx="33" cy="36" r="1" fill="#fff"/>
+    <circle cx="49" cy="36" r="1" fill="#fff"/>
+  </g>
+  <polygon points="37,42 43,42 40,46" fill="#fb7185"/>
+  <path d="M34 49 Q40 53 46 49" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <line x1="20" y1="44" x2="28" y2="45" stroke="#92400e" stroke-width="1.5"/>
+  <line x1="20" y1="49" x2="28" y2="48" stroke="#92400e" stroke-width="1.5"/>
+  <line x1="60" y1="44" x2="52" y2="45" stroke="#92400e" stroke-width="1.5"/>
+  <line x1="60" y1="49" x2="52" y2="48" stroke="#92400e" stroke-width="1.5"/>
+</svg>`;
+
+function Q(instruction, howto, q, options, correct, explain){
+  return {type:"choice", instruction, howto, q, options, correct, explain};
+}
+function F(instruction, howto, q, answer, explain){
+  return {type:"fill", instruction, howto, q, answer:Array.isArray(answer)?answer:[answer], explain};
+}
+function M(instruction, howto, q, left, right, pairs, explain){
+  return {type:"match", instruction, howto, q, left, right, pairs, explain};
+}
 function buildLesson(raw){
-  const steps=[];
-  steps.push({
+  const steps = [{
     type:"theory",
-    title:`${raw.grade} класс · ${raw.title}`,
+    title:`${raw.grade?raw.grade+" класс · ":""}${raw.title}`,
     content:`
       <div class="formula">${raw.theory}</div>
-      ${raw.ex.map(e=>`<div class="example">${e}</div>`).join("")}
-    `
-  });
-  raw.q.forEach(item=>{
-    if(Array.isArray(item[1])){
-      steps.push({
-        type:"choice", q:item[0], options:item[1], correct:item[2], explain:item[3]||""
-      });
-    } else {
-      steps.push({
-        type:"fill", q:item[0],
-        answer:Array.isArray(item[1])?item[1]:[String(item[1])],
-        explain:item[2]||""
-      });
-    }
-  });
-  return { title:raw.title, grade:raw.grade, steps, estMin:Math.max(2,Math.round(steps.length*0.6)) };
+      ${(raw.ex||[]).map(e=>`<div class="example">${e}</div>`).join("")}
+      <div class="howto-box">
+        <b>🐱 Котик объясняет:</b> ${raw.catTip || "Прочитай правило, потом в каждом задании смотри блок «Как делать» и жми «Проверить»."}
+      </div>`
+  }];
+  (raw.q||[]).forEach(item=>steps.push(item));
+  return { title:raw.title, grade:raw.grade||1, steps, estMin:Math.max(2,Math.round(steps.length*0.7)) };
 }
 
+/* ====== ОФФЛАЙН БАЗА 1–11 ====== */
 const RAW = {
   english:[
-    // 1-4
-    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hello!</b> — Привет! <b>Hi!</b> — Привет! <b>Goodbye!</b> — Пока! Буквы A–Z.",ex:["Hello! My name is Anna.","Goodbye! See you!"],q:[["Как сказать «Привет»?",["Hello","Goodbye","Thanks"],0,"Hello = Привет"],["«Пока» по-английски:",["Hi","Bye","Yes"],1,"Bye = Пока"]]},
-    {grade:2,title:"Цвета и числа 1–10",theory:"Цвета: red, blue, green, yellow. Числа: one, two, three... ten.",ex:["The cat is red.","I have two books."],q:[["Какой цвет «blue»?",["Красный","Синий","Зелёный"],1,"blue = синий"],["«Три» по-английски:",["two","three","five"],1,"three = три"]]},
-    {grade:3,title:"Глагол to be (am / is / are)",theory:"I <b>am</b>, you/we/they <b>are</b>, he/she/it <b>is</b>.",ex:["I am a pupil.","She is my friend."],q:[["I ___ a student.",["am","is","are"],0,"I → am"],["She ___ happy.",["am","is","are"],1,"She → is"]]},
-    {grade:4,title:"Have got / has got",theory:"I/you/we/they <b>have got</b>, he/she/it <b>has got</b>.",ex:["I have got a dog.","He has got a bike."],q:[["She ___ got a cat.",["have","has","is"],1,"She → has got"],["They ___ got a ball.",["has","have","are"],1,"They → have got"]]},
-    // 5-9
-    {grade:5,title:"Present Simple",theory:"I/you/we/they + V; he/she/it + V-s. Отрицание don't / doesn't.",ex:["I like tea.","She works in a school."],q:[["She ___ in London.",["live","lives","living"],1,"He/she/it + -s"],["He ___ like coffee.",["don't","doesn't","not"],1,"He → doesn't"]]},
-    {grade:6,title:"Present Continuous",theory:"am / is / are + V-ing — действие сейчас.",ex:["I am reading now.","They are playing football."],q:[["She ___ reading a book.",["am","is","are"],1,"She → is"],["We ___ watching TV.",["am","is","are"],2,"We → are"]]},
-    {grade:7,title:"Past Simple",theory:"Правильные: V-ed. Неправильные: go→went, see→saw. Вопрос: Did + V.",ex:["I played tennis yesterday.","She went to school."],q:[["I ___ to school yesterday.",["go","went","goed"],1,"go → went"],["She ___ tennis yesterday.",["play","played","plays"],1,"play + ed"]]},
-    {grade:8,title:"Present Perfect",theory:"have / has + V3 (Past Participle). Опыт или результат к настоящему.",ex:["I have finished my homework.","She has seen this film."],q:[["I ___ finished my homework.",["have","has","had"],0,"I → have"],["She ___ seen this film.",["have","has","did"],1,"She → has"]]},
-    {grade:9,title:"Условные предложения 1 и 2 типа",theory:"1 тип: If + Present Simple, will + V. 2 тип: If + Past Simple, would + V.",ex:["If it rains, I will stay home.","If I were you, I would call him."],q:[["If it rains, I ___ stay home.",["will","would","am"],0,"Реальное условие → will"],["If I ___ rich, I would travel.",["am","was","were"],2,"В 2 типе с I используется were"]]},
-    // 10-11
-    {grade:10,title:"Passive Voice",theory:"be + V3. Время сохраняется в be.",ex:["The book is read every day.","The house was built in 1990."],q:[["The book ___ read every day.",["is","are","was"],0,"Present Simple Passive → is"],["The house ___ built in 1990.",["is","was","were"],1,"Past Passive → was"]]},
-    {grade:11,title:"Условные 3 типа и Perfect tenses",theory:"3 тип: If + Past Perfect, would have + V3. Past Perfect: had + V3.",ex:["If I had studied, I would have passed.","She had left before I came."],q:[["If I had studied, I ___ passed.",["would have","will have","would"],0,"3 тип → would have"],["She ___ left before I came.",["has","had","have"],1,"Past Perfect → had"]]}
+    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hello!</b> — Привет! <b>Hi!</b> — Привет! <b>Goodbye!</b> — Пока!",
+     catTip:"Мяу! Hello говорят при встрече, а Goodbye — когда уходят.",ex:["Hello! My name is Anna.","Goodbye! See you!"],
+     q:[Q("Выбери перевод «Hello».","Вспомни приветствие.","«Hello» — это...",["Пока","Привет","Спасибо"],1,"Hello = Привет"),
+        M("Сопоставь пары.","Жми слева, потом справа.","Пары",["Hello","Goodbye","My name"],["Пока","Привет","Меня зовут"],[1,0,2],"Hello=Привет")]},
+    {grade:5,title:"Present Simple",theory:"I/you/we/they + V; he/she/it + V-s. don't / doesn't.",
+     catTip:"Если он, она или оно — добавляй -s к глаголу! Мяу!",ex:["I like tea.","She works in a school."],
+     q:[Q("Вставь глагол.","Для she добавляем -s.","She ___ in London.",["live","lives","living"],1,"lives"),
+        Q("Отрицание.","Для he/she/it → doesn't.","He ___ like coffee.",["don't","doesn't","not"],1,"doesn't")]},
+    {grade:9,title:"Условные 1 и 2 типа",theory:"1 тип: If + Present, will + V. 2 тип: If + Past, would + V.",
+     catTip:"Реальное — will, фантазия — would.",ex:["If it rains, I will stay.","If I were you, I would call."],
+     q:[Q("Выбери форму.","Реальное условие → will.","If it rains, I ___ stay.",["will","would","am"],0,"will"),
+        Q("Выбери форму.","С I во 2 типе → were.","If I ___ rich, I would travel.",["am","was","were"],2,"were")]},
+    {grade:11,title:"Условные 3 типа и Past Perfect",theory:"3 тип: If + Past Perfect, would have + V3. Past Perfect: had + V3.",
+     catTip:"Прошлое не вернуть, но можно сказать would have! Мур.",ex:["If I had studied, I would have passed."],
+     q:[Q("Выбери форму.","3 тип → would have.","If I had studied, I ___ passed.",["would have","will have","would"],0,"would have"),
+        Q("Выбери форму.","Past Perfect → had.","She ___ left before I came.",["has","had","have"],1,"had")]}
   ],
-
   german:[
-    // 1-4
-    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hallo!</b> — Привет! <b>Guten Tag!</b> — Добрый день! <b>Tschüss!</b> — Пока! Особые буквы: ä, ö, ü, ß.",ex:["Hallo! Ich heiße Max.","Tschüss! Bis bald!"],q:[["Как сказать «Привет»?",["Hallo","Tschüss","Danke"],0,"Hallo = Привет"],["«Пока» по-немецки:",["Guten Tag","Tschüss","Bitte"],1,"Tschüss = Пока"]]},
-    {grade:2,title:"Числа и цвета",theory:"Числа: eins, zwei, drei, vier, fünf. Цвета: rot, blau, grün, gelb.",ex:["Das ist rot.","Ich habe zwei Bücher."],q:[["«zwei» — это...",["один","два","три"],1,"zwei = два"],["«красный» по-немецки:",["blau","rot","grün"],1,"rot = красный"]]},
-    {grade:3,title:"Глагол sein и haben",theory:"sein: ich bin, du bist, er/sie/es ist. haben: ich habe, du hast, er/sie/es hat.",ex:["Ich bin Schüler.","Er hat ein Buch."],q:[["Ich ___ Schüler.",["bin","bist","ist"],0,"ich → bin"],["Er ___ ein Buch.",["habe","hast","hat"],2,"er → hat"]]},
-    {grade:4,title:"Артикли der / die / das",theory:"Мужской род: der, женский: die, средний: das.",ex:["der Tisch — стол","die Schule — школа","das Buch — книга"],q:[["___ Buch (книга)",["der","die","das"],2,"Buch → das"],["___ Schule (школа)",["der","die","das"],1,"Schule → die"]]},
-    // 5-9
-    {grade:5,title:"Präsens: спряжение глаголов",theory:"ich mache, du machst, er macht, wir machen, ihr macht, sie machen.",ex:["Ich wohne in Berlin.","Du spielst Fußball."],q:[["Ich ___ in Berlin.",["wohne","wohnst","wohnt"],0,"ich → -e"],["Du ___ Fußball.",["spiele","spielst","spielt"],1,"du → -st"]]},
-    {grade:6,title:"Akkusativ и отрицание nicht / kein",theory:"Мужской артикль в Akkusativ: den/einen. Отрицание: nicht (глаголы/прилаг.), kein (сущ.).",ex:["Ich sehe den Mann.","Ich habe kein Buch."],q:[["Ich sehe ___ Mann.",["der","den","dem"],1,"Akkusativ муж. → den"],["Ich habe ___ Buch.",["nicht","kein","keine"],1,"сущ. среднего рода → kein"]]},
-    {grade:7,title:"Dativ и Perfekt",theory:"Dativ: dem/der/dem. Perfekt: haben/sein + Partizip II.",ex:["Ich helfe dem Freund.","Ich habe gelernt."],q:[["Ich helfe ___ Freund.",["der","dem","den"],1,"helfen + Dativ → dem"],["Ich ___ gelernt.",["habe","bin","hat"],0,"Perfekt с haben → habe"]]},
-    {grade:8,title:"Модальные глаголы и степени сравнения",theory:"können, müssen, wollen. Сравнение: gut — besser — am besten.",ex:["Ich kann schwimmen.","Er ist größer als ich."],q:[["Ich ___ schwimmen.",["kann","kannst","könnt"],0,"ich → kann"],["gut — ___, am besten",["besser","mehr gut","gut"],0,"besser = лучше"]]},
-    {grade:9,title:"Präteritum и придаточные weil / dass",theory:"Präteritum: war, hatte, ging. Придаточные: глагол в конце.",ex:["Ich war in Berlin.","Ich lerne Deutsch, weil ich es mag."],q:[["Ich ___ in Berlin (прошлое от sein).",["bin","war","hatte"],1,"sein в Präteritum → war"],["..., weil ich es ___",["mag","mögen","magst"],0,"1 л. ед. → mag"]]},
-    // 10-11
-    {grade:10,title:"Konjunktiv II и Passiv",theory:"Konjunktiv II: würde, hätte, wäre. Passiv: werden + Partizip II.",ex:["Ich würde reisen.","Das Haus wird gebaut."],q:[["Ich ___ reisen (желание).",["werde","würde","wurde"],1,"Konjunktiv II → würde"],["Das Haus ___ gebaut.",["wird","werden","wurde"],0,"Passiv Präsens → wird"]]},
-    {grade:11,title:"Plusquamperfekt и сложные союзы",theory:"Plusquamperfekt: hatte/war + Partizip II. Союзы: obwohl, während, damit.",ex:["Ich hatte gelernt, bevor ich kam.","Obwohl es regnet, gehe ich spazieren."],q:[["Ich ___ gelernt, bevor ich kam.",["habe","hatte","haben"],1,"Plusquamperfekt → hatte"],["___ es regnet, gehe ich spazieren.",["Obwohl","Weil","Dass"],0,"Obwohl = хотя"]]}
+    {grade:1,title:"Приветствие",theory:"<b>Hallo!</b> — Привет! <b>Guten Tag!</b> — Добрый день! <b>Tschüss!</b> — Пока!",
+     catTip:"По-немецки мяукают так: Hallo, Miau!",ex:["Hallo! Ich heiße Max."],
+     q:[Q("Перевод «Hallo».","Приветствие.","«Hallo» — это...",["Пока","Привет","Спасибо"],1,"Привет")]},
+    {grade:5,title:"Präsens",theory:"ich wohne, du wohnst, er wohnt.",
+     catTip:"ich → -e, du → -st, er/sie → -t.",ex:["Ich wohne in Berlin."],
+     q:[Q("Вставь форму.","ich → -e.","Ich ___ in Berlin.",["wohne","wohnst","wohnt"],0,"wohne"),
+        Q("Вставь форму.","du → -st.","Du ___ Fußball.",["spiele","spielst","spielt"],1,"spielst")]},
+    {grade:10,title:"Konjunktiv II и Passiv",theory:"würde + V; Passiv: wird + Partizip II.",
+     catTip:"Мечта — würde, а действие без лица — wird.",ex:["Ich würde reisen.","Das Haus wird gebaut."],
+     q:[Q("Выбери форму.","Konjunktiv II.","Ich ___ reisen.",["werde","würde","wurde"],1,"würde")]}
   ],
-
   math:[
-    // 1-4
-    {grade:1,title:"Сложение и вычитание до 20",theory:"Складываем: 7 + 5 = 12. Вычитаем: 12 - 5 = 7.",ex:["6 + 4 = 10","15 - 7 = 8"],q:[["6 + 4 = ?",["9","10","11"],1,"6+4=10"],["15 - 7 = ?",["7","8","9"],1,"15-7=8"]]},
-    {grade:2,title:"Умножение и таблица умножения",theory:"Умножение — сложение одинаковых слагаемых. 3 × 4 = 3+3+3+3 = 12.",ex:["3 × 4 = 12","5 × 2 = 10"],q:[["3 × 4 = ?",["10","12","14"],1,"3×4=12"],["5 × 2 = ?",["7","10","12"],1,"5×2=10"]]},
-    {grade:3,title:"Периметр и площадь прямоугольника",theory:"P = 2(a+b). S = a × b.",ex:["a=3, b=4 → P=14, S=12"],q:[["a=3, b=4. Чему равна площадь S?",["12","14","7"],0,"S=3×4=12"],["a=3, b=4. Чему равен периметр P?",["12","14","16"],1,"P=2(3+4)=14"]]},
-    {grade:4,title:"Доли и простые дроби",theory:"1/2 — половина, 1/4 — четверть. Складываем с одинаковым знаменателем.",ex:["1/4 + 2/4 = 3/4"],q:[["1/4 + 2/4 = ?",["3/4","2/8","1/4"],0,"Складываем числители"],["Что больше: 1/2 или 1/4?",["1/2","1/4","равны"],0,"1/2 = 0.5, 1/4 = 0.25"]]},
-    // 5-9
-    {grade:5,title:"Десятичные дроби и проценты",theory:"1% = 0,01. 10% от 50 = 5. 0,5 = 1/2.",ex:["0,25 = 25%","10% от 80 = 8"],q:[["10% от 50 = ?",["5","10","15"],0,"50/10=5"],["0,25 — это сколько процентов?",["2,5%","25%","250%"],1,"0,25=25%"]]},
-    {grade:6,title:"Отрицательные числа и уравнения",theory:"x + 5 = 12 → x = 7. 2x = 10 → x = 5.",ex:["x - 3 = 8 → x = 11"],q:[["x + 5 = 12. x = ?",["7","17","5"],0,"x=12-5=7"],["2x = 10. x = ?",["3","5","8"],1,"x=10/2=5"]]},
-    {grade:7,title:"Линейные уравнения и степень",theory:"2x + 3 = 11 → 2x = 8 → x = 4.",ex:["x² при x=3 → 9"],q:[["2x + 3 = 11. x = ?",["3","4","5"],1,"2x=8, x=4"],["3² = ?",["6","9","12"],1,"3×3=9"]]},
-    {grade:8,title:"Квадратные уравнения и теорема Пифагора",theory:"ax²+bx+c=0, D=b²-4ac. Пифагор: a²+b²=c².",ex:["x²-5x+6=0 → x=2,3","3²+4²=5²"],q:[["x² - 5x + 6 = 0. Найди больший корень.",["2","3","5"],1,"Корни 2 и 3"],["Катеты 3 и 4. Гипотенуза = ?",["5","6","7"],0,"√(9+16)=5"]]},
-    {grade:9,title:"Прогрессии и функции",theory:"Арифм.: aₙ=a₁+d(n-1). Геом.: bₙ=b₁qⁿ⁻¹. y=kx+b — прямая.",ex:["2,5,8,11 — d=3"],q:[["2, 5, 8, 11... Чему равна разность d?",["2","3","4"],1,"d=5-2=3"],["y = 2x + 1. При x=3, y = ?",["5","6","7"],2,"2×3+1=7"]]},
-    // 10-11
-    {grade:10,title:"Тригонометрия и логарифмы",theory:"sin 30° = 0,5. log₂ 8 = 3, т.к. 2³=8.",ex:["sin 90° = 1","log₁₀ 100 = 2"],q:[["sin 30° = ?",["0,5","1","0"],0,"sin30°=0,5"],["log₂ 8 = ?",["2","3","4"],1,"2³=8"]]},
-    {grade:11,title:"Производная и вероятность",theory:"(xⁿ)' = n·xⁿ⁻¹. Вероятность = благоприятные / все.",ex:["(x²)' = 2x"],q:[["(x²)' = ?",["x","2x","x³"],1,"(x²)'=2x"],["Вероятность выпадения 3 на кубике?",["1/6","1/3","1/2"],0,"1 из 6"]]}
+    {grade:1,title:"Сложение и вычитание до 20",theory:"7 + 5 = 12. 12 - 5 = 7.",
+     catTip:"Считай по лапкам: 6+4 = 10!",ex:["6 + 4 = 10"],
+     q:[F("Посчитай.","Сложи 6 и 4.","6 + 4 = ?","10","10"), F("Посчитай.","15 - 5 - 2.","15 - 7 = ?","8","8")]},
+    {grade:5,title:"Проценты",theory:"1% = 0,01. 10% от 50 = 5.",
+     catTip:"10% — просто раздели на 10!",ex:["10% от 80 = 8"],
+     q:[F("Найди 10% от 50.","50 / 10.","10% от 50 = ?","5","5"), Q("0,25 — это...","Умножь на 100.","0,25 = ?%",["2,5%","25%","250%"],1,"25%")]},
+    {grade:8,title:"Квадратные уравнения и Пифагор",theory:"D=b²-4ac; a²+b²=c².",
+     catTip:"Пифагор: 3²+4² = 5², как 3 рыбки и 4 мышонка!",ex:["3²+4²=5²"],
+     q:[Q("Больший корень x²-5x+6=0","Корни 2 и 3.","Больший корень?",["2","3","5"],1,"3"), F("Катеты 3 и 4. Гипотенуза?","√(9+16).","Гипотенуза = ?","5","5")]},
+    {grade:11,title:"Производная и вероятность",theory:"(xⁿ)' = n·xⁿ⁻¹.",
+     catTip:"Производная от x² — просто 2x. Мяу!",ex:["(x²)' = 2x"],
+     q:[Q("Найди производную x².","n=2 → 2x.","(x²)' = ?",["x","2x","x³"],1,"2x"), F("Вероятность выпадения 3 на кубике?","1 из 6.","Вероятность = ?","1/6","1/6")]}
   ],
-
   russian:[
-    // 1-4
-    {grade:1,title:"Звуки и буквы, гласные и согласные",theory:"Гласные: а, о, у, ы, э, е, ё, и, ю, я. Согласные — остальные.",ex:["Дом — 3 буквы, 3 звука"],q:[["Сколько гласных букв в слове «дом»?",["1","2","3"],0,"только «о»"],["Сколько согласных в слове «кот»?",["1","2","3"],1,"к и т"]]},
-    {grade:2,title:"Ударение и перенос слов",theory:"Ударение падает на один слог. Переносим по слогам: ма-ма.",ex:["Молоко́ — 3 слога"],q:[["Сколько слогов в слове «молоко»?",["2","3","4"],1,"мо-ло-ко"],["Как перенести «мама»?",["ма-ма","м-ама","мам-а"],0,"по слогам"]]},
-    {grade:3,title:"Состав слова",theory:"Корень — общая часть однокоренных. Приставка, суффикс, окончание.",ex:["домик: корень дом, суффикс ик"],q:[["Какой корень в слове «домик»?",["дом","доми","ик"],0,"дом"],["Приставка в слове «пришёл»?",["при","шёл","ш"],0,"при-"]]},
-    {grade:4,title:"Части речи и падежи",theory:"Сущ., прил., глагол. Падежи: И, Р, Д, В, Т, П.",ex:["В лесу (П.п.)"],q:[["«Бежать» — это...",["сущ.","глагол","прил."],1,"действие → глагол"],["Вопрос родительного падежа?",["кто? что?","кого? чего?","кому? чему?"],1,"Р.п. → кого? чего?"]]},
-    // 5-9
-    {grade:5,title:"-тся и -ться, НЕ с глаголами",theory:"Что делает? → -тся. Что делать? → -ться. НЕ с глаголами — раздельно.",ex:["Он учится. Надо учиться."],q:[["Он учит... в школе.",["-тся","-ться"],0,"что делает? → -тся"],["Надо учит... хорошо.",["-тся","-ться"],1,"что делать? → -ться"]]},
-    {grade:6,title:"Спряжение глаголов и чередования",theory:"I спр.: -ешь, -ет, -ем. II спр.: -ишь, -ит, -им.",ex:["ты пишешь (I спр.)","ты видишь (II спр.)"],q:[["Ты ___ (писать) письмо.",["пишешь","пишишь","пишет"],0,"I спр. → пишешь"],["Ты ___ (видеть).",["видешь","видишь","видит"],1,"II спр. → видишь"]]},
-    {grade:7,title:"Причастия и деепричастия",theory:"Причастие: читающий, прочитанный. Деепричастие: читая, прочитав.",ex:["Мальчик, читающий книгу"],q:[["«Читающий» — это...",["причастие","деепричастие","глагол"],0,"признак по действию"],["«Читая» — это...",["причастие","деепричастие","наречие"],1,"добавочное действие"]]},
-    {grade:8,title:"Н и НН в суффиксах, обособления",theory:"Серебряный (1 Н), стеклянный (искл., 2 НН). Обособляем причастные обороты.",ex:["Книга, прочитанная вчера"],q:[["Сколько Н в слове «серебряный»?",["1","2","3"],0,"суффикс -ян- → одна Н"],["Сколько Н в слове «стеклянный»?",["1","2","3"],1,"исключение → НН"]]},
-    {grade:9,title:"ССП, СПП и БСП",theory:"ССП — союзы и, но. СПП — потому что, если, когда. БСП — без союзов.",ex:["Я пришёл, потому что хотел."],q:[["«Я пришёл, потому что хотел» — это...",["ССП","СПП","БСП"],1,"союз потому что → СПП"],["«Солнце село, стало темно» — это...",["ССП","СПП","БСП"],2,"без союза → БСП"]]},
-    // 10-11
-    {grade:10,title:"НЕ и НИ, паронимы",theory:"НЕ — отрицание, НИ — усиление. Паронимы: одеть/надеть.",ex:["Надеть пальто на себя"],q:[["Выбери верно:",["одеть пальто","надеть пальто","надеть на себя пальто"],1,"надеть одежду"],["НИ или НЕ: «Куда ___ посмотришь»?",["не","ни"],1,"усиление → ни"]]},
-    {grade:11,title:"Стили речи и нормы ЕГЭ",theory:"Научный, публицистический, художественный, официально-деловой, разговорный.",ex:["Рецензия — публицистический/научный"],q:[["Учебник физики — какой стиль?",["научный","разговорный","художественный"],0,"научный"],["«Мне бы кофе» — какой стиль?",["разговорный","деловой","научный"],0,"разговорный"]]}
+    {grade:1,title:"Гласные и согласные",theory:"Гласные: а, о, у, ы, э, е, ё, и, ю, я.",
+     catTip:"Гласные можно пропеть: а-а-а, о-о-о!",ex:["Дом — 1 гласная"],
+     q:[Q("Сколько гласных в «дом»?","Только «о».","Гласных в «дом»?",["1","2","3"],0,"1"), F("Сколько согласных в «кот»?","к и т.","Согласных в «кот»?","2","2")]},
+    {grade:5,title:"-тся и -ться, НЕ с глаголами",theory:"Что делает? → -тся. Что делать? → -ться.",
+     catTip:"Есть Ь в вопросе — пиши Ь в глаголе!",ex:["Он учится. Надо учиться."],
+     q:[Q("Он учит... в школе.","что делает? → -тся.","Он учит...",["-тся","-ться"],0,"-тся"), Q("Надо учит...","что делать? → -ться.","Надо учит...",["-тся","-ться"],1,"-ться")]},
+    {grade:9,title:"ССП, СПП и БСП",theory:"ССП — и, но. СПП — потому что. БСП — без союзов.",
+     catTip:"Видишь «потому что» — это СПП!",ex:["Я пришёл, потому что хотел."],
+     q:[Q("«Я пришёл, потому что хотел» — это...","Есть союз потому что.","Тип?",["ССП","СПП","БСП"],1,"СПП")]}
   ]
 };
 
-/* ====== СБОРКА ====== */
-const DB = {
+const OFFLINE_DB = {
   subjects:[
-    { id:"english", name:"Английский", icon:"🇬🇧", lessons: RAW.english.map(buildLesson) },
-    { id:"german",  name:"Немецкий",   icon:"🇩🇪", lessons: RAW.german.map(buildLesson)  },
-    { id:"math",    name:"Математика", icon:"🧮", lessons: RAW.math.map(buildLesson)    },
-    { id:"russian", name:"Русский",    icon:"🇷🇺", lessons: RAW.russian.map(buildLesson) }
+    {id:"english",name:"Английский",icon:"🇬🇧",lessons:RAW.english.map(buildLesson)},
+    {id:"german",name:"Немецкий",icon:"🇩🇪",lessons:RAW.german.map(buildLesson)},
+    {id:"math",name:"Математика",icon:"🧮",lessons:RAW.math.map(buildLesson)},
+    {id:"russian",name:"Русский",icon:"🇷🇺",lessons:RAW.russian.map(buildLesson)}
   ]
 };
+
+/* ============================================================
+   АККАУНТЫ И СОХРАНЕНИЕ (LOCALSTORAGE + CLOUD PUTER KV)
+   ============================================================ */
+const AUTH_USERS_KEY = "catLearn_users_v2";
+const SESSION_KEY = "catLearn_session_v2";
+const PROGRESS_PREFIX = "catLearn_progress_v2_";
+
+function getUsers(){
+  try{ return JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||"{}"); }
+  catch(e){ return {}; }
+}
+function saveUsers(u){
+  localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(u));
+}
+function normalizeEmail(e){ return (e||"").trim().toLowerCase(); }
+function isValidEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(e)); }
+
+async function hashPass(pass){
+  const raw = "cat_salt_v2:" + pass;
+  try{
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){
+    return btoa(unescape(encodeURIComponent(raw)));
+  }
+}
+
+function progressKey(email){
+  return PROGRESS_PREFIX + (email ? normalizeEmail(email) : "guest");
+}
+
+function defaultProgress(name){
+  const todayStr = new Date().toDateString();
+  return {
+    name: name || "Ученик",
+    xp: 0, streak: 0, lastStudyDate: null,
+    dailyGoalMin: 10, todayMin: 0, todayDate: todayStr,
+    completedLessons: [], badges: [], soundOn: true,
+    currentSubject: 0, currentGradeFilter: "all",
+    updatedAt: Date.now()
+  };
+}
+
+function loadProgressFor(email){
+  try{
+    const raw = localStorage.getItem(progressKey(email));
+    if(!raw) return null;
+    const p = JSON.parse(raw);
+    const todayStr = new Date().toDateString();
+    if(p.todayDate !== todayStr){ p.todayMin = 0; p.todayDate = todayStr; }
+    if(p.lastStudyDate){
+      const last = new Date(p.lastStudyDate), now = new Date();
+      const diff = Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));
+      if(diff > 1) p.streak = 0;
+    }
+    return p;
+  }catch(e){ return null; }
+}
 
 /* ====== STATE ====== */
-let state={
-  screen:"onboarding",
+let state = {
+  screen:"auth", // auth | onboarding | home | lesson | summary
+  authMode:"login", // login | register
+  userEmail:null,
+  authError:"",
+  authBusy:false,
+
   currentSubject:0,
   currentGradeFilter:"all",
   currentLesson:0,
-  step:0,
-  selected:null,
-  matched:[],
-  textAnswer:"",
-  feedback:null,
+  currentLessonData:null,
+  step:0, selected:null, matched:[], textAnswer:"", feedback:null,
+
   xp:0, streak:0, lastStudyDate:null,
   dailyGoalMin:10, todayMin:0, todayDate:null,
-  completedLessons:[], badges:[], name:null, soundOn:true,
-  summaryInfo:null
+  completedLessons:[], badges:[], name:"", soundOn:true,
+  updatedAt: Date.now(),
+
+  summaryInfo:null,
+  catMood:"idle",
+  catText:"Мяу! Войди по почте — и твой прогресс не потеряется!",
+  online:true,
+  modal:null,
+  generating:false,
+  genSubject:"Английский", genGrade:5, genTopic:"",
+  catQuestion:"", catAnswer:"",
+  syncing:false
 };
 
-/* ====== STORAGE ====== */
-function loadState(){
-  try{
-    const saved=localStorage.getItem("duoStateV2");
-    if(saved){
-      const s=JSON.parse(saved);
-      ["xp","streak","lastStudyDate","dailyGoalMin","todayMin","todayDate",
-       "completedLessons","badges","name","soundOn","currentSubject","currentGradeFilter"
-      ].forEach(k=>{ if(s[k]!==undefined) state[k]=s[k]; });
-    }
-  }catch(e){}
-  const todayStr=new Date().toDateString();
-  if(state.todayDate!==todayStr){ state.todayMin=0; state.todayDate=todayStr; }
-  if(state.lastStudyDate){
-    const last=new Date(state.lastStudyDate);
-    const now=new Date();
-    const diff=Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));
-    if(diff>1) state.streak=0;
-  }
-  state.screen=state.name?"home":"onboarding";
-}
-function saveState(){
-  localStorage.setItem("duoStateV2",JSON.stringify({
-    xp:state.xp, streak:state.streak, lastStudyDate:state.lastStudyDate,
-    dailyGoalMin:state.dailyGoalMin, todayMin:state.todayMin, todayDate:state.todayDate,
-    completedLessons:state.completedLessons, badges:state.badges,
-    name:state.name, soundOn:state.soundOn,
-    currentSubject:state.currentSubject, currentGradeFilter:state.currentGradeFilter
-  }));
+function applyProgress(p){
+  if(!p) return;
+  state.name = p.name || state.name || "Ученик";
+  state.xp = p.xp || 0;
+  state.streak = p.streak || 0;
+  state.lastStudyDate = p.lastStudyDate || null;
+  state.dailyGoalMin = p.dailyGoalMin || 10;
+  state.todayMin = p.todayMin || 0;
+  state.todayDate = p.todayDate || new Date().toDateString();
+  state.completedLessons = Array.isArray(p.completedLessons) ? p.completedLessons : [];
+  state.badges = Array.isArray(p.badges) ? p.badges : [];
+  state.soundOn = p.soundOn !== false;
+  state.currentSubject = p.currentSubject || 0;
+  state.currentGradeFilter = p.currentGradeFilter || "all";
+  state.updatedAt = p.updatedAt || Date.now();
 }
 
-/* ====== SOUND ====== */
-let audioCtx=null;
-function beep(freq,dur,type="sine"){
+function exportProgress(){
+  return {
+    name: state.name,
+    xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
+    dailyGoalMin: state.dailyGoalMin, todayMin: state.todayMin, todayDate: state.todayDate,
+    completedLessons: state.completedLessons, badges: state.badges,
+    soundOn: state.soundOn, currentSubject: state.currentSubject,
+    currentGradeFilter: state.currentGradeFilter,
+    updatedAt: Date.now()
+  };
+}
+
+function saveState(){
+  state.updatedAt = Date.now();
+  const payload = exportProgress();
+  localStorage.setItem(progressKey(state.userEmail), JSON.stringify(payload));
+}
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2400);
+}
+
+/* ====== SOUND / FX ====== */
+let audioCtx = null;
+function beep(freq, dur, type="sine"){
   if(!state.soundOn) return;
   try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.type=type; osc.frequency.value=freq;
-    gain.gain.setValueAtTime(0.08,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
-    osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime+dur);
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(.07, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime+dur);
+    o.start(audioCtx.currentTime); o.stop(audioCtx.currentTime+dur);
   }catch(e){}
 }
-function sndCorrect(){ beep(800,.12); setTimeout(()=>beep(1100,.15),80); }
-function sndWrong(){ beep(200,.25,"sawtooth"); }
-function sndComplete(){
-  beep(523,.1); setTimeout(()=>beep(659,.1),100);
-  setTimeout(()=>beep(784,.15),200); setTimeout(()=>beep(1047,.3),320);
+function sndCorrect(){ beep(760,.1); setTimeout(()=>beep(1040,.14),70); }
+function sndWrong(){ beep(190,.22,"sawtooth"); }
+function sndComplete(){ beep(523,.1); setTimeout(()=>beep(659,.1),90); setTimeout(()=>beep(784,.14),180); setTimeout(()=>beep(1046,.26),280); }
+function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+function showXpFloat(text, x, y){
+  const el = document.createElement("div");
+  el.className = "xp-float"; el.textContent = text;
+  el.style.left = (x || window.innerWidth/2 - 25) + "px";
+  el.style.top = (y || 110) + "px";
+  document.body.appendChild(el); setTimeout(()=>el.remove(), 1000);
+}
+function burstConfetti(x, y){
+  const colors = ["#58cc02","#1cb0f6","#ffc800","#ff4b4b","#ce82ff","#ff9600"];
+  const cx = x || window.innerWidth/2, cy = y || window.innerHeight/2;
+  for(let i=0;i<24;i++){
+    const p = document.createElement("div");
+    p.className = "confetti-piece";
+    p.style.left = cx + "px"; p.style.top = cy + "px";
+    p.style.background = colors[i%colors.length];
+    p.style.setProperty("--dx", (Math.random()*240-120)+"px");
+    p.style.setProperty("--dy", (Math.random()*220+40)+"px");
+    p.style.setProperty("--rot", (Math.random()*720-360)+"deg");
+    document.body.appendChild(p); setTimeout(()=>p.remove(), 950);
+  }
 }
 
 /* ====== HELPERS ====== */
 function today(){ return new Date().toDateString(); }
 function streakEmoji(n){ return n>=30?"🔥🔥🔥":n>=7?"🔥🔥":n>=1?"🔥":"🌱"; }
 function levelFromXp(xp){ return Math.floor(xp/100)+1; }
-function lessonKey(subj,less){ return subj.id+":"+less.title; }
-function isLessonCompleted(subj,less){ return state.completedLessons.includes(lessonKey(subj,less)); }
-function getAllLessonCount(){ return DB.subjects.reduce((s,x)=>s+x.lessons.length,0); }
+function lessonKey(subjId, less){ return subjId + ":" + less.title; }
+function getAllLessonCount(){ return OFFLINE_DB.subjects.reduce((s,x)=>s+x.lessons.length,0); }
 
-const BADGE_DEFS=[
-  {id:"first",icon:"🏅",name:"Первый шаг",desc:"Заверши 1 урок",check:()=>state.completedLessons.length>=1},
-  {id:"five",icon:"🌟",name:"Пятёрка",desc:"Заверши 5 уроков",check:()=>state.completedLessons.length>=5},
-  {id:"ten",icon:"🎓",name:"Десятка",desc:"Заверши 10 уроков",check:()=>state.completedLessons.length>=10},
-  {id:"all",icon:"💎",name:"Коллекционер",desc:"Заверши все уроки",check:()=>state.completedLessons.length>=getAllLessonCount()},
-  {id:"streak3",icon:"🔥",name:"3 дня подряд",desc:"Серия 3 дня",check:()=>state.streak>=3},
-  {id:"streak7",icon:"🔥🔥",name:"Неделя силы",desc:"Серия 7 дней",check:()=>state.streak>=7},
-  {id:"lvl3",icon:"⭐",name:"Уровень 3",desc:"200 XP",check:()=>state.xp>=200},
-  {id:"goal",icon:"🎯",name:"Цель дня",desc:"Выполни дневную цель",check:()=>state.dailyGoalMin>0&&state.todayMin>=state.dailyGoalMin}
+const BADGE_DEFS = [
+  {id:"first", icon:"🏅", name:"Первый шаг", desc:"1 урок", check:()=>state.completedLessons.length>=1},
+  {id:"five", icon:"🌟", name:"Пятёрка", desc:"5 уроков", check:()=>state.completedLessons.length>=5},
+  {id:"ai", icon:"🤖", name:"Друг котика", desc:"Урок из интернета", check:()=>state.completedLessons.some(k=>k.includes("ai:"))},
+  {id:"streak3", icon:"🔥", name:"3 дня подряд", desc:"Серия 3", check:()=>state.streak>=3},
+  {id:"lvl3", icon:"⭐", name:"Уровень 3", desc:"200 XP", check:()=>state.xp>=200},
+  {id:"goal", icon:"🎯", name:"Цель дня", desc:"Цель выполнена", check:()=>state.dailyGoalMin>0 && state.todayMin>=state.dailyGoalMin}
 ];
 function checkBadges(){
-  const newly=[];
+  const newly = [];
   BADGE_DEFS.forEach(b=>{
-    if(!state.badges.includes(b.id)&&b.check()){ state.badges.push(b.id); newly.push(b); }
+    if(!state.badges.includes(b.id) && b.check()){ state.badges.push(b.id); newly.push(b); }
   });
   return newly;
 }
 
-/* ====== RENDER ====== */
-const app=document.getElementById("app");
-function render(){
-  if(state.screen==="onboarding") renderOnboarding();
-  else if(state.screen==="home") renderHome();
-  else if(state.screen==="lesson") renderLesson();
-  else if(state.screen==="summary") renderSummary();
+/* ============================================================
+   ИНТЕРНЕТ: WIKIPEDIA + PUTER AI + CLOUD KV
+   ============================================================ */
+async function fetchWikipediaSummary(topic){
+  try{
+    const url = "https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(topic);
+    const res = await fetch(url);
+    if(!res.ok) return "";
+    const data = await res.json();
+    const pages = data?.query?.pages || {};
+    const first = Object.values(pages)[0];
+    if(first && first.extract) return first.extract.slice(0, 700);
+  }catch(e){}
+  return "";
 }
 
-/* ---------- ONBOARDING ---------- */
-function renderOnboarding(){
-  const goals=[5,10,15,20];
-  app.innerHTML=`
-    <div class="content">
-      <h1 class="onboarding-title">Привет! 👋</h1>
-      <p class="onboarding-subtitle">Программа 1–11 классов · 4 предмета</p>
-      <div class="section-label">Предмет</div>
-      <div class="subject-grid">
-        ${DB.subjects.map((s,i)=>`
-          <div class="subject-card ${i===state.currentSubject?'selected':''}" onclick="selectSubject(${i})">
-            <span class="emoji">${s.icon}</span>
-            <div class="name">${s.name}</div>
-          </div>`).join("")}
+async function askPuterAI(prompt, timeoutMs=15000){
+  if(typeof puter === "undefined" || !puter.ai) throw new Error("Puter недоступен");
+  const timeout = new Promise((_, rej)=>setTimeout(()=>rej(new Error("Timeout")), timeoutMs));
+  const call = puter.ai.chat(prompt);
+  const res = await Promise.race([call, timeout]);
+  if(typeof res === "string") return res;
+  if(res?.message?.content) return res.message.content;
+  if(res?.text) return res.text;
+  return String(res || "");
+}
+
+function extractJSON(text){
+  if(!text) return null;
+  let s = text.trim();
+  s = s.replace(/^```json\s*/i,"").replace(/^```\s*/,"").replace(/```$/,"").trim();
+  const start = s.indexOf("{"), end = s.lastIndexOf("}");
+  if(start >= 0 && end > start) s = s.slice(start, end+1);
+  try{ return JSON.parse(s); }catch(e){ return null; }
+}
+
+async function generateInternetLesson(subjectName, grade, topic){
+  const wiki = await fetchWikipediaSummary(topic || `${subjectName} ${grade} класс`);
+  const prompt = `
+Ты — добрый котик-учитель для школьника ${grade} класса (Россия).
+Предмет: ${subjectName}. Тема: ${topic || "базовая тема по предмету"}.
+${wiki ? "Факты из Википедии:\n" + wiki : ""}
+
+Сделай короткий интерактивный урок на русском языке.
+Верни СТРОГО JSON:
+{
+  "title": "Название урока",
+  "theory": "Объяснение простыми словами (2-4 предложения, можно с <b> и <br>)",
+  "catTip": "Короткая фраза котика (1 предложение, с 'мяу')",
+  "ex": ["Пример 1", "Пример 2"],
+  "questions": [
+    {"type":"choice","instruction":"Что сделать","howto":"Как решить","q":"Вопрос","options":["A","B","C"],"correct":1,"explain":"Почему так"},
+    {"type":"fill","instruction":"Что сделать","howto":"Как сделать","q":"Вопрос с ___","answer":["ответ"],"explain":"Почему так"}
+  ]
+}
+4 вопроса: 2 choice и 2 fill.`;
+  let aiText = "";
+  try{ aiText = await askPuterAI(prompt); }
+  catch(e){ return buildFallbackFromWiki(subjectName, grade, topic, wiki); }
+  const parsed = extractJSON(aiText);
+  if(!parsed || !parsed.title) return buildFallbackFromWiki(subjectName, grade, topic, wiki);
+
+  const qArr = (parsed.questions||[]).map(q=>{
+    if(q.type === "fill"){
+      return F(q.instruction||"Впиши ответ.", q.howto||"Вспомни правило.", q.q, q.answer||[""], q.explain||"");
+    }
+    return Q(q.instruction||"Выбери вариант.", q.howto||"Подумай.", q.q, q.options||["Да","Нет"], q.correct||0, q.explain||"");
+  });
+  const lesson = buildLesson({
+    grade, title: parsed.title,
+    theory: parsed.theory || wiki || "Тема урока.",
+    catTip: parsed.catTip || "Мяу! Я объясню тему шаг за шагом.",
+    ex: parsed.ex || [], q: qArr
+  });
+  lesson.ai = true;
+  lesson.subjectId = "ai";
+  return lesson;
+}
+
+function buildFallbackFromWiki(subjectName, grade, topic, wiki){
+  const text = wiki || `Тема: ${topic || subjectName} (${grade} класс).`;
+  const t = topic || subjectName;
+  const lesson = buildLesson({
+    grade, title: `${t} (из интернета)`,
+    theory: text,
+    catTip: "Мяу! Я взял объяснение из Википедии.",
+    ex: [`Предмет: ${subjectName}`, `Класс: ${grade}`],
+    q: [
+      Q("Проверка понимания.","Выбери вариант по теме.", `О чём урок: «${t}»?`, ["О теме урока","Ни о чём","О еде"], 0, "Это тема урока."),
+      F("Впиши слово из темы.","Напиши ключевое слово.", `Напиши слово «${t.split(" ")[0]}»`, [t.split(" ")[0]], "Верно!")
+    ]
+  });
+  lesson.ai = true;
+  lesson.subjectId = "ai";
+  return lesson;
+}
+
+async function explainWithCat(question){
+  state.catAnswer = "Котик ищет ответ в интернете... 🐾";
+  state.modal = "cat";
+  render();
+  const wiki = await fetchWikipediaSummary(question);
+  try{
+    const prompt = `Ты — добрый котик-учитель. Объясни школьнику простыми словами:
+"${question}"
+${wiki ? "Факты из Википедии:\n"+wiki : ""}
+Ответь 3-5 предложениями на русском. В конце добавь "Мяу!" и совет, как запомнить.`;
+    const txt = await askPuterAI(prompt, 14000);
+    state.catAnswer = (txt||"").trim() || (wiki || "Мяу! Не удалось получить ответ.");
+  }catch(e){
+    state.catAnswer = wiki
+      ? "🐱 Из Википедии:\n\n" + wiki + "\n\nМяу! Нажми «Сделать урок из этой темы»."
+      : "Мяу... Не получилось подключиться к ИИ. Проверь интернет.";
+  }
+  render();
+}
+
+/* ====== ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ ====== */
+async function syncCloud(){
+  if(state.syncing) return;
+  state.syncing = true;
+  showToast("☁️ Подключаюсь к облаку...");
+  try{
+    if(typeof puter === "undefined" || !puter.kv) throw new Error("Puter KV недоступен");
+    let signedIn = false;
+    try{ signedIn = puter.auth && (await puter.auth.isSignedIn()); }catch(e){ signedIn = false; }
+    if(!signedIn && puter.auth && puter.auth.signIn){
+      await puter.auth.signIn();
+    }
+    const key = "catlearn_progress_" + normalizeEmail(state.userEmail || "guest");
+    const local = exportProgress();
+    let remote = null;
+    try{
+      const rawRemote = await puter.kv.get(key);
+      if(rawRemote){
+        remote = typeof rawRemote === "string" ? JSON.parse(rawRemote) : rawRemote;
+      }
+    }catch(e){ remote = null; }
+
+    if(remote && (remote.updatedAt || 0) > (local.updatedAt || 0)){
+      // merge: объединяем пройденные уроки и берём большие XP/серию
+      const merged = {
+        ...remote,
+        completedLessons: Array.from(new Set([...(remote.completedLessons||[]), ...(local.completedLessons||[])])),
+        badges: Array.from(new Set([...(remote.badges||[]), ...(local.badges||[])])),
+        xp: Math.max(remote.xp||0, local.xp||0),
+        streak: Math.max(remote.streak||0, local.streak||0),
+        updatedAt: Date.now()
+      };
+      applyProgress(merged);
+      saveState();
+      showToast("☁️ Загружен прогресс из облака!");
+    } else {
+      await puter.kv.set(key, JSON.stringify(local));
+      showToast("☁️ Прогресс сохранён в облако!");
+    }
+  }catch(e){
+    showToast("⚠️ Облако недоступно, но прогресс сохранён на устройстве");
+  }
+  state.syncing = false;
+  render();
+}
+
+/* ====== АВТОРИЗАЦИЯ ====== */
+function switchAuthMode(m){ state.authMode = m; state.authError = ""; render(); }
+
+async function submitAuth(){
+  if(state.authBusy) return;
+  const email = normalizeEmail(document.getElementById("authEmail")?.value);
+  const pass = document.getElementById("authPass")?.value || "";
+  const name = (document.getElementById("authName")?.value || "").trim();
+
+  if(!isValidEmail(email)){ state.authError = "Введи корректную почту (например, name@mail.ru)"; render(); return; }
+  if(pass.length < 4){ state.authError = "Пароль должен быть не короче 4 символов"; render(); return; }
+  if(state.authMode === "register" && !name){ state.authError = "Введи имя"; render(); return; }
+
+  state.authBusy = true; state.authError = "";
+  render();
+
+  const users = getUsers();
+  const hash = await hashPass(pass);
+
+  if(state.authMode === "register"){
+    if(users[email]){ state.authError = "Такая почта уже зарегистрирована. Войди."; state.authBusy = false; render(); return; }
+    users[email] = { name, passHash: hash, createdAt: Date.now() };
+    saveUsers(users);
+    localStorage.setItem(SESSION_KEY, email);
+    state.userEmail = email;
+    let p = loadProgressFor(email);
+    if(!p){ p = defaultProgress(name); localStorage.setItem(progressKey(email), JSON.stringify(p)); }
+    applyProgress(p);
+    state.authBusy = false;
+    state.screen = "home";
+    state.catText = "Мяу! Аккаунт создан. Я сохранил твой прогресс по почте!";
+    saveState(); render();
+    return;
+  }
+
+  // login
+  const u = users[email];
+  if(!u){ state.authError = "Аккаунт с такой почтой не найден. Зарегистрируйся."; state.authBusy = false; render(); return; }
+  if(u.passHash !== hash){ state.authError = "Неверный пароль"; state.authBusy = false; render(); return; }
+
+  localStorage.setItem(SESSION_KEY, email);
+  state.userEmail = email;
+  let p = loadProgressFor(email);
+  if(!p){ p = defaultProgress(u.name); localStorage.setItem(progressKey(email), JSON.stringify(p)); }
+  applyProgress(p);
+  state.authBusy = false;
+  state.screen = "home";
+  state.catText = `С возвращением, ${state.name}! Твой прогресс на месте 🐾`;
+  render();
+}
+
+function loginAsGuest(){
+  state.userEmail = "guest";
+  let p = loadProgressFor("guest");
+  if(!p){ p = defaultProgress("Гость"); localStorage.setItem(progressKey("guest"), JSON.stringify(p)); }
+  applyProgress(p);
+  state.screen = "home";
+  render();
+}
+
+function logout(){
+  saveState();
+  localStorage.removeItem(SESSION_KEY);
+  state.userEmail = null;
+  state.screen = "auth";
+  state.authMode = "login";
+  state.authError = "";
+  render();
+}
+
+/* ====== RENDER ====== */
+const app = document.getElementById("app");
+function render(){
+  if(state.screen === "auth") renderAuth();
+  else if(state.screen === "home") renderHome();
+  else if(state.screen === "lesson") renderLesson();
+  else if(state.screen === "summary") renderSummary();
+  if(state.modal === "cat") renderCatModal();
+}
+
+/* ---------- AUTH ---------- */
+function renderAuth(){
+  const isReg = state.authMode === "register";
+  app.innerHTML = `
+    <div class="scroll-area anim-slide">
+      <div style="text-align:center;margin:6px 0 10px">
+        <div class="cat-svg-wrap" style="margin:0 auto;width:86px;height:86px">${CAT_SVG}</div>
+        <h1 style="font-size:22px;font-weight:800;margin-top:6px">Котик Учит 🐱</h1>
+        <p style="color:var(--muted);font-size:13px;margin-top:4px">Аккаунт по почте · прогресс не сбрасывается</p>
       </div>
-      <div class="section-label">Минут в день</div>
-      <div class="goal-options">
-        ${goals.map(g=>`
-          <div class="goal-option ${g===state.dailyGoalMin?'selected':''}" onclick="selectGoal(${g})">${g} мин</div>`).join("")}
+
+      <div class="auth-tabs">
+        <div class="auth-tab ${!isReg?'active':''}" onclick="switchAuthMode('login')">Вход</div>
+        <div class="auth-tab ${isReg?'active':''}" onclick="switchAuthMode('register')">Регистрация</div>
       </div>
-      <div class="section-label">Как тебя зовут?</div>
-      <input class="text-input" id="nameInput" placeholder="Введи имя"
-        value="${(state.name||'').replace(/"/g,'&quot;')}"
-        oninput="state.name=this.value; updateStartBtn()">
-      <div style="margin-top:auto;padding-top:24px;">
-        <button class="btn block" id="startBtn" onclick="startLearning()"
-          ${(!state.name||!state.name.trim())?'disabled':''}>Начать учиться 🚀</button>
+
+      <div class="field-label">Почта (Email)</div>
+      <input class="text-input" id="authEmail" type="email" placeholder="name@mail.ru" autocomplete="email">
+
+      ${isReg ? `
+        <div class="field-label">Имя</div>
+        <input class="text-input" id="authName" placeholder="Как тебя зовут?" autocomplete="name">
+      ` : ""}
+
+      <div class="field-label">Пароль</div>
+      <input class="text-input" id="authPass" type="password" placeholder="Минимум 4 символа" autocomplete="${isReg?'new-password':'current-password'}"
+        onkeydown="if(event.key==='Enter') submitAuth()">
+
+      ${state.authError ? `<div class="auth-error">${state.authError}</div>` : ""}
+
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+        <button class="btn block" onclick="submitAuth()" ${state.authBusy?'disabled':''}>
+          ${state.authBusy ? '<span class="loader"></span>Подожди...' : (isReg ? 'Создать аккаунт 🚀' : 'Войти')}
+        </button>
+        <button class="btn secondary block" onclick="loginAsGuest()">Продолжить как гость</button>
       </div>
     </div>`;
 }
-function updateStartBtn(){
-  const b=document.getElementById("startBtn");
-  if(b) b.disabled=!state.name||!state.name.trim();
-}
-function selectSubject(i){ state.currentSubject=i; render(); }
-function selectGoal(g){ state.dailyGoalMin=g; render(); }
-function startLearning(){
-  if(!state.name||!state.name.trim()) return;
-  state.name=state.name.trim();
-  saveState(); state.screen="home"; render();
-}
 
 /* ---------- HOME ---------- */
+function currentSubjectObj(){ return OFFLINE_DB.subjects[state.currentSubject] || OFFLINE_DB.subjects[0]; }
 function filteredLessons(){
-  const subj=DB.subjects[state.currentSubject]||DB.subjects[0];
-  if(state.currentGradeFilter==="all") return subj.lessons.map((l,i)=>({lesson:l,index:i}));
-  if(state.currentGradeFilter==="1-4") return subj.lessons.map((l,i)=>({lesson:l,index:i})).filter(x=>x.lesson.grade<=4);
-  if(state.currentGradeFilter==="5-9") return subj.lessons.map((l,i)=>({lesson:l,index:i})).filter(x=>x.lesson.grade>=5&&x.lesson.grade<=9);
-  if(state.currentGradeFilter==="10-11") return subj.lessons.map((l,i)=>({lesson:l,index:i})).filter(x=>x.lesson.grade>=10);
-  const g=parseInt(state.currentGradeFilter);
-  return subj.lessons.map((l,i)=>({lesson:l,index:i})).filter(x=>x.lesson.grade===g);
+  const subj = currentSubjectObj();
+  const all = subj.lessons.map((l,i)=>({lesson:l,index:i}));
+  if(state.currentGradeFilter==="all") return all;
+  if(state.currentGradeFilter==="1-4") return all.filter(x=>x.lesson.grade<=4);
+  if(state.currentGradeFilter==="5-9") return all.filter(x=>x.lesson.grade>=5&&x.lesson.grade<=9);
+  if(state.currentGradeFilter==="10-11") return all.filter(x=>x.lesson.grade>=10);
+  return all.filter(x=>x.lesson.grade===parseInt(state.currentGradeFilter));
 }
+
 function renderHome(){
-  const subj=DB.subjects[state.currentSubject]||DB.subjects[0];
-  const goalPct=Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
-  const lvl=levelFromXp(state.xp);
-  const list=filteredLessons();
-  const filters=["all","1-4","5-9","10-11",...Array.from({length:11},(_,i)=>String(i+1))];
-  const filterLabels={all:"Все классы","1-4":"1–4 класс","5-9":"5–9 класс","10-11":"10–11 класс"};
-  app.innerHTML=`
-    <div class="home-header">
-      <div>
-        <div class="home-greeting">Привет, ${state.name}! 👋</div>
-        <div style="font-size:13px;color:#afafaf;">Уровень ${lvl} · ${state.xp} XP</div>
+  const subj = currentSubjectObj();
+  const goalPct = Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
+  const list = filteredLessons();
+  const filters = ["all","1-4","5-9","10-11",...Array.from({length:11},(_,i)=>String(i+1))];
+  const labels = {all:"Все классы","1-4":"1–4","5-9":"5–9","10-11":"10–11"};
+
+  app.innerHTML = `
+    <div class="scroll-area" style="padding-bottom:6px">
+      <div class="home-header">
+        <div>
+          <div class="home-greeting">Привет, ${state.name}! 👋</div>
+          <div style="font-size:12px;color:var(--muted)">Уровень ${levelFromXp(state.xp)} · ${state.xp} XP</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+          <span class="pill user" title="Аккаунт">📧 ${state.userEmail || "гость"}</span>
+          <button class="btn secondary small" onclick="toggleSound()">${state.soundOn?'🔊':'🔇'}</button>
+          <button class="btn secondary small" onclick="logout()">Выйти</button>
+        </div>
       </div>
-      <button class="btn secondary" style="padding:10px 14px;font-size:14px;" onclick="toggleSound()">
-        ${state.soundOn?"🔊":"🔇"}
-      </button>
-    </div>
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-icon">${streakEmoji(state.streak)}</div><div class="stat-value">${state.streak}</div><div class="stat-label">дней подряд</div></div>
-      <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">${state.xp}</div><div class="stat-label">всего XP</div></div>
-      <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${state.badges.length}</div><div class="stat-label">бейджей</div></div>
-    </div>
-    <div style="padding:0 20px 12px;">
-      <div style="display:flex;justify-content:space-between;font-size:13px;color:#afafaf;margin-bottom:6px;">
-        <span>Цель на сегодня</span><span>${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин</span>
+
+      <div class="cat-card">
+        <div class="cat-svg-wrap">${CAT_SVG}</div>
+        <div class="cat-bubble">
+          <b>Котик-учитель:</b><br>${state.catText}
+          <div class="cat-actions">
+            <button class="cat-mini-btn" onclick="openCatModal()">💬 Спросить котика</button>
+            <button class="cat-mini-btn cloud" onclick="syncCloud()" ${state.syncing?'disabled':''}>
+              ${state.syncing?'☁️ Синхр...':'☁️ Облако'}
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="progress-outer"><div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'#58cc02':'#1cb0f6'};"></div></div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon">${streakEmoji(state.streak)}</div><div class="stat-value">${state.streak}</div><div class="stat-label">дней подряд</div></div>
+        <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">${state.xp}</div><div class="stat-label">XP</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${state.badges.length}</div><div class="stat-label">бейджей</div></div>
+      </div>
+
+      <div class="internet-box">
+        <h3>🌐 Урок из интернета (любая тема 1–11 кл.)</h3>
+        <div class="internet-row">
+          <select id="genSubj">
+            <option value="Английский" ${state.genSubject==="Английский"?"selected":""}>🇬🇧 Английский</option>
+            <option value="Немецкий" ${state.genSubject==="Немецкий"?"selected":""}>🇩🇪 Немецкий</option>
+            <option value="Математика" ${state.genSubject==="Математика"?"selected":""}>🧮 Математика</option>
+            <option value="Русский язык" ${state.genSubject==="Русский язык"?"selected":""}>🇷🇺 Русский</option>
+            <option value="Окружающий мир / Наука" ${state.genSubject==="Окружающий мир / Наука"?"selected":""}>🔬 Наука</option>
+            <option value="История" ${state.genSubject==="История"?"selected":""}>🏛 История</option>
+          </select>
+          <select id="genGrade">
+            ${Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===state.genGrade?'selected':''}>${i+1} класс</option>`).join("")}
+          </select>
+        </div>
+        <div class="internet-row">
+          <input id="genTopic" placeholder="Тема (например: дроби, Present Simple...)" value="${state.genTopic}">
+        </div>
+        <button class="btn purple block" onclick="generateOnlineLesson()" ${state.generating?'disabled':''}>
+          ${state.generating?'<span class="loader"></span>Котик ищет в интернете...':'🐱 Сгенерировать урок из интернета'}
+        </button>
+      </div>
     </div>
+
     <div class="subject-tabs">
-      ${DB.subjects.map((s,i)=>`
-        <div class="subject-tab ${i===state.currentSubject?'active':''}" onclick="switchSubject(${i})">
-          ${s.icon} ${s.name}
-        </div>`).join("")}
+      ${OFFLINE_DB.subjects.map((s,i)=>`
+        <div class="subject-tab ${i===state.currentSubject?'active':''}" onclick="switchSubject(${i})">${s.icon} ${s.name}</div>`).join("")}
     </div>
+
     <div class="grade-tabs">
       ${filters.map(f=>`
-        <div class="grade-tab ${f===state.currentGradeFilter?'active':''}" onclick="setGradeFilter('${f}')">
-          ${filterLabels[f]||(f+" класс")}
-        </div>`).join("")}
+        <div class="grade-tab ${f===state.currentGradeFilter?'active':''}" onclick="setGradeFilter('${f}')">${labels[f]||(f+" кл.")}</div>`).join("")}
     </div>
-    <div class="content" style="padding-top:0;">
-      ${list.length===0?`<p style="color:#afafaf;text-align:center;padding:24px;">В этом фильтре пока нет уроков</p>`:""}
+
+    <div class="scroll-area" style="padding-top:0">
       ${list.map(({lesson:l,index:i})=>{
-        const done=isLessonCompleted(subj,l);
+        const done = state.completedLessons.includes(lessonKey(subj.id,l));
         return `
-          <div class="lesson-item ${done?'completed':''}" onclick="startLesson(${i})">
+          <div class="lesson-item ${done?'completed':''}" onclick="startOfflineLesson(${i})">
             <div class="lesson-circle">${done?'✓':l.grade}</div>
             <div class="lesson-info">
               <div class="lesson-title"><span class="grade-badge">${l.grade} кл.</span>${l.title}</div>
-              <div class="lesson-meta">${l.estMin} мин · ${l.steps.length} заданий</div>
+              <div class="lesson-meta">${l.estMin} мин · ${l.steps.length} шагов</div>
             </div>
-            <div style="color:#afafaf;font-size:20px;">›</div>
+            <div style="color:var(--muted);font-size:20px">›</div>
           </div>`;
       }).join("")}
     </div>`;
@@ -418,187 +905,383 @@ function switchSubject(i){ state.currentSubject=i; saveState(); render(); }
 function setGradeFilter(f){ state.currentGradeFilter=f; saveState(); render(); }
 function toggleSound(){ state.soundOn=!state.soundOn; saveState(); render(); }
 
-/* ---------- LESSON ---------- */
-let pairCache={};
-function startLesson(lessonIndex){
-  state.currentLesson=lessonIndex;
-  state.step=0; state.selected=null; state.matched=[];
-  state.textAnswer=""; state.feedback=null;
-  state.screen="lesson"; pairCache={}; render();
-}
-function currentStep(){
-  return DB.subjects[state.currentSubject].lessons[state.currentLesson].steps[state.step];
-}
-function renderLesson(){
-  const subj=DB.subjects[state.currentSubject];
-  const lesson=subj.lessons[state.currentLesson];
-  const stepData=lesson.steps[state.step];
-  if(!stepData){ completeLesson(); return; }
-  const total=lesson.steps.length;
-  const pct=(state.step/total)*100;
-  let stepHTML="";
-  if(stepData.type==="theory"){
-    stepHTML=`
-      <h2 class="exercise-title">${stepData.title}</h2>
-      <div class="theory-content">${stepData.content}</div>
-      <div class="bottom-buttons"><button class="btn block" onclick="nextStep()">Продолжить</button></div>`;
+/* ---------- ГЕНЕРАЦИЯ ---------- */
+async function generateOnlineLesson(){
+  const subj = document.getElementById("genSubj")?.value || "Английский";
+  const grade = parseInt(document.getElementById("genGrade")?.value || "5");
+  const topic = (document.getElementById("genTopic")?.value || "").trim();
+  state.genSubject = subj; state.genGrade = grade; state.genTopic = topic;
+  state.generating = true;
+  state.catText = `Ищу в интернете тему «${topic || subj}» для ${grade} класса... 🐾`;
+  render();
+  try{
+    const lesson = await generateInternetLesson(subj, grade, topic || subj);
+    state.currentLessonData = lesson;
+    state.step = 0; state.selected = null; state.matched = [];
+    state.textAnswer = ""; state.feedback = null;
+    state.screen = "lesson";
+    state.online = true;
+  }catch(e){
+    state.catText = "Мяу... Не удалось сгенерировать урок. Проверь интернет.";
   }
-  else if(stepData.type==="choice"){
-    stepHTML=`
-      <div class="exercise-title">${stepData.q}</div>
+  state.generating = false;
+  render();
+}
+
+/* ---------- МОДАЛКА КОТИКА ---------- */
+function openCatModal(){ state.modal="cat"; state.catQuestion=""; state.catAnswer=""; render(); }
+function closeModal(){ state.modal=null; render(); }
+function renderCatModal(){
+  const old = document.querySelector(".modal-bg");
+  if(old) old.remove();
+  const bg = document.createElement("div");
+  bg.className = "modal-bg";
+  bg.onclick = e => { if(e.target === bg) closeModal(); };
+  bg.innerHTML = `
+    <div class="modal">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+        <div class="cat-svg-wrap" style="width:54px;height:54px">${CAT_SVG}</div>
+        <div>
+          <h2>Спроси котика 🐱</h2>
+          <div style="font-size:12px;color:var(--muted)">Википедия + ИИ</div>
+        </div>
+      </div>
+      <textarea id="catQ" placeholder="Например: объясни Present Simple, что такое дроби...">${state.catQuestion}</textarea>
+      <div style="display:flex;gap:8px">
+        <button class="btn purple" style="flex:1" onclick="submitCatQuestion()">Спросить</button>
+        <button class="btn secondary" onclick="closeModal()">Закрыть</button>
+      </div>
+      ${state.catAnswer ? `<div class="explain-result">${state.catAnswer}</div>
+        <button class="btn block" onclick="makeLessonFromCat()">🎓 Сделать урок из этой темы</button>` : ""}
+    </div>`;
+  document.body.appendChild(bg);
+}
+async function submitCatQuestion(){
+  const q = document.getElementById("catQ")?.value.trim();
+  if(!q) return;
+  state.catQuestion = q;
+  state.modal = "cat";
+  state.catAnswer = "Котик ищет ответ в интернете... 🐾";
+  render();
+  await explainWithCat(q);
+}
+function makeLessonFromCat(){
+  const q = state.catQuestion || "Интересная тема";
+  state.modal = null;
+  state.genTopic = q;
+  generateOnlineLessonFromTopic(q, 5, "Общая тема");
+}
+async function generateOnlineLessonFromTopic(topic, grade, subj){
+  state.generating = true;
+  state.screen = "home";
+  state.catText = `Готовлю урок по теме «${topic}»... 🐾`;
+  render();
+  try{
+    const lesson = await generateInternetLesson(subj, grade, topic);
+    state.currentLessonData = lesson;
+    state.step = 0; state.selected = null; state.matched = [];
+    state.textAnswer = ""; state.feedback = null;
+    state.screen = "lesson";
+  }catch(e){
+    state.catText = "Не получилось создать урок.";
+  }
+  state.generating = false;
+  render();
+}
+
+/* ---------- УРОК ---------- */
+let pairCache = {};
+function startOfflineLesson(index){
+  const subj = currentSubjectObj();
+  state.currentLesson = index;
+  state.currentLessonData = subj.lessons[index];
+  state.step = 0; state.selected = null; state.matched = [];
+  state.textAnswer = ""; state.feedback = null;
+  state.screen = "lesson"; pairCache = {};
+  render();
+}
+function activeLesson(){
+  if(state.currentLessonData) return state.currentLessonData;
+  return currentSubjectObj().lessons[state.currentLesson];
+}
+function currentStep(){ return activeLesson().steps[state.step]; }
+
+function renderLesson(){
+  const lesson = activeLesson();
+  const stepData = lesson.steps[state.step];
+  if(!stepData){ completeLesson(); return; }
+
+  const total = lesson.steps.length;
+  const pct = (state.step / total) * 100;
+  let bodyHTML = "", bottomHTML = "";
+  const catMoodEmoji = state.catMood==="happy"?"✨":state.catMood==="sad"?"💧":"🐾";
+
+  if(stepData.type === "theory"){
+    bodyHTML = `<h2 class="theory-title anim-slide">${stepData.title}</h2>
+      <div class="anim-slide" style="animation-delay:.05s">${stepData.content}</div>`;
+    bottomHTML = `<button class="btn block" onclick="nextStep()">Продолжить →</button>`;
+  }
+  else if(stepData.type === "choice"){
+    bodyHTML = `
+      <div class="task-box anim-slide"><span class="task-type">📌 Задание</span><br>${stepData.instruction||"Выбери правильный вариант."}</div>
+      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${stepData.howto||"Вспомни правило и выбери ответ."}</div>
+      <div class="exercise-title anim-slide" style="animation-delay:.07s">${stepData.q}</div>
       <div class="options">
         ${stepData.options.map((o,i)=>{
-          let cls="option";
+          let cls = "option anim-pop";
           if(state.feedback){
-            if(i===stepData.correct) cls+=" correct";
-            else if(i===state.selected&&!state.feedback.ok) cls+=" wrong";
-          } else if(state.selected===i) cls+=" selected";
-          return `<div class="${cls}" onclick="selectOption(${i})">${o}</div>`;
+            if(i===stepData.correct) cls += " correct";
+            else if(i===state.selected && !state.feedback.ok) cls += " wrong";
+          } else if(state.selected===i) cls += " selected";
+          return `<div class="${cls}" style="animation-delay:${i*.04}s" onclick="selectOption(${i})">${o}</div>`;
         }).join("")}
       </div>
-      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>`:""}
-      <div class="bottom-buttons">
-        ${state.feedback
-          ?(state.feedback.ok
-            ?`<button class="btn block" onclick="nextStep()">Продолжить</button>`
-            :`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
-          :`<button class="btn block" onclick="checkChoice()" ${state.selected===null?'disabled':''}>Проверить</button>`}
-      </div>`;
+      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>`:""}`;
+    bottomHTML = state.feedback
+      ? (state.feedback.ok
+          ? `<button class="btn block" onclick="nextStep()">Продолжить →</button>`
+          : `<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
+      : `<button class="btn block" onclick="checkChoice()" ${state.selected===null?'disabled':''}>Проверить</button>`;
   }
-  else if(stepData.type==="fill"){
-    stepHTML=`
-      <div class="exercise-title">${stepData.q}</div>
-      <input class="text-input" id="answerInput" placeholder="Введи ответ"
+  else if(stepData.type === "fill"){
+    bodyHTML = `
+      <div class="task-box anim-slide"><span class="task-type">✏️ Задание</span><br>${stepData.instruction||"Впиши правильный ответ."}</div>
+      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${stepData.howto||"Вспомни правило и напиши ответ."}</div>
+      <div class="exercise-title anim-slide" style="animation-delay:.07s">${stepData.q}</div>
+      <input class="text-input anim-slide" id="answerInput" placeholder="Введи ответ..."
         value="${state.textAnswer.replace(/"/g,'&quot;')}"
         oninput="state.textAnswer=this.value; updateFillBtn()"
         onkeydown="if(event.key==='Enter'&&!state.feedback) checkFill()"
         ${state.feedback?'disabled':''}>
-      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>`:""}
-      <div class="bottom-buttons">
-        ${state.feedback
-          ?(state.feedback.ok
-            ?`<button class="btn block" onclick="nextStep()">Продолжить</button>`
-            :`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
-          :`<button class="btn block" id="fillBtn" onclick="checkFill()" ${!state.textAnswer.trim()?'disabled':''}>Проверить</button>`}
-      </div>`;
-    setTimeout(()=>{const inp=document.getElementById("answerInput"); if(inp&&!state.feedback) inp.focus();},50);
+      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>`:""}`;
+    bottomHTML = state.feedback
+      ? (state.feedback.ok
+          ? `<button class="btn block" onclick="nextStep()">Продолжить →</button>`
+          : `<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
+      : `<button class="btn block" id="fillBtn" onclick="checkFill()" ${!state.textAnswer.trim()?'disabled':''}>Проверить</button>`;
+    setTimeout(()=>{ const inp=document.getElementById("answerInput"); if(inp&&!state.feedback) inp.focus(); }, 80);
   }
-  app.innerHTML=`
+  else if(stepData.type === "match"){
+    const order = shuffledRight(stepData);
+    bodyHTML = `
+      <div class="task-box anim-slide"><span class="task-type">🧩 Задание</span><br>${stepData.instruction||"Сопоставь пары."}</div>
+      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${stepData.howto||"Нажми слева, затем справа."}</div>
+      <div class="exercise-title anim-slide" style="animation-delay:.07s">${stepData.q}</div>
+      <div class="pairs">
+        ${stepData.left.map((l,i)=>{
+          const id="L"+i, m=state.matched.includes(id), sel=state.selected===id?"selected":"";
+          return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${l}</div>`;
+        }).join("")}
+        ${order.map(p=>{
+          const id="R"+p.origIdx, m=state.matched.includes(id), sel=state.selected===id?"selected":"";
+          return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${p.text}</div>`;
+        }).join("")}
+      </div>
+      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>`:""}`;
+    bottomHTML = state.feedback && state.feedback.ok
+      ? `<button class="btn block" onclick="nextStep()">Продолжить →</button>`
+      : `<button class="btn block" disabled>Сопоставь все пары</button>`;
+  }
+
+  app.innerHTML = `
     <div class="lesson-header">
       <button class="close-btn" onclick="exitLesson()">×</button>
-      <div class="progress-outer" style="flex:1;"><div class="progress-inner" style="width:${pct}%;"></div></div>
-      <div style="font-size:13px;color:#afafaf;font-weight:600;">${state.step+1}/${total}</div>
+      <div class="progress-outer" style="flex:1"><div class="progress-inner" style="width:${pct}%"></div></div>
+      <div style="font-size:12px;color:var(--muted);font-weight:800">${state.step+1}/${total}</div>
     </div>
-    <div class="content">${stepHTML}</div>`;
+    <div class="scroll-area">
+      <div class="cat-card" style="padding:10px">
+        <div class="cat-svg-wrap" style="width:56px;height:56px">${CAT_SVG}</div>
+        <div class="cat-bubble"><b>Котик ${catMoodEmoji}:</b><br>${state.catText}</div>
+      </div>
+      ${bodyHTML}
+    </div>
+    <div class="bottom-bar" id="bottomBar">${bottomHTML}</div>`;
 }
-function exitLesson(){ saveState(); pairCache={}; state.screen="home"; render(); }
+function shuffledRight(stepData){
+  const key = (activeLesson().title) + ":" + state.step;
+  if(!pairCache[key]){
+    const arr = stepData.right.map((t,i)=>({text:t, origIdx:i}));
+    for(let i=arr.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]] = [arr[j],arr[i]];
+    }
+    pairCache[key] = arr;
+  }
+  return pairCache[key];
+}
+function exitLesson(){ saveState(); pairCache={}; state.screen="home"; state.currentLessonData=null; render(); }
 function updateFillBtn(){ const b=document.getElementById("fillBtn"); if(b) b.disabled=!state.textAnswer.trim(); }
 function selectOption(i){ if(state.feedback) return; state.selected=i; render(); }
+
 function checkChoice(){
-  const s=currentStep();
+  const s = currentStep();
   if(state.selected===null) return;
   if(state.selected===s.correct){
     state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};
-    state.xp+=10; sndCorrect();
+    state.xp+=10; sndCorrect(); vibrate(25);
+    showXpFloat("+10 XP", window.innerWidth/2-25, 110);
+    burstConfetti(window.innerWidth/2, 160);
+    state.catMood="happy"; state.catText="Мяу! Точно в цель! +10 XP 🎉";
   } else {
     state.feedback={ok:false,text:"❌ Неверно. "+(s.explain||"")};
-    sndWrong();
+    sndWrong(); vibrate([40,30,40]);
+    state.catMood="sad"; state.catText="Почти! Перечитай «Как делать» и попробуй снова.";
   }
   saveState(); render();
 }
 function checkFill(){
-  const s=currentStep();
-  const ans=state.textAnswer.trim().toLowerCase();
+  const s = currentStep();
+  const ans = state.textAnswer.trim().toLowerCase();
   if(!ans) return;
-  const correct=s.answer.some(a=>a.toLowerCase()===ans);
+  const correct = s.answer.some(a=>a.toLowerCase()===ans);
   if(correct){
     state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};
-    state.xp+=10; sndCorrect();
+    state.xp+=10; sndCorrect(); vibrate(25);
+    showXpFloat("+10 XP", window.innerWidth/2-25, 110);
+    burstConfetti(window.innerWidth/2, 160);
+    state.catMood="happy"; state.catText="Супер! +10 XP! 🐾";
   } else {
     state.feedback={ok:false,text:"❌ Неверно. Правильно: «"+s.answer[0]+"». "+(s.explain||"")};
-    sndWrong();
+    sndWrong(); vibrate([40,30,40]);
+    state.catMood="sad"; state.catText="Не беда, посмотри ответ выше и попробуй ещё.";
   }
   saveState(); render();
 }
+function clickPair(id){
+  if(state.feedback) return;
+  if(state.matched.includes(id)) return;
+  if(state.selected===null){ state.selected=id; }
+  else if(state.selected===id){ state.selected=null; }
+  else {
+    const a=state.selected, b=id;
+    if(a[0]===b[0]){ state.selected=id; }
+    else {
+      const leftId=a[0]==="L"?a:b, rightId=a[0]==="R"?a:b;
+      const li=parseInt(leftId.slice(1)), ri=parseInt(rightId.slice(1));
+      const s=currentStep();
+      if(s.pairs[li]===ri){
+        state.matched.push(leftId,rightId); state.selected=null;
+        sndCorrect(); vibrate(20);
+        if(state.matched.length===s.left.length*2){
+          state.feedback={ok:true,text:"✅ Все пары верны! "+(s.explain||"")};
+          state.xp+=10;
+          showXpFloat("+10 XP", window.innerWidth/2-25, 110);
+          burstConfetti(window.innerWidth/2, 160);
+          state.catMood="happy"; state.catText="Все пары найдены! +10 XP 🎉";
+          saveState();
+        }
+      } else {
+        state.selected=null; sndWrong(); vibrate([30,20,30]);
+        state.catMood="sad"; state.catText="Не та пара. Попробуй ещё!";
+      }
+    }
+  }
+  render();
+}
 function nextStep(){
   state.step++; state.selected=null; state.matched=[];
-  state.textAnswer=""; state.feedback=null; render();
+  state.textAnswer=""; state.feedback=null;
+  state.catMood="idle"; state.catText="Следующий шаг! Читай «Как делать».";
+  render();
 }
 function retryStep(){
-  state.feedback=null; state.selected=null;
-  state.textAnswer=""; state.matched=[]; render();
+  state.feedback=null; state.selected=null; state.textAnswer=""; state.matched=[];
+  state.catMood="idle"; state.catText="Вперёд! Попробуй снова.";
+  render();
 }
 
-/* ---------- COMPLETE ---------- */
+/* ---------- ЗАВЕРШЕНИЕ ---------- */
 function completeLesson(){
-  const subj=DB.subjects[state.currentSubject];
-  const lesson=subj.lessons[state.currentLesson];
-  const key=lessonKey(subj,lesson);
-  const isFirst=!state.completedLessons.includes(key);
+  const lesson = activeLesson();
+  const key = (lesson.subjectId||currentSubjectObj().id) + ":" + lesson.title;
+  const isFirst = !state.completedLessons.includes(key);
   if(isFirst) state.completedLessons.push(key);
-  state.todayMin+=lesson.estMin;
-  const todayStr=today();
-  if(state.lastStudyDate!==todayStr){
+  state.todayMin += lesson.estMin || 3;
+
+  const todayStr = today();
+  if(state.lastStudyDate !== todayStr){
     if(state.lastStudyDate){
       const last=new Date(state.lastStudyDate), now=new Date();
       const diff=Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));
-      state.streak=diff===1?state.streak+1:1;
-    } else state.streak=1;
-    state.lastStudyDate=todayStr;
+      state.streak = diff===1 ? state.streak+1 : 1;
+    } else state.streak = 1;
+    state.lastStudyDate = todayStr;
   }
-  if(isFirst) state.xp+=20;
-  const newBadges=checkBadges();
+  if(isFirst) state.xp += 20;
+  const newBadges = checkBadges();
   saveState(); sndComplete();
-  state.summaryInfo={
-    lessonTitle:lesson.title, subjectName:subj.name, grade:lesson.grade,
-    isFirst, newBadges, mins:lesson.estMin,
-    xpFromSteps:lesson.steps.filter(s=>s.type!=="theory").length*10
+  burstConfetti(window.innerWidth/2, window.innerHeight/2);
+  burstConfetti(window.innerWidth/2-60, window.innerHeight/2);
+  burstConfetti(window.innerWidth/2+60, window.innerHeight/2);
+
+  state.summaryInfo = {
+    lessonTitle: lesson.title, grade: lesson.grade || "",
+    subjectName: lesson.ai ? "Интернет+ИИ" : currentSubjectObj().name,
+    isFirst, newBadges, mins: lesson.estMin || 3,
+    xpFromSteps: lesson.steps.filter(s=>s.type!=="theory").length*10
   };
-  state.screen="summary"; render();
+  state.currentLessonData = null;
+  state.screen = "summary";
+  render();
 }
 
-/* ---------- SUMMARY ---------- */
+/* ---------- ИТОГ ---------- */
 function renderSummary(){
-  const info=state.summaryInfo||{};
-  const goalPct=Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
-  const totalGain=info.xpFromSteps+(info.isFirst?20:0);
-  app.innerHTML=`
-    <div class="content">
+  const info = state.summaryInfo || {};
+  const goalPct = Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
+  const totalGain = info.xpFromSteps + (info.isFirst?20:0);
+  app.innerHTML = `
+    <div class="scroll-area">
       <div class="summary">
         <div class="badge-icon">🏆</div>
         <h1>Урок пройден!</h1>
-        <p style="color:#afafaf;">${info.subjectName} · ${info.grade} класс · ${info.lessonTitle}</p>
+        <p style="color:var(--muted);font-size:14px">${info.subjectName} · ${info.grade?info.grade+" класс · ":""}${info.lessonTitle}</p>
         <div class="xp-gain">+${totalGain} XP</div>
         <div class="card">
-          <b>⏱ Ты занимался ~${info.mins} мин</b><br>
-          Дневная цель: ${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин
-          <div class="progress-outer" style="margin:8px 0 0;">
-            <div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'#58cc02':'#1cb0f6'};"></div>
-          </div>
+          <b>⏱ ~${info.mins} мин</b><br>
+          Цель: ${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин
+          <div class="progress-outer" style="margin:8px 0 0"><div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'var(--green)':'var(--blue)'}"></div></div>
         </div>
-        ${info.newBadges&&info.newBadges.length?`
-          <div class="card" style="background:#fff7e0;">
+        ${info.newBadges && info.newBadges.length ? `
+          <div class="card" style="background:#fff7e0">
             <b>🎉 Новые бейджи:</b>
-            ${info.newBadges.map(b=>`<div style="margin-top:8px;">${b.icon} <b>${b.name}</b> — ${b.desc}</div>`).join("")}
+            ${info.newBadges.map(b=>`<div style="margin-top:8px">${b.icon} <b>${b.name}</b> — ${b.desc}</div>`).join("")}
           </div>`:""}
         <div class="card">
           <b>📊 Прогресс</b><br>
           🔥 Серия: ${state.streak}<br>
           ⚡ Всего XP: ${state.xp}<br>
-          ⭐ Уровень: ${levelFromXp(state.xp)}<br>
-          📚 Пройдено уроков: ${state.completedLessons.length} / ${getAllLessonCount()}
-        </div>
-        <div style="margin-top:24px;">
-          <button class="btn block" onclick="backToHome()">На главную</button>
+          ⭐ Уровень: ${levelFromXp(state.xp)}
         </div>
       </div>
+    </div>
+    <div class="bottom-bar">
+      <button class="btn block" onclick="backToHome()">На главную</button>
     </div>`;
 }
 function backToHome(){ pairCache={}; state.screen="home"; render(); }
 
 /* ====== INIT ====== */
-loadState();
-render();
+(function init(){
+  const sessionEmail = localStorage.getItem(SESSION_KEY);
+  if(sessionEmail){
+    const email = normalizeEmail(sessionEmail);
+    const users = getUsers();
+    if(users[email]){
+      state.userEmail = email;
+      const p = loadProgressFor(email) || defaultProgress(users[email].name);
+      applyProgress(p);
+      state.screen = "home";
+      state.catText = `С возвращением, ${state.name}! Прогресс сохранён 🐾`;
+    } else {
+      state.screen = "auth";
+    }
+  } else {
+    state.screen = "auth";
+  }
+  render();
+})();
 </script>
 </body>
 </html>
