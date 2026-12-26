@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DuoClone — Учись играя</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f7f7f7; color: #3c3c3c;
+    display: flex; justify-content: center; min-height: 100vh;
+  }
+  #app {
+    width: 100%; max-width: 540px;
+    background: #fff; min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  .content { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+
+  .btn {
+    padding: 14px 20px; border: none; border-radius: 14px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    background: #58cc02; color: #fff;
+    box-shadow: 0 4px 0 #46a302;
+    transition: all 0.1s;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #46a302; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.secondary {
+    background: #fff; color: #3c3c3c;
+    border: 2px solid #e5e5e5; box-shadow: 0 4px 0 #e5e5e5;
+  }
+  .btn.secondary:active { box-shadow: 0 2px 0 #e5e5e5; }
+  .btn.block { width: 100%; display: block; }
+
+  .home-header {
+    padding: 16px 20px; display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .home-greeting { font-size: 20px; font-weight: 700; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    padding: 0 20px 16px;
+  }
+  .stat-card {
+    background: #f7f7f7; border-radius: 14px; padding: 12px; text-align: center;
+  }
+  .stat-card .stat-icon { font-size: 22px; }
+  .stat-card .stat-value { font-weight: 700; font-size: 18px; margin-top: 4px; }
+  .stat-card .stat-label { font-size: 11px; color: #afafaf; margin-top: 2px; }
+
+  .progress-outer {
+    height: 12px; background: #e5e5e5; border-radius: 8px;
+    overflow: hidden;
+  }
+  .progress-inner {
+    height: 100%; background: #58cc02;
+    transition: width 0.3s ease; border-radius: 8px;
+  }
+
+  .subject-tabs {
+    display: flex; gap: 8px; padding: 0 20px 16px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .subject-tabs::-webkit-scrollbar { display: none; }
+  .subject-tab {
+    padding: 10px 16px; border-radius: 100px;
+    border: 2px solid #e5e5e5; background: #fff;
+    cursor: pointer; font-weight: 600; font-size: 14px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .subject-tab.active {
+    background: #58cc02; color: #fff; border-color: #58cc02;
+  }
+
+  .lesson-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px; margin-bottom: 10px;
+    background: #fff; border: 2px solid #e5e5e5;
+    border-radius: 14px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lesson-item:hover { border-color: #1cb0f6; }
+  .lesson-item.completed { background: #f0fbe7; border-color: #58cc02; }
+  .lesson-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    color: #fff; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 16px;
+    flex-shrink: 0; background: #e5e5e5;
+  }
+  .lesson-item.completed .lesson-circle { background: #58cc02; }
+  .lesson-info { flex: 1; }
+  .lesson-title { font-weight: 700; font-size: 15px; }
+  .lesson-meta { font-size: 12px; color: #afafaf; margin-top: 2px; }
+
+  .lesson-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px; border-bottom: 2px solid #e5e5e5;
+  }
+  .close-btn {
+    background: none; border: none; font-size: 26px;
+    cursor: pointer; color: #afafaf; line-height: 1;
+  }
+
+  .theory-content { line-height: 1.6; font-size: 16px; margin-bottom: 16px; }
+  .theory-content ul { padding-left: 22px; line-height: 1.8; }
+  .theory-content .formula {
+    background: #f7f7f7; border: 2px solid #e5e5e5;
+    border-radius: 12px; padding: 14px; margin: 12px 0;
+  }
+  .theory-content .example {
+    background: #f0fbe7; border-radius: 12px; padding: 12px;
+    color: #46a302; font-weight: 600; margin: 8px 0;
+  }
+
+  .exercise-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    padding: 16px; border: 2px solid #e5e5e5;
+    border-radius: 14px; cursor: pointer; background: #fff;
+    transition: all 0.15s; font-size: 16px;
+  }
+  .option:hover { border-color: #1cb0f6; }
+  .option.selected { border-color: #1cb0f6; background: #e7f6ff; }
+  .option.correct { border-color: #58cc02; background: #f0fbe7; }
+  .option.wrong { border-color: #ff4b4b; background: #ffe7e7; }
+
+  .text-input {
+    width: 100%; padding: 16px; font-size: 16px;
+    border: 2px solid #e5e5e5; border-radius: 14px;
+    outline: none; margin: 12px 0; font-family: inherit;
+  }
+  .text-input:focus { border-color: #1cb0f6; }
+  .text-input:disabled { background: #f7f7f7; color: #afafaf; }
+
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair-item {
+    padding: 14px 10px; border: 2px solid #e5e5e5;
+    border-radius: 12px; cursor: pointer; text-align: center;
+    font-size: 14px; background: #fff; transition: all 0.15s;
+    min-height: 56px; display: flex; align-items: center; justify-content: center;
+  }
+  .pair-item.selected { border-color: #1cb0f6; background: #e7f6ff; }
+  .pair-item.matched {
+    border-color: #58cc02; background: #f0fbe7;
+    opacity: 0.5; pointer-events: none;
+  }
+
+  .feedback {
+    padding: 14px; border-radius: 12px; margin: 12px 0;
+    font-weight: 600; font-size: 15px;
+    animation: slideUp 0.2s ease-out;
+  }
+  .feedback.ok { background: #f0fbe7; color: #46a302; }
+  .feedback.err { background: #ffe7e7; color: #ff4b4b; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .bottom-buttons {
+    margin-top: auto; padding-top: 16px;
+    display: flex; gap: 10px;
+  }
+  .bottom-buttons .btn { flex: 1; }
+
+  .summary { text-align: center; padding: 20px 0; }
+  .summary .badge-icon { font-size: 80px; margin-bottom: 16px; }
+  .summary h1 { font-size: 26px; margin-bottom: 8px; }
+  .summary .xp-gain {
+    font-size: 24px; font-weight: 700; color: #58cc02;
+    margin: 16px 0;
+  }
+  .summary .card {
+    background: #f7f7f7; border-radius: 14px; padding: 16px;
+    text-align: left; margin: 12px 0; line-height: 1.7;
+  }
+
+  .onboarding-title {
+    font-size: 24px; font-weight: 700;
+    text-align: center; margin: 20px 0 8px;
+  }
+  .onboarding-subtitle {
+    text-align: center; color: #afafaf;
+    margin-bottom: 20px; font-size: 15px;
+  }
+  .section-label {
+    font-weight: 700; margin: 16px 0 8px;
+    font-size: 13px; text-transform: uppercase;
+    color: #afafaf; letter-spacing: 0.5px;
+  }
+  .subject-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 8px;
+  }
+  .subject-card {
+    padding: 20px; border-radius: 16px; text-align: center;
+    cursor: pointer; border: 3px solid transparent;
+    background: #f7f7f7; transition: all 0.2s;
+  }
+  .subject-card.selected { border-color: #1cb0f6; background: #e7f6ff; }
+  .subject-card .emoji { font-size: 40px; display: block; margin-bottom: 8px; }
+  .subject-card .name { font-weight: 700; font-size: 15px; }
+
+  .goal-options {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-top: 8px;
+  }
+  .goal-option {
+    padding: 16px 8px; border-radius: 12px;
+    border: 2px solid #e5e5e5; background: #fff;
+    cursor: pointer; text-align: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .goal-option.selected {
+    border-color: #1cb0f6; background: #e7f6ff; color: #1cb0f6;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+/* ====== DATA ====== */
+const DB = {
+  subjects: [
+    {
+      id: "english", name: "Английский", icon: "🇬🇧",
+      lessons: [
+        {
+          id: "en-ps", title: "Present Simple",
+          steps: [
+            {type:"theory", title:"Когда используем Present Simple",
+             content:`<p><b>Present Simple</b> — простое настоящее. Используем для фактов, привычек и расписаний.</p>
+               <div class="formula">
+                 I / you / we / they + <b>глагол</b><br>
+                 he / she / it + <b>глагол + s</b><br>
+                 Отрицание: <b>don't / doesn't</b> + глагол<br>
+                 Вопрос: <b>Do / Does</b> + подлежащее + глагол
+               </div>
+               <div class="example">I drink coffee every morning.</div>
+               <div class="example">She works in a school.</div>
+               <div class="example">Do you speak English?</div>`},
+            {type:"choice", q:"She ___ in London.", options:["live","lives","living"], correct:1,
+             explain:"He / she / it → глагол +s."},
+            {type:"fill", q:"Вставь: I ___ (like) tea.", answer:["like"],
+             explain:"I → глагол без -s."},
+            {type:"match", q:"Сопоставь пары",
+             left:["I / we / they","he / she / it","don't","does"],
+             right:["глагол + s","глагол без -s","отрицание","вопрос"],
+             pairs:[1,0,2,3],
+             explain:"I/we/they + V, he/she/it + V-s."},
+            {type:"fill", q:"Переведи: «Она работает в школе»",
+             answer:["she works at school","she works in a school","she works in school"],
+             explain:"She + works."},
+          ]
+        },
+        {
+          id: "en-pc", title: "Present Continuous",
+          steps: [
+            {type:"theory", title:"Present Continuous",
+             content:`<p><b>Present Continuous</b> — действие происходит прямо сейчас.</p>
+               <div class="formula">am / is / are + <b>глагол + ing</b></div>
+               <div class="example">I am reading a book now.</div>
+               <div class="example">She is cooking dinner.</div>
+               <div class="example">They are playing football.</div>`},
+            {type:"choice", q:"She ___ reading a book.", options:["am","is","are"], correct:1,
+             explain:"She → is."},
+            {type:"fill", q:"Вставь: I ___ (write) a letter.",
+             answer:["am writing","i'm writing","im writing"],
+             explain:"I → am + V-ing."},
+            {type:"choice", q:"They ___ playing football.", options:["am","is","are"], correct:2,
+             explain:"They → are."},
+            {type:"fill", q:"Вставь: We ___ (not / watch) TV.",
+             answer:["are not watching","aren't watching"],
+             explain:"We → are not + V-ing."},
+          ]
+        },
+        {
+          id: "en-past", title: "Past Simple",
+          steps: [
+            {type:"theory", title:"Past Simple — прошедшее время",
+             content:`<p><b>Past Simple</b> — действие в прошлом.</p>
+               <div class="formula">
+                 Правильные: глагол + <b>-ed</b><br>
+                 Неправильные: учим (go → went)<br>
+                 Отрицание: <b>didn't</b> + глагол<br>
+                 Вопрос: <b>Did</b> + подлежащее + глагол
+               </div>
+               <div class="example">I played tennis yesterday.</div>
+               <div class="example">She went to school.</div>`},
+            {type:"choice", q:"I ___ to school yesterday.", options:["go","went","goed"], correct:1,
+             explain:"go → went."},
+            {type:"fill", q:"Вставь: She ___ (play) tennis.", answer:["played"],
+             explain:"play + ed = played."},
+            {type:"choice", q:"They ___ happy.", options:["was","were","be"], correct:1,
+             explain:"They → were."},
+            {type:"fill", q:"Вставь: He ___ (not / come).",
+             answer:["didn't come","did not come"],
+             explain:"He → didn't + come."},
+          ]
+        },
+        {
+          id: "en-art", title: "Артикли a / an / the",
+          steps: [
+            {type:"theory", title:"Артикли",
+             content:`<p><b>a / an</b> — неопределённый (один из многих).<br>
+               <b>the</b> — определённый (конкретный).</p>
+               <div class="formula">
+                 <b>a</b> + согласный: a book, a cat<br>
+                 <b>an</b> + гласный: an apple, an orange<br>
+                 <b>the</b> — конкретный предмет
+               </div>
+               <div class="example">I have a cat.</div>
+               <div class="example">She is an artist.</div>
+               <div class="example">The cat is on the sofa.</div>`},
+            {type:"choice", q:"I have ___ apple.", options:["a","an","the"], correct:1,
+             explain:"apple → гласный → an."},
+            {type:"choice", q:"She is ___ doctor.", options:["a","an","the"], correct:0,
+             explain:"doctor → согласный → a."},
+            {type:"fill", q:"Вставь артикль: I have ___ cat.", answer:["a"],
+             explain:"cat → согласный → a."},
+            {type:"choice", q:"___ sun is bright today.", options:["A","An","The"], correct:2,
+             explain:"Солнце одно → the."},
+          ]
+        },
+      ]
+    },
+    {
+      id: "math", name: "Математика", icon: "🧮",
+      lessons: [
+        {
+          id: "math-frac", title: "Дроби",
+          steps: [
+            {type:"theory", title:"Что такое дробь",
+             content:`<p><b>Дробь</b> — часть целого. Верхнее — числитель, нижнее — знаменатель.</p>
+               <div class="formula">
+                 1/2 — половина<br>
+                 3/4 — три четвёртых<br>
+                 Складываем с одинаковым знаменателем: складываем числители!
+               </div>
+               <div class="example">1/4 + 2/4 = 3/4</div>
+               <div class="example">2/3 + 1/3 = 1</div>`},
+            {type:"choice", q:"1/2 + 1/4 = ?", options:["2/6","3/4","1/6"], correct:1,
+             explain:"2/4 + 1/4 = 3/4."},
+            {type:"fill", q:"1/3 + 1/3 = ? (в виде дроби)", answer:["2/3"],
+             explain:"1+1=2, знаменатель тот же."},
+            {type:"choice", q:"Что больше: 3/4 или 2/3?", options:["3/4","2/3","равны"], correct:0,
+             explain:"3/4 = 0.75, 2/3 ≈ 0.67."},
+            {type:"fill", q:"2/5 + 1/5 = ?", answer:["3/5"],
+             explain:"Складываем числители."},
+          ]
+        },
+        {
+          id: "math-pct", title: "Проценты",
+          steps: [
+            {type:"theory", title:"Проценты",
+             content:`<p><b>Процент</b> — одна сотая часть числа. 1% = 1/100.</p>
+               <div class="formula">
+                 1% = 0.01 · 10% = 0.1<br>
+                 50% = 1/2 · 25% = 1/4
+               </div>
+               <div class="example">10% от 50 = 5</div>
+               <div class="example">50% от 100 = 50</div>`},
+            {type:"choice", q:"10% от 50 = ?", options:["5","10","15"], correct:0,
+             explain:"50 / 10 = 5."},
+            {type:"fill", q:"20% от 100 = ?", answer:["20"],
+             explain:"100 / 5 = 20."},
+            {type:"choice", q:"50% — это...", options:["1/2","1/4","1/5"], correct:0,
+             explain:"50% = 1/2."},
+            {type:"fill", q:"25% от 200 = ?", answer:["50"],
+             explain:"200 / 4 = 50."},
+          ]
+        },
+        {
+          id: "math-eq", title: "Уравнения",
+          steps: [
+            {type:"theory", title:"Как решать уравнения",
+             content:`<p><b>Уравнение</b> — равенство с неизвестным (x). Наша задача — найти x.</p>
+               <div class="formula">
+                 x + 5 = 12 → x = 12 - 5 = 7<br>
+                 x - 3 = 8 → x = 8 + 3 = 11<br>
+                 2x = 10 → x = 10 / 2 = 5
+               </div>
+               <div class="example">x + 2 = 5 → x = 3</div>`},
+            {type:"fill", q:"x + 5 = 12. Чему равен x?", answer:["7"],
+             explain:"x = 12 - 5 = 7."},
+            {type:"fill", q:"x - 3 = 8. Чему равен x?", answer:["11"],
+             explain:"x = 8 + 3 = 11."},
+            {type:"choice", q:"2x = 10. Чему равен x?", options:["3","5","8"], correct:1,
+             explain:"x = 10 / 2 = 5."},
+            {type:"fill", q:"x / 2 = 4. Чему равен x?", answer:["8"],
+             explain:"x = 4 · 2 = 8."},
+          ]
+        },
+      ]
+    },
+    {
+      id: "russian", name: "Русский", icon: "🇷🇺",
+      lessons: [
+        {
+          id: "ru-tsya", title: "-тся и -ться",
+          steps: [
+            {type:"theory", title:"Когда -тся, а когда -ться?",
+             content:`<p>Задай вопрос к глаголу!</p>
+               <div class="formula">
+                 <b>что делает?</b> → <b>-тся</b> (без мягкого знака)<br>
+                 <b>что делать?</b> → <b>-ться</b> (с мягким знаком)
+               </div>
+               <div class="example">Он учится (что делает?) → -тся</div>
+               <div class="example">Надо учиться (что делать?) → -ться</div>`},
+            {type:"choice", q:"Он учит... в школе.", options:["-тся","-ться"], correct:0,
+             explain:"(что делает?) учится → -тся."},
+            {type:"choice", q:"Надо учит... хорошо.", options:["-тся","-ться"], correct:1,
+             explain:"(что делать?) учиться → -ться."},
+            {type:"choice", q:"Она улыбает... мне.", options:["-тся","-ться"], correct:0,
+             explain:"(что делает?) улыбается → -тся."},
+            {type:"fill", q:"Он не может сосредоточи(тся/ться). Напиши слово полностью.",
+             answer:["сосредоточиться"],
+             explain:"(что сделать?) сосредоточиться → -ться."},
+          ]
+        },
+        {
+          id: "ru-ne", title: "НЕ с глаголами",
+          steps: [
+            {type:"theory", title:"НЕ с глаголами",
+             content:`<p><b>НЕ с глаголами пишется раздельно.</b></p>
+               <div class="formula">
+                 НЕ + глагол = раздельно<br>
+                 Исключения: ненавидеть, невзлюбить, недомогать
+               </div>
+               <div class="example">Он не пришёл. (раздельно)</div>
+               <div class="example">Он ненавидит ложь. (исключение)</div>`},
+            {type:"choice", q:"Он ... пришёл на урок.", options:["не","ни"], correct:0,
+             explain:"Отрицание → не."},
+            {type:"fill", q:"Напиши правильно: (не)знаю", answer:["не знаю"],
+             explain:"Раздельно."},
+            {type:"choice", q:"Он ... ложь.", options:["не навидит","ненавидит"], correct:1,
+             explain:"Исключение — слитно."},
+            {type:"fill", q:"Напиши правильно: (не)пришёл", answer:["не пришёл","не пришел"],
+             explain:"Раздельно."},
+          ]
+        },
+      ]
+    }
+  ]
+};
+
+/* ====== STATE ====== */
+let state = {
+  screen: "onboarding",
+  currentSubject: 0,
+  currentLesson: 0,
+  step: 0,
+  selected: null,
+  matched: [],
+  textAnswer: "",
+  feedback: null,
+  // persistent
+  xp: 0, streak: 0, lastStudyDate: null,
+  dailyGoalMin: 10, todayMin: 0, todayDate: null,
+  completedLessons: [], badges: [], name: null, soundOn: true,
+  summaryInfo: null,
+};
+
+/* ====== STORAGE ====== */
+function loadState() {
+  try {
+    const saved = localStorage.getItem("duoState");
+    if (saved) {
+      const s = JSON.parse(saved);
+      ["xp","streak","lastStudyDate","dailyGoalMin","todayMin","todayDate",
+       "completedLessons","badges","name","soundOn","currentSubject"
+      ].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
+    }
+  } catch(e) {}
+  const todayStr = new Date().toDateString();
+  if (state.todayDate !== todayStr) { state.todayMin = 0; state.todayDate = todayStr; }
+  if (state.lastStudyDate) {
+    const last = new Date(state.lastStudyDate);
+    const now = new Date();
+    const diff = Math.floor((now.setHours(0,0,0,0) - last.setHours(0,0,0,0)) / (1000*60*60*24));
+    if (diff > 1) state.streak = 0;
+  }
+  state.screen = state.name ? "home" : "onboarding";
+}
+function saveState() {
+  localStorage.setItem("duoState", JSON.stringify({
+    xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
+    dailyGoalMin: state.dailyGoalMin, todayMin: state.todayMin, todayDate: state.todayDate,
+    completedLessons: state.completedLessons, badges: state.badges,
+    name: state.name, soundOn: state.soundOn, currentSubject: state.currentSubject,
+  }));
+}
+
+/* ====== SOUND ====== */
+let audioCtx = null;
+function beep(freq, dur, type="sine") {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+function sndCorrect() { beep(800, 0.12); setTimeout(()=>beep(1100, 0.15), 80); }
+function sndWrong() { beep(200, 0.25, "sawtooth"); }
+function sndComplete() {
+  beep(523, 0.1); setTimeout(()=>beep(659, 0.1), 100);
+  setTimeout(()=>beep(784, 0.15), 200); setTimeout(()=>beep(1047, 0.3), 320);
+}
+
+/* ====== HELPERS ====== */
+function today() { return new Date().toDateString(); }
+function streakEmoji(n) { return n >= 30 ? "🔥🔥🔥" : n >= 7 ? "🔥🔥" : n >= 1 ? "🔥" : "🌱"; }
+function levelFromXp(xp) { return Math.floor(xp / 100) + 1; }
+function lessonKey(subj, less) { return subj.id + ":" + less.id; }
+function isLessonCompleted(subj, less) { return state.completedLessons.includes(lessonKey(subj, less)); }
+function lessonEstMin(lesson) {
+  let min = 0;
+  lesson.steps.forEach(s => min += s.type === "theory" ? 1 : 0.5);
+  return Math.max(1, Math.round(min));
+}
+function getAllLessonCount() {
+  return DB.subjects.reduce((sum, s) => sum + s.lessons.length, 0);
+}
+
+/* ====== BADGES ====== */
+const BADGE_DEFS = [
+  { id:"first",   icon:"🏅", name:"Первый шаг",     desc:"Заверши первый урок",          check:() => state.completedLessons.length >= 1 },
+  { id:"five",    icon:"🌟", name:"Пятёрка",        desc:"Заверши 5 уроков",            check:() => state.completedLessons.length >= 5 },
+  { id:"all",     icon:"💎", name:"Коллекционер",   desc:"Заверши все уроки",           check:() => state.completedLessons.length >= getAllLessonCount() },
+  { id:"streak3", icon:"🔥", name:"3 дня подряд",   desc:"Занимайся 3 дня подряд",      check:() => state.streak >= 3 },
+  { id:"streak7", icon:"🔥🔥", name:"Неделя силы",  desc:"7 дней подряд",               check:() => state.streak >= 7 },
+  { id:"lvl3",    icon:"⭐", name:"Уровень 3",      desc:"Набери 200 XP",               check:() => state.xp >= 200 },
+  { id:"goal",    icon:"🎯", name:"Цель дня",       desc:"Выполни дневную цель",        check:() => state.dailyGoalMin > 0 && state.todayMin >= state.dailyGoalMin },
+];
+function checkBadges() {
+  const newly = [];
+  BADGE_DEFS.forEach(b => {
+    if (!state.badges.includes(b.id) && b.check()) {
+      state.badges.push(b.id); newly.push(b);
+    }
+  });
+  return newly;
+}
+
+/* ====== RENDER ====== */
+const app = document.getElementById("app");
+function render() {
+  if (state.screen === "onboarding") renderOnboarding();
+  else if (state.screen === "home") renderHome();
+  else if (state.screen === "lesson") renderLesson();
+  else if (state.screen === "summary") renderSummary();
+}
+
+/* ---------- ONBOARDING ---------- */
+function renderOnboarding() {
+  const goals = [5, 10, 15, 20];
+  app.innerHTML = `
+    <div class="content">
+      <h1 class="onboarding-title">Привет! 👋</h1>
+      <p class="onboarding-subtitle">Настроим обучение под тебя</p>
+
+      <div class="section-label">Предмет</div>
+      <div class="subject-grid">
+        ${DB.subjects.map((s, i) => `
+          <div class="subject-card ${i===state.currentSubject?'selected':''}" onclick="selectSubject(${i})">
+            <span class="emoji">${s.icon}</span>
+            <div class="name">${s.name}</div>
+          </div>`).join("")}
+      </div>
+
+      <div class="section-label">Минут в день</div>
+      <div class="goal-options">
+        ${goals.map(g => `
+          <div class="goal-option ${g===state.dailyGoalMin?'selected':''}" onclick="selectGoal(${g})">
+            ${g} мин
+          </div>`).join("")}
+      </div>
+
+      <div class="section-label">Как тебя зовут?</div>
+      <input class="text-input" id="nameInput" placeholder="Введи имя"
+        value="${(state.name||'').replace(/"/g,'&quot;')}"
+        oninput="state.name = this.value; updateStartBtn()">
+
+      <div style="margin-top:auto; padding-top:24px;">
+        <button class="btn block" id="startBtn" onclick="startLearning()"
+          ${(!state.name || !state.name.trim()) ? 'disabled' : ''}>Начать учиться 🚀</button>
+      </div>
+    </div>`;
+}
+function updateStartBtn() {
+  const btn = document.getElementById("startBtn");
+  if (btn) btn.disabled = !state.name || !state.name.trim();
+}
+function selectSubject(i) { state.currentSubject = i; render(); }
+function selectGoal(g) { state.dailyGoalMin = g; render(); }
+function startLearning() {
+  if (!state.name || !state.name.trim()) return;
+  state.name = state.name.trim();
+  saveState();
+  state.screen = "home";
+  render();
+}
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  const subj = DB.subjects[state.currentSubject] || DB.subjects[0];
+  const goalPct = Math.min(100, (state.todayMin / state.dailyGoalMin) * 100);
+  const lvl = levelFromXp(state.xp);
+  app.innerHTML = `
+    <div class="home-header">
+      <div>
+        <div class="home-greeting">Привет, ${state.name}! 👋</div>
+        <div style="font-size:13px;color:#afafaf;">Уровень ${lvl} · ${state.xp} XP</div>
+      </div>
+      <button class="btn secondary" style="padding:10px 14px;font-size:14px;" onclick="toggleSound()">
+        ${state.soundOn ? "🔊" : "🔇"}
+      </button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">${streakEmoji(state.streak)}</div>
+        <div class="stat-value">${state.streak}</div>
+        <div class="stat-label">дней подряд</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value">${state.xp}</div>
+        <div class="stat-label">всего XP</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value">${state.badges.length}</div>
+        <div class="stat-label">бейджей</div>
+      </div>
+    </div>
+
+    <div style="padding:0 20px 12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#afafaf;margin-bottom:6px;">
+        <span>Цель на сегодня</span>
+        <span>${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин</span>
+      </div>
+      <div class="progress-outer">
+        <div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'#58cc02':'#1cb0f6'};"></div>
+      </div>
+    </div>
+
+    <div class="subject-tabs">
+      ${DB.subjects.map((s, i) => `
+        <div class="subject-tab ${i===state.currentSubject?'active':''}" onclick="switchSubject(${i})">
+          ${s.icon} ${s.name}
+        </div>`).join("")}
+    </div>
+
+    <div class="content" style="padding-top:0;">
+      ${subj.lessons.map((l, i) => {
+        const done = isLessonCompleted(subj, l);
+        return `
+          <div class="lesson-item ${done?'completed':''}" onclick="startLesson(${i})">
+            <div class="lesson-circle">${done ? '✓' : (i+1)}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${l.title}</div>
+              <div class="lesson-meta">${lessonEstMin(l)} мин · ${l.steps.length} заданий</div>
+            </div>
+            <div style="color:#afafaf;font-size:20px;">›</div>
+          </div>`;
+      }).join("")}
+    </div>`;
+}
+function switchSubject(i) { state.currentSubject = i; saveState(); render(); }
+function toggleSound() { state.soundOn = !state.soundOn; saveState(); render(); }
+
+/* ---------- LESSON ---------- */
+let rightOrderCache = {};
+function startLesson(lessonIndex) {
+  state.currentLesson = lessonIndex;
+  state.step = 0; state.selected = null; state.matched = [];
+  state.textAnswer = ""; state.feedback = null;
+  state.screen = "lesson";
+  rightOrderCache = {};
+  render();
+}
+function currentStep() {
+  return DB.subjects[state.currentSubject].lessons[state.currentLesson].steps[state.step];
+}
+
+function renderLesson() {
+  const subj = DB.subjects[state.currentSubject];
+  const lesson = subj.lessons[state.currentLesson];
+  const stepData = lesson.steps[state.step];
+  if (!stepData) { completeLesson(); return; }
+
+  const total = lesson.steps.length;
+  const pct = (state.step / total) * 100;
+  let stepHTML = "";
+
+  if (stepData.type === "theory") {
+    stepHTML = `
+      <h2 class="exercise-title">${stepData.title}</h2>
+      <div class="theory-content">${stepData.content}</div>
+      <div class="bottom-buttons">
+        <button class="btn block" onclick="nextStep()">Продолжить</button>
+      </div>`;
+  }
+  else if (stepData.type === "choice") {
+    stepHTML = `
+      <div class="exercise-title">${stepData.q}</div>
+      <div class="options">
+        ${stepData.options.map((o, i) => {
+          let cls = "option";
+          if (state.feedback) {
+            if (i === stepData.correct) cls += " correct";
+            else if (i === state.selected && !state.feedback.ok) cls += " wrong";
+          } else if (state.selected === i) cls += " selected";
+          return `<div class="${cls}" onclick="selectOption(${i})">${o}</div>`;
+        }).join("")}
+      </div>
+      ${state.feedback ? `<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>` : ""}
+      <div class="bottom-buttons">
+        ${state.feedback
+          ? (state.feedback.ok
+              ? `<button class="btn block" onclick="nextStep()">Продолжить</button>`
+              : `<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
+          : `<button class="btn block" onclick="checkChoice()" ${state.selected===null?'disabled':''}>Проверить</button>`}
+      </div>`;
+  }
+  else if (stepData.type === "fill") {
+    stepHTML = `
+      <div class="exercise-title">${stepData.q}</div>
+      <input class="text-input" id="answerInput" placeholder="Введи ответ"
+        value="${state.textAnswer.replace(/"/g,'&quot;')}"
+        oninput="state.textAnswer=this.value; updateFillBtn()"
+        onkeydown="if(event.key==='Enter' && !state.feedback) checkFill()"
+        ${state.feedback ? 'disabled' : ''}>
+      ${state.feedback ? `<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>` : ""}
+      <div class="bottom-buttons">
+        ${state.feedback
+          ? (state.feedback.ok
+              ? `<button class="btn block" onclick="nextStep()">Продолжить</button>`
+              : `<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
+          : `<button class="btn block" id="fillBtn" onclick="checkFill()" ${!state.textAnswer.trim()?'disabled':''}>Проверить</button>`}
+      </div>`;
+    setTimeout(() => {
+      const inp = document.getElementById("answerInput");
+      if (inp && !state.feedback) inp.focus();
+    }, 50);
+  }
+  else if (stepData.type === "match") {
+    stepHTML = `
+      <div class="exercise-title">${stepData.q}</div>
+      <div class="pairs">
+        ${stepData.left.map((l, i) => {
+          const id = "L"+i, m = state.matched.includes(id);
+          return `<div class="pair-item ${m?'matched':''} ${state.selected===id?'selected':''}"
+            onclick="clickPair('${id}')">${l}</div>`;
+        }).join("")}
+        ${shuffledRight(stepData).map(p => {
+          const id = "R"+p.origIdx, m = state.matched.includes(id);
+          return `<div class="pair-item ${m?'matched':''} ${state.selected===id?'selected':''}"
+            onclick="clickPair('${id}')">${p.text}</div>`;
+        }).join("")}
+      </div>
+      ${state.feedback ? `<div class="feedback ${state.feedback.ok?'ok':'err'}">${state.feedback.text}</div>` : ""}
+      <div class="bottom-buttons">
+        ${state.feedback && state.feedback.ok
+          ? `<button class="btn block" onclick="nextStep()">Продолжить</button>`
+          : `<button class="btn block" disabled>Сопоставь пары</button>`}
+      </div>`;
+  }
+
+  app.innerHTML = `
+    <div class="lesson-header">
+      <button class="close-btn" onclick="exitLesson()">×</button>
+      <div class="progress-outer" style="flex:1;">
+        <div class="progress-inner" style="width:${pct}%;"></div>
+      </div>
+      <div style="font-size:13px;color:#afafaf;font-weight:600;">${state.step+1}/${total}</div>
+    </div>
+    <div class="content">${stepHTML}</div>`;
+}
+
+function shuffledRight(stepData) {
+  const key = state.currentSubject + ":" + state.currentLesson + ":" + state.step;
+  if (!rightOrderCache[key]) {
+    const order = stepData.right.map((t, i) => ({ text: t, origIdx: i }));
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    rightOrderCache[key] = order;
+  }
+  return rightOrderCache[key];
+}
+
+function exitLesson() {
+  saveState();
+  rightOrderCache = {};
+  state.screen = "home";
+  render();
+}
+
+function updateFillBtn() {
+  const btn = document.getElementById("fillBtn");
+  if (btn) btn.disabled = !state.textAnswer.trim();
+}
+function selectOption(i) {
+  if (state.feedback) return;
+  state.selected = i;
+  render();
+}
+function checkChoice() {
+  const s = currentStep();
+  if (state.selected === null) return;
+  if (state.selected === s.correct) {
+    state.feedback = { ok: true, text: "✅ Верно! " + (s.explain || "") };
+    state.xp += 10; sndCorrect();
+  } else {
+    state.feedback = { ok: false, text: "❌ Неверно. " + (s.explain || "") };
+    sndWrong();
+  }
+  saveState();
+  render();
+}
+function checkFill() {
+  const s = currentStep();
+  const ans = state.textAnswer.trim().toLowerCase();
+  if (!ans) return;
+  const correct = Array.isArray(s.answer)
+    ? s.answer.some(a => a.toLowerCase() === ans)
+    : s.answer.toLowerCase() === ans;
+  if (correct) {
+    state.feedback = { ok: true, text: "✅ Верно! " + (s.explain || "") };
+    state.xp += 10; sndCorrect();
+  } else {
+    const ca = Array.isArray(s.answer) ? s.answer[0] : s.answer;
+    state.feedback = { ok: false, text: "❌ Неверно. Правильно: «" + ca + "». " + (s.explain || "") };
+    sndWrong();
+  }
+  saveState();
+  render();
+}
+function clickPair(id) {
+  if (state.feedback) return;
+  if (state.matched.includes(id)) return;
+  if (state.selected === null) { state.selected = id; }
+  else if (state.selected === id) { state.selected = null; }
+  else {
+    const a = state.selected, b = id;
+    if (a[0] === b[0]) { state.selected = id; }
+    else {
+      const leftId = a[0] === "L" ? a : b;
+      const rightId = a[0] === "R" ? a : b;
+      const li = parseInt(leftId.slice(1)), ri = parseInt(rightId.slice(1));
+      const s = currentStep();
+      if (s.pairs[li] === ri) {
+        state.matched.push(leftId, rightId);
+        state.selected = null;
+        sndCorrect();
+        if (state.matched.length === s.left.length * 2) {
+          state.feedback = { ok: true, text: "✅ Всё верно! " + (s.explain || "") };
+          state.xp += 10;
+          saveState();
+        }
+      } else {
+        state.selected = null;
+        sndWrong();
+      }
+    }
+  }
+  render();
+}
+function nextStep() {
+  state.step++;
+  state.selected = null; state.matched = [];
+  state.textAnswer = ""; state.feedback = null;
+  render();
+}
+function retryStep() {
+  state.feedback = null; state.selected = null;
+  state.textAnswer = ""; state.matched = [];
+  render();
+}
+
+/* ---------- COMPLETE LESSON ---------- */
+function completeLesson() {
+  const subj = DB.subjects[state.currentSubject];
+  const lesson = subj.lessons[state.currentLesson];
+  const key = lessonKey(subj, lesson);
+  const isFirstTime = !state.completedLessons.includes(key);
+  if (isFirstTime) state.completedLessons.push(key);
+
+  const mins = lessonEstMin(lesson);
+  state.todayMin += mins;
+
+  const todayStr = today();
+  if (state.lastStudyDate !== todayStr) {
+    if (state.lastStudyDate) {
+      const last = new Date(state.lastStudyDate);
+      const now = new Date();
+      const diff = Math.floor((now.setHours(0,0,0,0) - last.setHours(0,0,0,0)) / (1000*60*60*24));
+      if (diff === 1) state.streak += 1;
+      else state.streak = 1;
+    } else {
+      state.streak = 1;
+    }
+    state.lastStudyDate = todayStr;
+  }
+
+  if (isFirstTime) state.xp += 20;
+  const newBadges = checkBadges();
+  saveState();
+  sndComplete();
+
+  state.summaryInfo = {
+    lessonTitle: lesson.title, subjectName: subj.name,
+    isFirstTime, newBadges, mins,
+    xpFromSteps: lesson.steps.filter(s => s.type !== "theory").length * 10,
+  };
+  state.screen = "summary";
+  render();
+}
+
+/* ---------- SUMMARY ---------- */
+function renderSummary() {
+  const info = state.summaryInfo || {};
+  const goalPct = Math.min(100, (state.todayMin / state.dailyGoalMin) * 100);
+  const totalGain = info.xpFromSteps + (info.isFirstTime ? 20 : 0);
+  app.innerHTML = `
+    <div class="content">
+      <div class="summary">
+        <div class="badge-icon">🏆</div>
+        <h1>Урок пройден!</h1>
+        <p style="color:#afafaf;">${info.subjectName} · ${info.lessonTitle}</p>
+
+        <div class="xp-gain">+${totalGain} XP</div>
+
+        <div class="card">
+          <b>⏱ Ты занимался ~${info.mins} мин</b><br>
+          Дневная цель: ${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин
+          <div class="progress-outer" style="margin:8px 0 0;">
+            <div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'#58cc02':'#1cb0f6'};"></div>
+          </div>
+        </div>
+
+        ${info.newBadges && info.newBadges.length > 0 ? `
+          <div class="card" style="background:#fff7e0;">
+            <b>🎉 Новые бейджи:</b>
+            ${info.newBadges.map(b => `<div style="margin-top:8px;">${b.icon} <b>${b.name}</b> — ${b.desc}</div>`).join("")}
+          </div>` : ""}
+
+        <div class="card">
+          <b>📊 Прогресс</b><br>
+          🔥 Серия: ${state.streak}<br>
+          ⚡ Всего XP: ${state.xp}<br>
+          ⭐ Уровень: ${levelFromXp(state.xp)}
+        </div>
+
+        <div style="margin-top:24px;">
+          <button class="btn block" onclick="backToHome()">На главную</button>
+        </div>
+      </div>
+    </div>`;
+}
+function backToHome() {
+  rightOrderCache = {};
+  state.screen = "home";
+  render();
+}
+
+/* ====== INIT ====== */
+loadState();
+render();
+</script>
+</body>
+</html>
