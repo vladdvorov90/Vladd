@@ -3,29 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Котик Учит — 51 урок</title>
+<title>Котик Учит — 1000 тем</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
-  :root{
-    --green:#58cc02; --green-dark:#46a302;
-    --blue:#1cb0f6; --blue-dark:#1493d0;
-    --red:#ff4b4b; --yellow:#ffc800; --purple:#ce82ff;
-    --bg:#fff; --soft:#f7f7f7; --border:#e5e5e5;
-    --text:#3c3c3c; --muted:#9b9b9b;
-  }
+  :root{--green:#58cc02;--green-dark:#46a302;--blue:#1cb0f6;--blue-dark:#1493d0;--red:#ff4b4b;--yellow:#ffc800;--purple:#ce82ff;--bg:#fff;--soft:#f7f7f7;--border:#e5e5e5;--text:#3c3c3c;--muted:#9b9b9b}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:var(--text);display:flex;justify-content:center}
   #app{width:100%;max-width:560px;background:var(--bg);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}
-
   .w-tr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.12;text-align:center}
   .w-tr .word{font-weight:700}
   .w-tr .tr{font-size:10px;line-height:1.1;font-weight:700;color:#1cb0f6;white-space:nowrap;margin-top:1px}
   .example .w-tr .tr{color:#0b74b8}
-  .option.selected .w-tr .tr{color:#0b74b8}
-  .option.correct .w-tr .tr{color:#2c7a02}
-  .option.wrong .w-tr .tr{color:#c92a2a}
-
   @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes popIn{0%{opacity:0;transform:scale(.88)}70%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
@@ -37,7 +26,6 @@
   @keyframes earTwitch{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-9deg)}}
   @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
   @keyframes spin{to{transform:rotate(360deg)}}
-
   .anim-slide{animation:slideUp .26s cubic-bezier(.2,.8,.2,1) both}
   .anim-pop{animation:popIn .28s cubic-bezier(.2,.8,.2,1) both}
   .scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 20px}
@@ -49,20 +37,15 @@
   .btn.secondary{background:#fff;color:var(--text);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
   .btn.secondary:active{box-shadow:0 1px 0 var(--border)}
   .btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-dark)}
-  .btn.blue:active{box-shadow:0 1px 0 var(--blue-dark)}
   .btn.purple{background:var(--purple);box-shadow:0 4px 0 #9e54cc}
-  .btn.purple:active{box-shadow:0 1px 0 #9e54cc}
   .btn.small{padding:8px 10px;font-size:12px;border-radius:10px}
-
   .pill{font-size:11px;font-weight:800;padding:4px 9px;border-radius:100px;background:#e8f8ff;color:#0b74b8;border:1px solid #c7ebff}
   .pill.user{background:#f3e8ff;color:#6b21a8;border-color:#dfc8ff;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
   .auth-tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px}
   .auth-tab{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted)}
   .auth-tab.active{background:#fff;color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
   .field-label{font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.5px}
   .auth-error{background:#ffe7e7;color:var(--red);border:2px solid #ffb8b8;border-radius:12px;padding:10px;font-size:13px;font-weight:700;margin:10px 0}
-
   .cat-card{background:linear-gradient(135deg,#fff7e8,#eef9ff);border:2px solid #ffe1a8;border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:14px;position:relative;overflow:hidden}
   .cat-svg-wrap{width:72px;height:72px;flex-shrink:0;animation:catFloat 2.6s ease-in-out infinite}
   .cat-svg{width:100%;height:100%;overflow:visible}
@@ -77,7 +60,6 @@
   .cat-mini-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d4a600}
   .cat-mini-btn.cloud{background:#d8b4fe;color:#3b0764;box-shadow:0 3px 0 #a855f7}
   .cat-mini-btn.voice{background:#bae6fd;color:#0c4a6e;box-shadow:0 3px 0 #38bdf8}
-
   .home-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
   .home-greeting{font-size:18px;font-weight:800}
   .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -87,32 +69,26 @@
   .stat-label{font-size:10px;color:var(--muted)}
   .progress-outer{height:12px;background:var(--border);border-radius:8px;overflow:hidden}
   .progress-inner{height:100%;background:var(--green);border-radius:8px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
-
   .subject-tabs{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
   .subject-tabs::-webkit-scrollbar{display:none}
   .subject-tab{padding:9px 14px;border-radius:100px;border:2px solid var(--border);background:#fff;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0}
   .subject-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
-
   .grade-tabs{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
   .grade-tabs::-webkit-scrollbar{display:none}
   .grade-tab{padding:6px 11px;border-radius:10px;border:2px solid var(--border);background:var(--soft);cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
   .grade-tab.active{background:#e7f6ff;border-color:var(--blue);color:var(--blue-dark)}
-
   .internet-box{background:#f5f0ff;border:2px solid #dfd0ff;border-radius:16px;padding:12px;margin-bottom:14px}
   .internet-box h3{font-size:14px;margin-bottom:8px;color:#5f35a8}
   .internet-row{display:flex;gap:8px;margin-bottom:8px}
   .internet-row select,.internet-row input{flex:1;padding:10px;border-radius:10px;border:2px solid #d8c8ff;background:#fff;font-size:13px;outline:none;font-family:inherit}
-  .internet-row select:focus,.internet-row input:focus{border-color:var(--purple)}
-
   .lesson-item{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:10px;background:#fff;border:2px solid var(--border);border-radius:14px;cursor:pointer}
   .lesson-item.completed{background:#f0fbe7;border-color:var(--green)}
   .lesson-circle{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#c7c7c7;flex-shrink:0}
   .lesson-item.completed .lesson-circle{background:var(--green)}
-  .lesson-info{flex:1}
+  .lesson-info{flex:1;min-width:0}
   .lesson-title{font-weight:800;font-size:14px;line-height:1.45}
   .lesson-meta{font-size:11px;color:var(--muted);margin-top:3px}
   .grade-badge{display:inline-block;background:#e7f6ff;color:var(--blue-dark);font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-right:5px;vertical-align:middle}
-
   .lesson-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid #f0f0f0;flex-shrink:0}
   .close-btn{background:none;border:none;font-size:28px;cursor:pointer;color:var(--muted);line-height:1;padding:0 4px}
   .theory-title{font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.5}
@@ -124,35 +100,28 @@
   .task-box b{color:#0b74b8}
   .task-type{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:6px}
   .exercise-title{font-size:17px;font-weight:800;margin-bottom:12px;line-height:1.75}
-
   .options{display:flex;flex-direction:column;gap:9px}
   .option{padding:14px;border:2px solid var(--border);border-radius:14px;cursor:pointer;background:#fff;font-size:15px;font-weight:600;line-height:1.6;transition:transform .12s,border-color .15s,background .15s}
   .option:active{transform:scale(.98)}
   .option.selected{border-color:var(--blue);background:#e7f6ff}
   .option.correct{border-color:var(--green);background:#f0fbe7;animation:pulseGreen .6s ease}
   .option.wrong{border-color:var(--red);background:#ffe7e7;animation:shake .35s ease}
-
   .text-input{width:100%;padding:14px;font-size:16px;border:2px solid var(--border);border-radius:14px;outline:none;font-family:inherit;margin-top:8px;background:#fff}
   .text-input:focus{border-color:var(--blue)}
-
   .pairs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .pair-item{padding:13px 8px;border:2px solid var(--border);border-radius:12px;cursor:pointer;text-align:center;font-size:13.5px;font-weight:600;background:#fff;min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.5;transition:all .15s}
   .pair-item.selected{border-color:var(--blue);background:#e7f6ff;transform:scale(1.02)}
   .pair-item.matched{border-color:var(--green);background:#f0fbe7;opacity:.45;pointer-events:none;transform:scale(.96)}
-
   .feedback{padding:13px;border-radius:14px;margin:12px 0;font-weight:700;font-size:14px;line-height:1.65;animation:slideUp .22s ease-out}
   .feedback.ok{background:#f0fbe7;color:var(--green-dark);border:2px solid #b8ee8a}
   .feedback.err{background:#ffe7e7;color:var(--red);border:2px solid #ffb8b8}
-
   .loader{display:inline-block;width:18px;height:18px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:6px}
   .xp-float{position:fixed;z-index:99;pointer-events:none;font-weight:900;font-size:20px;color:var(--green);text-shadow:0 2px 0 #fff;animation:floatXp 1s ease-out forwards}
   .confetti-piece{position:fixed;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:100;animation:confettiFall .9s ease-out forwards}
-
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center}
   .modal{width:100%;max-width:560px;background:#fff;border-radius:20px 20px 0 0;padding:16px;max-height:85vh;overflow-y:auto;animation:slideUp .25s ease}
   .modal h2{font-size:18px;margin-bottom:10px}
   .modal textarea{width:100%;height:84px;padding:12px;border-radius:12px;border:2px solid var(--border);font-family:inherit;font-size:14px;resize:none;outline:none;margin-bottom:10px}
-  .modal textarea:focus{border-color:var(--purple)}
   .explain-result{background:#f9f5ff;border:2px solid #e2d1ff;border-radius:14px;padding:12px;margin:10px 0;font-size:14px;line-height:1.7;white-space:pre-wrap}
   .summary{text-align:center;padding:6px 0}
   .summary .badge-icon{font-size:76px;margin-bottom:10px;display:inline-block;animation:popIn .5s}
@@ -165,7 +134,6 @@
 <body>
 <div id="app"></div>
 <div id="toast" class="toast"></div>
-
 <script>
 const CAT_SVG = `<svg class="cat-svg" viewBox="0 0 80 80">
   <g class="cat-tail"><path d="M62 62 C76 60, 76 42, 68 38" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
@@ -185,545 +153,817 @@ const CAT_SVG = `<svg class="cat-svg" viewBox="0 0 80 80">
   <line x1="60" y1="49" x2="52" y2="48" stroke="#92400e" stroke-width="1.5"/>
 </svg>`;
 
+const DICT_EN={"hello":"хэллоу","hi":"хай","goodbye":"гудбай","bye":"бай","my":"май","name":"нэйм","is":"из","anna":"анна","see":"си","you":"ю","i":"ай","we":"ви","they":"зэй","he":"хи","she":"ши","it":"ит","am":"эм","are":"а","was":"уоз","were":"уэр","a":"э","an":"эн","the":"зэ","this":"зыс","that":"зэт","do":"ду","does":"даз","did":"дид","don't":"доунт","doesn't":"дазэнт","have":"хэв","has":"хэз","had":"хэд","will":"вил","would":"вуд","can":"кэн","could":"куд","should":"шуд","must":"маст","may":"мэй","like":"лайк","likes":"лайкс","tea":"ти","coffee":"кофи","work":"уорк","works":"уоркс","in":"ин","at":"эт","on":"он","school":"скул","live":"лив","lives":"ливз","living":"ливинг","london":"ландон","not":"нот","go":"гоу","went":"уэнт","goes":"гоуз","if":"иф","rains":"рэйнз","stay":"стэй","home":"хоум","rich":"рич","travel":"трэвэл","call":"кол","studied":"стадид","passed":"паст","left":"лэфт","before":"бифор","came":"кэйм","present":"прэзэнт","simple":"симпл","past":"паст","perfect":"пёрфикт","continuous":"континьюэс","future":"фьючэ","read":"рид","reading":"ридинг","book":"бук","now":"нау","play":"плэй","playing":"плэйинг","played":"плэйд","plays":"плэйз","football":"футбол","tennis":"тэнис","watching":"уочинг","tv":"ти-ви","yesterday":"йэстэдэй","finished":"финишт","homework":"хоумуорк","seen":"син","film":"филм","day":"дэй","every":"эври","house":"хаус","built":"билт","english":"инглиш","speak":"спик","cat":"кэт","dog":"дог","red":"рэд","blue":"блю","green":"грин","yellow":"йэллоу","one":"ван","two":"ту","three":"сри","four":"фо","five":"файв","six":"сикс","seven":"сэвэн","eight":"эйт","nine":"найн","ten":"тэн","pupil":"пьюпил","student":"стьюдэнт","happy":"хэппи","friend":"фрэнд","got":"гот","bike":"байк","ball":"бол","her":"хё","his":"хиз","our":"ауэ","their":"зэа","what":"уот","who":"ху","when":"уэн","where":"уэа","why":"уай","how":"хау","and":"энд","but":"бат","or":"о","because":"бикоз","while":"уайл","after":"афтэ","with":"уиз","without":"уизаут","for":"фо","from":"фром","to":"ту","by":"бай","about":"эбаут","good":"гуд","bad":"бэд","big":"биг","small":"смол","new":"нью","old":"оулд","hot":"хот","cold":"коулд","sun":"сан","moon":"мун","star":"ста","tree":"три","fish":"фиш","bird":"бёд","water":"уотэ","bread":"брэд","milk":"милк","apple":"эпл","table":"тэйбл","chair":"чэа","door":"до","window":"уиндоу","car":"ка","bus":"бас","train":"трэйн","plane":"плэйн","mother":"мазэ","father":"фазэ","sister":"систэ","brother":"бразэ","teacher":"тичэ","class":"клас","lesson":"лесэн","week":"уик","month":"манс","year":"йэа","time":"тайм","money":"мани","run":"ран","jump":"джамп","write":"райт","listen":"лисэн","understand":"андэстэнд","remember":"римэмбэ","forget":"фогэт","think":"синк","know":"ноу","learn":"лёрн","teach":"тич","help":"хэлп","ask":"аск","answer":"анса","visit":"визит","buy":"бай","sell":"сэл","open":"оупэн","close":"клоуз","start":"стат","finish":"финиш","continue":"континью","stop":"стоп","beautiful":"бьютифул","difficult":"дификулт","interesting":"интэрэстинг","important":"импотэнт","different":"дифрэнт","useful":"юсфул","dangerous":"дэйнджэрэс","popular":"попьюлэ","famous":"фэймэс","modern":"модэн","imagine":"имэджин","describe":"дискрайб","explain":"иксплэйн","compare":"компэа","decide":"дисайд","suggest":"сэджест","allow":"элау","require":"риквайэ","provide":"провайд","achieve":"эчив","develop":"дивэлэп","improve":"импрув","increase":"инкриз","reduce":"ридьюс","create":"криэйт","destroy":"дистрой","support":"сапот","prevent":"привэнт","affect":"эфэкт","consider":"консидэ"};
+const DICT_DE={"hallo":"халло","guten":"гутэн","tag":"так","tschüss":"чюс","ich":"ихь","du":"ду","er":"эр","sie":"зи","es":"эс","wir":"вир","ihr":"ир","heiße":"хайсэ","max":"макс","bin":"бин","bist":"бист","ist":"ист","sind":"зинд","habe":"хабэ","hast":"хаст","hat":"хат","haben":"хабэн","war":"вар","waren":"варэн","würde":"вюрдэ","kann":"кан","kannst":"канст","muss":"мус","will":"виль","mag":"мак","möchte":"мёхтэ","wohne":"вонэ","wohnst":"вонст","wohnt":"вонт","berlin":"бэрлин","komme":"комэ","gehe":"гее","gehst":"гест","geht":"гет","mache":"махэ","machst":"махст","macht":"махт","spiele":"шпилэ","spielst":"шпильст","spielt":"шпильт","fußball":"фусбал","lerne":"лернэ","gelernt":"гелернт","lese":"лезэ","schreibe":"шрайбэ","sehe":"зее","esse":"эсэ","trinke":"тринкэ","helfe":"хельфэ","spreche":"шпрехэ","verstehe":"ферштее","gut":"гут","besser":"бэсэр","groß":"грос","klein":"клайн","neu":"ной","alt":"альт","rot":"рот","blau":"блау","grün":"грюн","gelb":"гельп","eins":"айнс","zwei":"цвай","drei":"драй","vier":"фир","fünf":"фюнф","sechs":"зэкс","sieben":"зибэн","acht":"ахт","neun":"нойн","zehn":"цэн","der":"дэр","die":"ди","das":"дас","ein":"айн","eine":"айнэ","einen":"айнэн","kein":"кайн","den":"дэн","dem":"дэм","tisch":"тишь","schule":"шулэ","buch":"бух","mann":"ман","freund":"фройнт","haus":"хаус","gebaut":"гебаут","nicht":"нихт","reisen":"райзэн","weil":"вайль","obwohl":"опволь","passiv":"пассив","konjunktiv":"конъюнктив","präsens":"прэзэнс","partizip":"партицип","und":"унт","aber":"абэр","oder":"одэр","mit":"мит","ohne":"онэ","für":"фюр","von":"фон","zu":"цу","auf":"ауф","an":"ан","bei":"бай","heute":"хойтэ","morgen":"моргэн","gestern":"гестэрн","zeit":"цайт","jahr":"яр","woche":"вохэ","katze":"кацэ","hund":"хунт","auto":"ауто","stadt":"штадт","land":"ланд","welt":"вельт","thema":"тэма","frage":"фрагэ","antwort":"антвот","satz":"зац","wort":"ворт","lehrer":"лерер","klasse":"класэ","heft":"хефт","stift":"штифт","wasser":"васэр","brot":"брот","milch":"мильх","apfel":"апфэль","baum":"баум","blume":"блумэ","sonne":"зонэ","mond":"монд","stern":"штэрн","himmel":"химэль","meer":"мэа","fluss":"флус","berg":"бэрк","dorf":"дорф","tür":"тюр","fenster":"фэнстэр","stuhl":"штуль","bett":"бэт","küche":"кюхэ","zimmer":"цимэр","straße":"штрасэ","garten":"гартэн","park":"пак","markt":"маркт","kaufen":"кауфэн","verkaufen":"феркауфэн","öffnen":"ёфнэн","schließen":"шлисэн","viel":"филь","wenig":"вэних","mehr":"мэа","alle":"алэ","erste":"эрстэ","zweite":"цвайтэ","dritte":"дритэ","beste":"бэстэ","schnell":"шнэль","langsam":"лангзам","immer":"имэр","oft":"офт","jetzt":"йэтц","dann":"дан","hier":"хир","dort":"дорт","links":"линкс","rechts":"рэхтс","warum":"варум","wie":"ви","was":"вас","wer":"вэр","wo":"во","wann":"ван"};
+
+function detectSubjectLang(n){const s=(n||"").toLowerCase();if(s.includes("англ")||s.includes("english"))return "en";if(s.includes("немец")||s.includes("deutsch")||s.includes("german"))return "de";return""}
+function decorateForeign(t,lang){if(!t||!lang)return t;const dict=lang==="de"?DICT_DE:DICT_EN;const parts=String(t).split(/(<[^>]+>|&[a-zA-Z#0-9]+;)/g);return parts.map(p=>{if(!p)return p;if(p.startsWith("<")||/^&[a-zA-Z#0-9]+;$/.test(p))return p;return p.replace(/([A-Za-zÄÖÜäöüßẞ'’]+)(\s*\[([^\]]+)\])?/g,(m,w,bp,aiTr)=>{const k=w.toLowerCase();const tr=aiTr||dict[k];if(!tr)return m;return `<span class="w-tr"><span class="word">${w}</span><span class="tr">[${tr}]</span></span>`})}).join("")}
+
+function Q(i,h,q,o,c,e){return{type:"choice",instruction:i,howto:h,q,options:o,correct:c,explain:e}}
+function F(i,h,q,a,e){return{type:"fill",instruction:i,howto:h,q,answer:Array.isArray(a)?a:[a],explain:e}}
+function M(i,h,q,l,r,p,e){return{type:"match",instruction:i,howto:h,q,left:l,right:r,pairs:p,explain:e}}
+
 /* ============================================================
-   СЛОВАРИ ТРАНСКРИПЦИЙ (расширенные)
+   КОМПАКТНЫЕ КОНСТРУКТОРЫ ТЕМ (для массовой генерации)
    ============================================================ */
-const DICT_EN = {
-  "hello":"хэллоу","hi":"хай","goodbye":"гудбай","bye":"бай","my":"май","name":"нэйм","is":"из","anna":"анна","see":"си","you":"ю",
-  "i":"ай","we":"ви","they":"зэй","he":"хи","she":"ши","it":"ит","am":"эм","are":"а","was":"уоз","were":"уэр","been":"бин",
-  "a":"э","an":"эн","the":"зэ","this":"зыс","that":"зэт","do":"ду","does":"даз","did":"дид","don't":"доунт","doesn't":"дазэнт",
-  "have":"хэв","has":"хэз","had":"хэд","will":"вил","would":"вуд","can":"кэн","could":"куд","should":"шуд","must":"маст","may":"мэй",
-  "like":"лайк","likes":"лайкс","tea":"ти","coffee":"кофи","work":"уорк","works":"уоркс","in":"ин","at":"эт","on":"он",
-  "school":"скул","live":"лив","lives":"ливз","living":"ливинг","london":"ландон","not":"нот","go":"гоу","went":"уэнт","goes":"гоуз",
-  "if":"иф","rains":"рэйнз","stay":"стэй","home":"хоум","rich":"рич","travel":"трэвэл","call":"кол","studied":"стадид","passed":"паст",
-  "left":"лэфт","before":"бифор","came":"кэйм","present":"прэзэнт","simple":"симпл","past":"паст","perfect":"пёрфикт",
-  "continuous":"континьюэс","future":"фьючэ","read":"рид","reading":"ридинг","book":"бук","now":"нау","play":"плэй","playing":"плэйинг",
-  "played":"плэйд","plays":"плэйз","football":"футбол","tennis":"тэнис","watching":"уочинг","tv":"ти-ви","yesterday":"йэстэдэй",
-  "finished":"финишт","homework":"хоумуорк","seen":"син","film":"филм","day":"дэй","every":"эври","house":"хаус","built":"билт",
-  "english":"инглиш","speak":"спик","cat":"кэт","dog":"дог","red":"рэд","blue":"блю","green":"грин","yellow":"йэллоу",
-  "one":"ван","two":"ту","three":"сри","four":"фо","five":"файв","six":"сикс","seven":"сэвэн","eight":"эйт","nine":"найн","ten":"тэн",
-  "pupil":"пьюпил","student":"стьюдэнт","happy":"хэппи","friend":"фрэнд","got":"гот","bike":"байк","ball":"бол","her":"хё","his":"хиз",
-  "our":"ауэ","their":"зэа","what":"уот","who":"ху","when":"уэн","where":"уэа","why":"уай","how":"хау","and":"энд","but":"бат","or":"о",
-  "because":"бикоз","while":"уайл","after":"афтэ","with":"уиз","without":"уизаут","for":"фо","from":"фром","to":"ту","by":"бай",
-  "about":"эбаут","good":"гуд","bad":"бэд","big":"биг","small":"смол","new":"нью","old":"оулд","hot":"хот","cold":"коулд",
-  "am":"эм","what":"уот","when":"уэн","come":"кам","watch":"уоч","write":"райт","writes":"райтс","wrote":"роут","make":"мэйк","makes":"мэйкс",
-  "made":"мэйд","tell":"тэл","say":"сэй","said":"сэд","ask":"аск","answer":"анса","question":"квэсчэн","sentence":"сэнтэнс","story":"стори",
-  "teacher":"тичэ","class":"клас","lesson":"лесэн","week":"уик","month":"манс","year":"йэа","time":"тайм","money":"мани","water":"уотэ",
-  "food":"фуд","bread":"брэд","apple":"эпл","orange":"орэндж","banana":"бэнана","bird":"бёд","fish":"фиш","tree":"три","flower":"флауэ",
-  "sun":"сан","moon":"мун","star":"ста","sky":"скай","sea":"си","river":"ривэ","mountain":"маунтэн","city":"сити","village":"вилэдж",
-  "room":"рум","door":"до","window":"уиндоу","table":"тэйбл","chair":"чэа","bed":"бэд","car":"ка","bus":"бас","train":"трэйн","plane":"плэйн",
-  "road":"роуд","street":"стрит","park":"пак","shop":"шоп","market":"макэт","open":"оупэн","close":"клоуз","buy":"бай","sell":"сэл",
-  "more":"мо","less":"лэс","much":"мач","many":"мэни","some":"сам","any":"эни","all":"ол","first":"фёст","second":"сэконд","third":"сёд",
-  "better":"бэтэ","best":"бэст","worse":"уорс","worst":"уорст","bigger":"бигэ","biggest":"бигэст","smaller":"смолэ","smallest":"смолэст",
-  "do":"ду","does":"даз","did":"дид","done":"дан","be":"би","being":"биинг","have":"хэв","has":"хэз","had":"хэд",
-  "will":"вил","shall":"шэл","would":"вуд","can":"кэн","could":"куд","may":"мэй","might":"майт","must":"маст","should":"шуд",
-  "couldn't":"кудэнт","shouldn't":"шудэнт","wouldn't":"вудэнт","won't":"воунт","can't":"кант","shall not":"шэл нот"
-};
-const DICT_DE = {
-  "hallo":"халло","guten":"гутэн","tag":"так","tschüss":"чюс","ich":"ихь","du":"ду","er":"эр","sie":"зи","es":"эс","wir":"вир","ihr":"ир",
-  "heiße":"хайсэ","max":"макс","bin":"бин","bist":"бист","ist":"ист","sind":"зинд","seid":"зайт","habe":"хабэ","hast":"хаст","hat":"хат",
-  "haben":"хабэн","habt":"хабт","hatte":"хатэ","hatten":"хатэн","war":"вар","waren":"варэн","werde":"вэрдэ","wirst":"вирст","wird":"вирт",
-  "werden":"вэрдэн","wurde":"вурдэ","würde":"вюрдэ","kann":"кан","kannst":"канст","können":"кёнэн","könnt":"кёнт","muss":"мус","musst":"муст",
-  "müssen":"мюсэн","will":"виль","willst":"вильст","mag":"мак","magst":"макст","mögen":"мёгэн","möchte":"мёхтэ","wohne":"вонэ","wohnst":"вонст",
-  "wohnt":"вонт","wohnen":"вонэн","berlin":"бэрлин","komme":"комэ","kommst":"комст","kommt":"комт","kommen":"комэн","kam":"кам",
-  "gehe":"гее","gehst":"гест","geht":"гет","gehen":"геен","ging":"гинг","mache":"махэ","machst":"махст","macht":"махт","machen":"махэн",
-  "spiele":"шпилэ","spielst":"шпильст","spielt":"шпильт","spielen":"шпилэн","fußball":"фусбал","lerne":"лернэ","lernst":"лернст",
-  "lernt":"лернт","lernen":"лернэн","gelernt":"гелернт","lese":"лезэ","liest":"лист","lesen":"лезэн","schreibe":"шрайбэ","schreibst":"шрайбст",
-  "schreibt":"шрайбт","schreiben":"шрайбэн","sehe":"зее","siehst":"зист","sieht":"зит","sehen":"зеэн","esse":"эсэ","isst":"ист","essen":"эсэн",
-  "trinke":"тринкэ","trinkst":"тринкст","trinkt":"тринкт","trinken":"тринкэн","helfe":"хельфэ","hilfst":"хильфст","hilft":"хильфт",
-  "helfen":"хельфэн","spreche":"шпрехэ","sprichst":"шприхьст","spricht":"шприхт","sprechen":"шпрехэн","verstehe":"ферштее","verstehst":"ферштест",
-  "versteht":"фершет","verstehen":"ферштеен","gut":"гут","besser":"бэсэр","besten":"бэстэн","schlecht":"шлехт","groß":"грос",
-  "klein":"клайн","neu":"ной","alt":"альт","glücklich":"глюклихь","traurig":"траурихь","heiß":"хайс","kalt":"кальт","rot":"рот",
-  "blau":"блау","grün":"грюн","gelb":"гельп","schwarz":"шварц","weiß":"вайс","eins":"айнс","zwei":"цвай","drei":"драй","vier":"фир",
-  "fünf":"фюнф","sechs":"зэкс","sieben":"зибэн","acht":"ахт","neun":"нойн","zehn":"цэн","der":"дэр","die":"ди","das":"дас",
-  "ein":"айн","eine":"айнэ","einen":"айнэн","einem":"айнэм","einer":"айнэр","kein":"кайн","keine":"кайнэ","den":"дэн","dem":"дэм",
-  "tisch":"тишь","schule":"шулэ","schüler":"шюлер","buch":"бух","mann":"ман","freund":"фройнт","haus":"хаус","gebaut":"гебаут",
-  "nicht":"нихт","reisen":"райзэн","weil":"вайль","obwohl":"опволь","regnet":"регнэт","spazieren":"шпацирэн","bevor":"бэфор",
-  "passiv":"пассив","konjunktiv":"конъюнктив","präsens":"прэзэнс","partizip":"партицип","und":"унт","aber":"абэр","oder":"одэр",
-  "mit":"мит","ohne":"онэ","für":"фюр","von":"фон","zu":"цу","auf":"ауф","an":"ан","bei":"бай","nach":"нах","vor":"фор","über":"юбэр",
-  "unter":"унтэр","zwischen":"цвишэн","mein":"майн","dein":"дайн","sein":"зайн","unser":"унзэр","euer":"ойэр","heute":"хойтэ",
-  "morgen":"моргэн","gestern":"гестэрн","zeit":"цайт","jahr":"яр","woche":"вохэ","monat":"монат","katze":"кацэ","hund":"хунт",
-  "auto":"ауто","stadt":"штадт","land":"ланд","welt":"вельт","thema":"тэма","frage":"фрагэ","antwort":"антвот","satz":"зац",
-  "wort":"ворт","lehrer":"лерер","student":"штудэнт","klasse":"класэ","buch":"бух","heft":"хефт","stift":"штифт","wasser":"васэр",
-  "brot":"брот","milch":"мильх","apfel":"апфэль","baum":"баум","blume":"блумэ","sonne":"зонэ","mond":"монд","stern":"штэрн",
-  "himmel":"химэль","meer":"мэа","fluss":"флус","berg":"бэрк","dörfer":"дёфэр","dorf":"дорф","tür":"тюр","fenster":"фэнстэр",
-  "stuhl":"штуль","bett":"бэт","küche":"кюхэ","zimmer":"цимэр","straße":"штрасэ","garten":"гартэн","park":"пак","markt":"маркт",
-  "geschäft":"гешэфт","kaufen":"кауфэн","verkaufen":"феркауфэн","öffnen":"ёфнэн","schließen":"шлисэн","viel":"филь","wenig":"вэних",
-  "mehr":"мэа","alle":"алэ","erste":"эрстэ","zweite":"цвайтэ","dritte":"дритэ","beste":"бэстэ","schlechter":"шлехтэр",
-  "größer":"грёсэр","kleiner":"клайнэр","größte":"грёстэ","kleinste":"клайнстэ","schnell":"шнэль","langsam":"лангзам",
-  "immer":"имэр","nie":"ни","oft":"офт","manchmal":"манхмаль","jetzt":"йэтц","dann":"дан","hier":"хир","dort":"дорт",
-  "links":"линкс","rechts":"рэхтс","oben":"обэн","unten":"унтэн","vorne":"форнэ","hinten":"хинтэн","warum":"варум","wie":"ви",
-  "was":"вас","wer":"вэр","wo":"во","wann":"ван","woher":"вохэр","wohin":"вохин"
-};
+function xq(q){if(q[0]==="c")return Q("Выбери вариант","Подумай",q[1],q[2],q[3],q[4]||"");if(q[0]==="f")return F("Впиши ответ","Введи с клавиатуры",q[1],q[2],q[3]||"")}
+function xt(g,title,theory,tip,q1,q2){return{grade:g,title,theory,catTip:tip||"Мяу! Запомни!",ex:[],q:[xq(q1),xq(q2)]}}
 
-function detectSubjectLang(subjectName){
-  const s = (subjectName || "").toLowerCase();
-  if(s.includes("англ") || s.includes("english")) return "en";
-  if(s.includes("немец") || s.includes("deutsch") || s.includes("german")) return "de";
-  return "";
-}
-
-function decorateForeign(text, lang){
-  if(!text || !lang) return text;
-  const dict = lang === "de" ? DICT_DE : DICT_EN;
-  const parts = String(text).split(/(<[^>]+>|&[a-zA-Z#0-9]+;)/g);
-  return parts.map(part => {
-    if(!part) return part;
-    if(part.startsWith("<") || /^&[a-zA-Z#0-9]+;$/.test(part)) return part;
-    return part.replace(/([A-Za-zÄÖÜäöüßẞ'’]+)(\s*\[([^\]]+)\])?/g, (m, word, bracketPart, aiTr) => {
-      const key = word.toLowerCase();
-      const tr = aiTr || dict[key];
-      if(!tr) return m;
-      return `<span class="w-tr"><span class="word">${word}</span><span class="tr">[${tr}]</span></span>`;
-    });
-  }).join("");
-}
-
-/* ====== КОНСТРУКТОРЫ ====== */
-function Q(i, h, q, o, c, e){ return {type:"choice",instruction:i,howto:h,q,options:o,correct:c,explain:e}; }
-function F(i, h, q, a, e){ return {type:"fill",instruction:i,howto:h,q,answer:Array.isArray(a)?a:[a],explain:e}; }
-function M(i, h, q, l, r, p, e){ return {type:"match",instruction:i,howto:h,q,left:l,right:r,pairs:p,explain:e}; }
-function buildLesson(raw, lang){
-  const steps = [{
-    type:"theory",
-    title:`${raw.grade?raw.grade+" класс · ":""}${raw.title}`,
-    content:`<div class="formula">${raw.theory}</div>
-      ${(raw.ex||[]).map(e=>`<div class="example">${e}</div>`).join("")}
-      <div class="howto-box"><b>🐱 Котик объясняет:</b> ${raw.catTip || "Прочитай правило, потом выполняй задания."}</div>`
-  }];
-  (raw.q||[]).forEach(item=>steps.push(item));
-  return { title:raw.title, grade:raw.grade||1, steps, estMin:Math.max(2,Math.round(steps.length*0.7)), lang:lang||"" };
+function buildLesson(raw,lang){
+  const steps=[{type:"theory",title:`${raw.grade?raw.grade+" класс · ":""}${raw.title}`,content:`<div class="formula">${raw.theory}</div>${(raw.ex||[]).map(e=>`<div class="example">${e}</div>`).join("")}<div class="howto-box"><b>🐱 Котик объясняет:</b> ${raw.catTip||"Прочитай правило, потом выполняй задания."}</div>`}];
+  (raw.q||[]).forEach(it=>steps.push(it));
+  return{title:raw.title,grade:raw.grade||1,steps,estMin:Math.max(2,Math.round(steps.length*0.7)),lang:lang||""}
 }
 
 /* ============================================================
-   БАЗА УРОКОВ (51 урок)
+   СУЩЕСТВУЮЩИЕ ДЕТАЛЬНЫЕ УРОКИ (52)
    ============================================================ */
-const RAW = {
+const RAW={
   english:[
-    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hello!</b> — Привет! <b>Hi!</b> — Привет! <b>Goodbye!</b> — Пока! Буквы A–Z.",catTip:"Мяу! Hello говорят при встрече.",ex:["Hello! My name is Anna.","Goodbye! See you!"],q:[Q("Выбери перевод «Hello».","Вспомни приветствие.","«Hello» — это...",["Пока","Привет","Спасибо"],1,"Hello = Привет"),M("Сопоставь пары.","Жми слева, потом справа.","Пары",["Hello","Goodbye","My name"],["Пока","Привет","Меня зовут"],[1,0,2],"Hello=Привет")]},
-    {grade:2,title:"Цвета и числа 1–10",theory:"Цвета: <b>red</b>, <b>blue</b>, <b>green</b>, <b>yellow</b>. Числа: <b>one</b>...<b>ten</b>.",catTip:"Цвета и числа — первые слова!",ex:["The cat is red.","I have two books."],q:[Q("Какой цвет «blue»?","Посмотри на небо.","«blue» — это...",["Красный","Синий","Зелёный"],1,"blue=синий"),F("Впиши слово для числа три.","Числа: one, two, ...","«три» по-английски","three","three=три")]},
-    {grade:3,title:"Глагол to be (am/is/are)",theory:"<b>I am</b>, <b>you/we/they are</b>, <b>he/she/it is</b>.",catTip:"I → am, а he/she → is!",ex:["I am a pupil.","She is my friend."],q:[Q("Вставь форму: I ___ a student.","С I всегда am.","I ___ a student.",["am","is","are"],0,"I→am"),Q("Вставь форму: She ___ happy.","She → is.","She ___ happy.",["am","is","are"],1,"She→is")]},
-    {grade:4,title:"Have got / has got",theory:"<b>I/you/we/they have got</b>, <b>he/she/it has got</b>.",catTip:"Have got = иметь, мяу!",ex:["I have got a dog.","He has got a bike."],q:[Q("Вставь форму: She ___ got a cat.","She → has got.","She ___ got a cat.",["have","has","is"],1,"She→has"),Q("Вставь форму: They ___ got a ball.","They → have got.","They ___ got a ball.",["has","have","are"],1,"They→have")]},
-    {grade:4,title:"Артикли a / an / the",theory:"<b>a</b> перед согласным, <b>an</b> перед гласным, <b>the</b> — конкретный предмет.",catTip:"An apple — гласная, a cat — согласная!",ex:["I have a cat.","She is an artist."],q:[Q("Выбери артикль: ___ apple.","Слово apple начинается с гласной.","I have ___ apple.",["a","an","the"],1,"apple → гласная → an"),Q("Выбери артикль: ___ doctor.","Doctor начинается с согласной.","She is ___ doctor.",["a","an","the"],0,"doctor → a")]},
-    {grade:5,title:"Present Simple",theory:"I/you/we/they + V; he/she/it + V-s. Отрицание: don't / doesn't.",catTip:"Если он, она, оно — добавляй -s к глаголу!",ex:["I like tea.","She works in a school."],q:[Q("Вставь глагол.","She → +s.","She ___ in London.",["live","lives","living"],1,"lives"),Q("Отрицание.","He/she/it → doesn't.","He ___ like coffee.",["don't","doesn't","not"],1,"doesn't")]},
-    {grade:6,title:"Present Continuous",theory:"<b>am/is/are + V-ing</b> — действие прямо сейчас.",catTip:"Сейчас, в этот момент — am/is/are + ing!",ex:["I am reading now.","They are playing football."],q:[Q("Вставь форму: She ___ reading a book.","She → is + V-ing.","She ___ reading a book.",["am","is","are"],1,"is reading"),Q("Вставь форму: We ___ watching TV.","We → are.","We ___ watching TV.",["am","is","are"],2,"We→are")]},
-    {grade:7,title:"Past Simple (правильные)",theory:"Правильные глаголы: V + <b>-ed</b>. Отрицание: <b>didn't + V</b>.",catTip:"Вчера — добавляй -ed!",ex:["I played tennis yesterday.","She watched TV."],q:[Q("Прошедшая форма play.","Play + ed.","I ___ tennis yesterday.",["play","played","plays"],1,"play→played"),F("Впиши прошедшую форму watch.","Watch + ed.","She ___ TV yesterday. (watch)","watched","watch→watched")]},
-    {grade:7,title:"Past Simple (неправильные)",theory:"Неправильные: <b>go→went</b>, <b>see→saw</b>, <b>come→came</b>.",catTip:"Неправильные глаголы надо запоминать!",ex:["She went to school.","I saw a film."],q:[Q("Прошедшая форма go.","go→went.","I ___ to school yesterday.",["go","went","goed"],1,"go→went"),Q("Прошедшая форма see.","see→saw.","I ___ this film.",["see","saw","seed"],1,"see→saw")]},
-    {grade:8,title:"Future Simple (will)",theory:"<b>will + V</b> — действие в будущем.",catTip:"Will — как завтра, мяу!",ex:["I will go tomorrow.","She will come."],q:[Q("Вставь форму: I ___ go tomorrow.","Будущее → will.","I ___ go tomorrow.",["am","will","was"],1,"will go"),Q("Вставь форму: She ___ come.","She будет → will.","She ___ come.",["will","is","was"],0,"She will come")]},
-    {grade:8,title:"Предлоги места и времени",theory:"Место: <b>in</b>, <b>on</b>, <b>at</b>. Время: <b>at 7</b>, <b>on Monday</b>, <b>in July</b>.",catTip:"At time, on day, in month — запомни!",ex:["The book is on the table.","I get up at 7."],q:[Q("Предлог перед днём недели.","On Monday.","I play football ___ Monday.",["in","on","at"],1,"on Monday"),Q("Предлог перед часом.","At 7 o'clock.","The train leaves ___ 7.",["in","on","at"],2,"at 7")]},
-    {grade:9,title:"Present Perfect",theory:"<b>have / has + V3</b>. Опыт или результат к настоящему.",catTip:"Только что сделал — have/has + V3!",ex:["I have finished my homework.","She has seen this film."],q:[Q("Вставь форму: I ___ finished my homework.","I → have.","I ___ finished my homework.",["have","has","had"],0,"I→have"),Q("Вставь форму: She ___ seen this film.","She → has.","She ___ seen this film.",["have","has","did"],1,"She→has")]},
-    {grade:9,title:"Условные 1 и 2 типа",theory:"1 тип (реальное): <b>If + Present, will + V</b>. 2 тип (мечта): <b>If + Past, would + V</b>.",catTip:"Реальное — will, фантазия — would!",ex:["If it rains, I will stay.","If I were you, I would call."],q:[Q("Выбери форму.","Реальное условие → will.","If it rains, I ___ stay.",["will","would","am"],0,"will"),Q("Выбери форму.","2 тип с I → were.","If I ___ rich, I would travel.",["am","was","were"],2,"were")]},
-    {grade:10,title:"Passive Voice",theory:"<b>be + V3</b>. Время передаётся глаголом be.",catTip:"Что сделали, а не кто — Passive!",ex:["The book is read every day.","The house was built in 1990."],q:[Q("Выбери форму: The book ___ read every day.","Present → is.","The book ___ read every day.",["is","are","was"],0,"is read"),Q("Выбери форму: The house ___ built in 1990.","Past → was.","The house ___ built in 1990.",["is","was","were"],1,"was built")]},
-    {grade:10,title:"Модальные глаголы",theory:"<b>can</b> (могу), <b>must</b> (должен), <b>should</b> (следует), <b>may</b> (можно).",catTip:"Модальные глаголы не меняются!",ex:["I can swim.","You must be careful."],q:[Q("Вставь модальный: I ___ swim.","Умение → can.","I ___ swim.",["can","must","should"],0,"can swim"),Q("Вставь модальный: You ___ be careful.","Обязанность → must.","You ___ be careful.",["can","must","may"],1,"must")]},
-    {grade:11,title:"Условные 3 типа",theory:"<b>If + Past Perfect, would have + V3</b> — нереальное прошлое.",catTip:"Прошлое не вернуть, но можно сказать would have!",ex:["If I had studied, I would have passed."],q:[Q("Выбери форму.","3 тип → would have.","If I had studied, I ___ passed.",["would have","will have","would"],0,"would have"),Q("Выбери форму.","If + Past Perfect → had.","If I ___ known, I would have come.",["have","had","has"],1,"had known")]},
-    {grade:11,title:"Past Perfect",theory:"<b>had + V3</b> — действие до другого прошедшего.",catTip:"До «вчера» — had + V3!",ex:["She had left before I came.","They had finished by 5."],q:[Q("Вставь форму: She ___ left before I came.","Past Perfect → had.","She ___ left before I came.",["has","had","have"],1,"had left"),Q("Вставь форму: They ___ finished by 5.","Past Perfect → had.","They ___ finished by 5.",["have","had","has"],1,"had finished")]}
+    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hello!</b> — Привет! <b>Hi!</b> — Привет! <b>Goodbye!</b> — Пока!",catTip:"Мяу! Hello говорят при встрече.",ex:["Hello! My name is Anna.","Goodbye! See you!"],q:[Q("Перевод «Hello».","Вспомни приветствие.","«Hello» — это...",["Пока","Привет","Спасибо"],1,"Hello = Привет"),M("Сопоставь пары.","Жми слева, потом справа.","Пары",["Hello","Goodbye","My name"],["Пока","Привет","Меня зовут"],[1,0,2],"Hello=Привет")]},
+    {grade:5,title:"Present Simple",theory:"I/you/we/they + V; he/she/it + V-s. Отрицание: don't / doesn't.",catTip:"Если он, она, оно — добавляй -s!",ex:["I like tea.","She works in a school."],q:[Q("She ___ in London.","She → +s.","She ___ in London.",["live","lives","living"],1,"lives"),Q("Отрицание: He ___ like coffee.","He → doesn't.","He ___ like coffee.",["don't","doesn't","not"],1,"doesn't")]},
+    {grade:9,title:"Условные 1 и 2 типа",theory:"1 тип: If + Present, will + V. 2 тип: If + Past, would + V.",catTip:"Реальное — will, мечта — would.",ex:["If it rains, I will stay.","If I were you, I would call."],q:[Q("If it rains, I ___ stay.","Реальное → will.","If it rains, I ___ stay.",["will","would","am"],0,"will"),Q("If I ___ rich, I would travel.","2 тип с I → were.","If I ___ rich, I would travel.",["am","was","were"],2,"were")]},
+    {grade:11,title:"Условные 3 типа",theory:"If + Past Perfect, would have + V3.",catTip:"Прошлое не вернуть, но можно сказать would have!",ex:["If I had studied, I would have passed."],q:[Q("If I had studied, I ___ passed.","3 тип → would have.","If I had studied, I ___ passed.",["would have","will have","would"],0,"would have"),Q("She ___ left before I came.","Past Perfect → had.","She ___ left before I came.",["has","had","have"],1,"had")]}
   ],
   german:[
-    {grade:1,title:"Приветствие и алфавит",theory:"<b>Hallo!</b> — Привет! <b>Guten Tag!</b> — Добрый день! <b>Tschüss!</b> — Пока! Буквы ä, ö, ü, ß.",catTip:"Hallo, Miau!",ex:["Hallo! Ich heiße Max.","Tschüss! Bis bald!"],q:[Q("Перевод «Hallo».","Приветствие.","«Hallo» — это...",["Пока","Привет","Спасибо"],1,"Привет"),M("Сопоставь пары.","Жми слева, потом справа.","Пары",["Hallo","Guten Tag","Tschüss"],["Пока","Привет","Добрый день"],[1,2,0],"Guten Tag=Добрый день")]},
-    {grade:2,title:"Числа и цвета",theory:"Числа: <b>eins, zwei, drei, vier, fünf</b>. Цвета: <b>rot, blau, grün, gelb</b>.",catTip:"Zwei — два, drei — три!",ex:["Das ist rot.","Ich habe zwei Bücher."],q:[Q("Что означает «zwei»?","Счёт: eins, zwei, drei.","«zwei» — это...",["один","два","три"],1,"zwei=два"),Q("Перевод «rot».","Кровь и яблоко.","«rot» — это...",["Красный","Синий","Зелёный"],0,"rot=красный")]},
-    {grade:3,title:"Глаголы sein и haben",theory:"<b>sein</b>: ich bin, du bist, er/sie/es ist. <b>haben</b>: ich habe, du hast, er/sie/es hat.",catTip:"Ich bin — я есть, ich habe — я имею!",ex:["Ich bin Schüler.","Er hat ein Buch."],q:[Q("Вставь форму sein: Ich ___ Schüler.","ich → bin.","Ich ___ Schüler.",["bin","bist","ist"],0,"ich→bin"),Q("Вставь форму haben: Er ___ ein Buch.","er → hat.","Er ___ ein Buch.",["habe","hast","hat"],2,"er→hat")]},
-    {grade:4,title:"Артикли der / die / das",theory:"Мужской: <b>der</b>, женский: <b>die</b>, средний: <b>das</b>.",catTip:"Der Tisch, die Schule, das Buch — запомни!",ex:["der Tisch — стол","die Schule — школа","das Buch — книга"],q:[Q("Выбери артикль: ___ Buch.","Buch — средний род.","___ Buch",["der","die","das"],2,"Buch→das"),Q("Выбери артикль: ___ Schule.","Schule — женский род.","___ Schule",["der","die","das"],1,"Schule→die")]},
-    {grade:5,title:"Präsens: спряжение",theory:"ich wohn<b>e</b>, du wohn<b>st</b>, er wohn<b>t</b>, wir wohn<b>en</b>.",catTip:"Ich -e, du -st, er -t!",ex:["Ich wohne in Berlin.","Du spielst Fußball."],q:[Q("Вставь форму: Ich ___ in Berlin.","ich → -e.","Ich ___ in Berlin.",["wohne","wohnst","wohnt"],0,"wohne"),Q("Вставь форму: Du ___ Fußball.","du → -st.","Du ___ Fußball.",["spiele","spielst","spielt"],1,"spielst")]},
-    {grade:6,title:"Akkusativ (винительный)",theory:"Мужской артикль в Akkusativ: <b>den/einen</b>.",catTip:"Кого? Что? — Akkusativ!",ex:["Ich sehe den Mann.","Ich habe einen Hund."],q:[Q("Выбери артикль: Ich sehe ___ Mann.","Akkusativ муж. → den.","Ich sehe ___ Mann.",["der","den","dem"],1,"den"),Q("Выбери артикль: Ich habe ___ Hund.","Akkusativ муж. → einen.","Ich habe ___ Hund.",["ein","einen","einem"],1,"einen")]},
-    {grade:6,title:"Отрицание nicht / kein",theory:"<b>nicht</b> — глаголы и прилагательные. <b>kein</b> — существительные.",catTip:"Не хочу — nicht, нет вещи — kein!",ex:["Ich habe kein Buch.","Ich bin nicht müde."],q:[Q("Выбери отрицание: Ich habe ___ Buch.","Перед сущ. → kein.","Ich habe ___ Buch.",["nicht","kein","keine"],1,"kein Buch"),Q("Выбери отрицание: Ich bin ___ müde.","Перед прилаг. → nicht.","Ich bin ___ müde.",["kein","nicht","keine"],1,"nicht müde")]},
-    {grade:7,title:"Dativ (дательный)",theory:"Dativ: <b>dem/der/dem</b>. Глаголы helfen, geben, danken.",catTip:"Кому? Чему? — Dativ!",ex:["Ich helfe dem Freund.","Ich gebe der Frau ein Buch."],q:[Q("Выбери форму: Ich helfe ___ Freund.","helfen + Dativ муж. → dem.","Ich helfe ___ Freund.",["der","dem","den"],1,"dem"),Q("Выбери форму: Ich gebe ___ Frau ein Buch.","Dativ жен. → der.","Ich gebe ___ Frau ein Buch.",["die","der","dem"],1,"der")]},
-    {grade:7,title:"Perfekt (прошедшее разговорное)",theory:"<b>haben/sein + Partizip II</b>: ich habe gelernt, ich bin gegangen.",catTip:"Сказал — Perfekt с haben/sein!",ex:["Ich habe gelernt.","Ich bin nach Berlin gefahren."],q:[Q("Вставь форму: Ich ___ gelernt.","С глаголом lernen → haben.","Ich ___ gelernt.",["habe","bin","hat"],0,"habe gelernt"),Q("Вставь форму: Ich ___ gegangen.","С движением → sein.","Ich ___ gegangen.",["habe","bin","hat"],1,"bin gegangen")]},
-    {grade:8,title:"Präteritum",theory:"Прошедшее время: <b>war</b>, <b>hatte</b>, <b>ging</b>.",catTip:"В книгах — Präteritum, в речи — Perfekt!",ex:["Ich war in Berlin.","Ich hatte ein Buch."],q:[Q("Вставь Präteritum sein: Ich ___ in Berlin.","sein → war.","Ich ___ in Berlin.",["bin","war","hatte"],1,"war"),Q("Вставь Präteritum haben: Ich ___ ein Buch.","haben → hatte.","Ich ___ ein Buch.",["habe","hatte","bin"],1,"hatte")]},
-    {grade:10,title:"Konjunktiv II",theory:"<b>würde + V</b>, <b>hätte</b>, <b>wäre</b> — мечты и вежливость.",catTip:"Мечта — würde, вежливо — hätte!",ex:["Ich würde reisen.","Ich hätte gern einen Kaffee."],q:[Q("Выбери форму: Ich ___ reisen.","Konjunktiv II → würde.","Ich ___ reisen.",["werde","würde","wurde"],1,"würde"),Q("Выбери форму: Ich ___ gern einen Kaffee.","Вежливость → hätte.","Ich ___ gern einen Kaffee.",["habe","hatte","hätte"],2,"hätte")]},
-    {grade:10,title:"Passiv (страдательный залог)",theory:"<b>werden + Partizip II</b>: Das Haus wird gebaut.",catTip:"Действие без лица — Passiv!",ex:["Das Haus wird gebaut.","Die Arbeit wird gemacht."],q:[Q("Выбери форму: Das Haus ___ gebaut.","Passiv Präsens → wird.","Das Haus ___ gebaut.",["wird","werden","wurde"],0,"wird gebaut"),Q("Выбери форму: Die Arbeit ___ gemacht.","Одна работа → wird.","Die Arbeit ___ gemacht.",["wird","werden","wurde"],0,"wird gemacht")]}
+    {grade:1,title:"Приветствие",theory:"<b>Hallo!</b> — Привет! <b>Guten Tag!</b> — Добрый день! <b>Tschüss!</b> — Пока!",catTip:"Hallo, Miau!",ex:["Hallo! Ich heiße Max."],q:[Q("Перевод «Hallo».","Приветствие.","«Hallo» — это...",["Пока","Привет","Спасибо"],1,"Привет")]},
+    {grade:5,title:"Präsens",theory:"ich wohne, du wohnst, er wohnt.",catTip:"ich → -e, du → -st, er → -t.",ex:["Ich wohne in Berlin."],q:[Q("Ich ___ in Berlin.","ich → -e.","Ich ___ in Berlin.",["wohne","wohnst","wohnt"],0,"wohne"),Q("Du ___ Fußball.","du → -st.","Du ___ Fußball.",["spiele","spielst","spielt"],1,"spielst")]},
+    {grade:10,title:"Konjunktiv II и Passiv",theory:"würde + V; Passiv: wird + Partizip II.",catTip:"Мечта — würde, действие — wird.",ex:["Ich würde reisen.","Das Haus wird gebaut."],q:[Q("Ich ___ reisen.","Konjunktiv II.","Ich ___ reisen.",["werde","würde","wurde"],1,"würde")]}
   ],
   math:[
-    {grade:1,title:"Сложение и вычитание до 20",theory:"7 + 5 = 12. 12 − 5 = 7.",catTip:"Считай по лапкам: 6+4=10!",ex:["6 + 4 = 10","15 − 7 = 8"],q:[F("Посчитай.","Сложи 6 и 4.","6 + 4 = ?","10","10"),F("Посчитай.","15−5−2.","15 − 7 = ?","8","8")]},
-    {grade:2,title:"Умножение и таблица умножения",theory:"Умножение — сложение одинаковых слагаемых: 3×4 = 3+3+3+3 = 12.",catTip:"3×4 = три раза по четыре!",ex:["3 × 4 = 12","5 × 2 = 10"],q:[Q("Вычисли: 3×4.","3+3+3+3=12.","3 × 4 = ?",["10","12","14"],1,"12"),F("Вычисли: 5×2.","5+5=10.","5 × 2 = ?","10","10")]},
-    {grade:3,title:"Периметр и площадь",theory:"P = 2(a+b). S = a×b.",catTip:"Периметр — вокруг, площадь — внутри!",ex:["a=3, b=4 → P=14, S=12"],q:[Q("Найди площадь S при a=3, b=4.","S = a×b.","S при a=3, b=4?",["12","14","7"],0,"S=12"),F("Найди периметр P при a=3, b=4.","P = 2(3+4).","P при a=3, b=4?","14","P=14")]},
-    {grade:4,title:"Доли и дроби",theory:"1/2 — половина, 1/4 — четверть. Складываем с одинаковым знаменателем.",catTip:"Складывай только числители!",ex:["1/4 + 2/4 = 3/4"],q:[F("Сложи: 1/4 + 2/4.","Знаменатель 4, складываем числители.","1/4 + 2/4 = ?","3/4","3/4"),Q("Что больше: 1/2 или 1/4?","Половина больше четверти.","Что больше?",["1/2","1/4","равны"],0,"1/2=0.5")]},
-    {grade:5,title:"Проценты",theory:"1% = 0,01. 10% от 50 = 5.",catTip:"10% — просто делим на 10!",ex:["10% от 80 = 8"],q:[F("Найди 10% от 50.","50/10.","10% от 50 = ?","5","5"),Q("0,25 — это...","Умножь на 100.","0,25 = ?%",["2,5%","25%","250%"],1,"25%")]},
-    {grade:6,title:"Простые уравнения",theory:"x + 5 = 12 → x = 7. 2x = 10 → x = 5.",catTip:"Переноси с противоположным знаком!",ex:["x − 3 = 8 → x = 11"],q:[F("Реши: x+5=12.","x = 12−5.","x = ?","7","7"),Q("Реши: 2x=10.","x=10/2.","x = ?",["3","5","8"],1,"5")]},
-    {grade:7,title:"Линейные уравнения",theory:"2x+3=11 → 2x=8 → x=4.",catTip:"Сначала вычитай, потом дели!",ex:["x² при x=3 → 9"],q:[F("Реши: 2x+3=11.","2x=8, x=4.","x = ?","4","4"),Q("Вычисли 3².","3×3.","3² = ?",["6","9","12"],1,"9")]},
-    {grade:8,title:"Квадратные уравнения",theory:"ax²+bx+c=0, D=b²−4ac.",catTip:"Сначала дискриминант, потом корни!",ex:["x²−5x+6=0 → x=2, 3"],q:[Q("Больший корень x²−5x+6=0.","Корни 2 и 3.","Больший корень?",["2","3","5"],1,"3"),Q("Найди D для x²−5x+6.","D=25−24=1.","D = ?",["0","1","25"],1,"D=1")]},
-    {grade:8,title:"Теорема Пифагора",theory:"a²+b²=c². Катеты 3 и 4 → гипотенуза 5.",catTip:"3²+4²=5² — как 3 рыбки и 4 мышонка!",ex:["3²+4²=5²"],q:[F("Катеты 3 и 4. Гипотенуза?","√(9+16)=5.","c = ?","5","5"),F("Катеты 6 и 8. Гипотенуза?","√(36+64)=10.","c = ?","10","10")]},
-    {grade:9,title:"Прогрессии",theory:"Арифм.: aₙ=a₁+d(n−1). Геом.: bₙ=b₁qⁿ⁻¹.",catTip:"Разность d — это шаг!",ex:["2, 5, 8, 11 — d=3"],q:[Q("Найди d: 2,5,8,11.","5−2=3.","d = ?",["2","3","4"],1,"3"),F("Найди 5-й член: 2,5,8,11...","a₅=2+3×4=14.","a₅ = ?","14","14")]},
-    {grade:10,title:"Тригонометрия",theory:"sin 30° = 0,5. sin 90° = 1. cos 0° = 1.",catTip:"Значения синуса — запомни!",ex:["sin 90° = 1","log₁₀ 100 = 2"],q:[Q("Чему равен sin 30°?","Половина от 1.","sin 30° = ?",["0,5","1","0"],0,"0,5"),Q("Чему равен sin 90°?","Максимум.","sin 90° = ?",["0","0,5","1"],2,"1")]},
-    {grade:11,title:"Производная",theory:"(xⁿ)' = n·xⁿ⁻¹. (x²)' = 2x.",catTip:"Производная x² — 2x!",ex:["(x²)' = 2x","(x³)' = 3x²"],q:[Q("Найди (x²)'.","n=2 → 2x.","(x²)' = ?",["x","2x","x³"],1,"2x"),Q("Найди (x³)'.","n=3 → 3x².","(x³)' = ?",["3x²","2x","x⁴"],0,"3x²")]}
+    {grade:1,title:"Сложение и вычитание до 20",theory:"7 + 5 = 12. 12 − 5 = 7.",catTip:"Считай по лапкам!",ex:["6 + 4 = 10"],q:[F("Посчитай.","Сложи.","6 + 4 = ?","10","10"),F("Посчитай.","15−5−2.","15 − 7 = ?","8","8")]},
+    {grade:5,title:"Проценты",theory:"1% = 0,01. 10% от 50 = 5.",catTip:"10% — раздели на 10!",ex:["10% от 80 = 8"],q:[F("Найди 10% от 50.","50/10.","10% от 50 = ?","5","5"),Q("0,25 — это...","Умножь на 100.","0,25 = ?%",["2,5%","25%","250%"],1,"25%")]},
+    {grade:8,title:"Квадратные уравнения",theory:"D=b²−4ac. Корни x=(−b±√D)/2a.",catTip:"Сначала D, потом корни!",ex:["x²−5x+6=0 → x=2,3"],q:[Q("Больший корень x²−5x+6=0.","Корни 2 и 3.","Больший корень?",["2","3","5"],1,"3"),F("D для x²−5x+6.","D=25−24.","D = ?","1","1")]},
+    {grade:11,title:"Производная",theory:"(xⁿ)' = n·xⁿ⁻¹.",catTip:"Производная x² — 2x!",ex:["(x²)' = 2x"],q:[Q("(x²)' = ?","n=2.","(x²)' = ?",["x","2x","x³"],1,"2x"),Q("(x³)' = ?","n=3.","(x³)' = ?",["3x²","2x","x⁴"],0,"3x²")]}
   ],
   russian:[
     {grade:1,title:"Гласные и согласные",theory:"Гласные: а, о, у, ы, э, е, ё, и, ю, я.",catTip:"Гласные можно пропеть!",ex:["Дом — 1 гласная"],q:[Q("Сколько гласных в «дом»?","Только «о».","Гласных?",["1","2","3"],0,"1"),F("Сколько согласных в «кот»?","к и т.","Согласных?","2","2")]},
-    {grade:2,title:"Слоги и ударение",theory:"Слогов столько, сколько гласных. Ударение — один слог.",catTip:"Сколько гласных — столько слогов!",ex:["Молоко́ — 3 слога"],q:[Q("Сколько слогов в «молоко»?","мо-ло-ко.","Слогов?",["2","3","4"],1,"3"),Q("Как перенести «мама»?","По слогам.","Перенос?",["ма-ма","м-ама","мам-а"],0,"ма-ма")]},
-    {grade:3,title:"Состав слова",theory:"Корень — общая часть. Приставка, суффикс, окончание.",catTip:"Корень — главная часть!",ex:["домик: корень дом, суффикс ик"],q:[Q("Корень в «домик»?","Общая часть с «дом».","Корень?",["дом","доми","ик"],0,"дом"),Q("Приставка в «пришёл»?","При- перед корнем.","Приставка?",["при","шёл","ш"],0,"при-")]},
-    {grade:4,title:"Части речи",theory:"Сущ., прил., глагол, наречие, местоимение.",catTip:"Что делать? — глагол!",ex:["Бежать — глагол"],q:[Q("«Бежать» — это?","Что делать?","Часть речи?",["сущ.","глагол","прил."],1,"глагол"),Q("«Красивый» — это?","Какой?","Часть речи?",["сущ.","глагол","прил."],2,"прилагательное")]},
-    {grade:5,title:"-тся и -ться, НЕ с глаголами",theory:"Что делает? → -тся. Что делать? → -ться. НЕ — раздельно.",catTip:"Есть Ь в вопросе — пиши Ь!",ex:["Он учится. Надо учиться."],q:[Q("Он учит... в школе.","что делает?","-тся или -ться?",["-тся","-ться"],0,"-тся"),Q("Надо учит...","что делать?","-тся или -ться?",["-тся","-ться"],1,"-ться")]},
-    {grade:6,title:"Спряжение глаголов",theory:"I спр.: -ешь, -ет, -ем. II спр.: -ишь, -ит, -им.",catTip:"Видеть, слышать, ненавидеть — II спр.!",ex:["ты пишешь (I)","ты видишь (II)"],q:[Q("Вставь: Ты ___ (писать) письмо.","I спр. → -ешь.","Ты ___ письмо.",["пишешь","пишишь","пишет"],0,"пишешь"),Q("Вставь: Ты ___ (видеть).","II спр. → -ишь.","Ты ___ (видеть).",["видешь","видишь","видит"],1,"видишь")]},
-    {grade:7,title:"Причастия и деепричастия",theory:"Причастие: какой? Деепричастие: что делая?",catTip:"Читающий — причастие, читая — деепричастие!",ex:["Мальчик, читающий книгу"],q:[Q("«Читающий» — это?","Какой?","Часть речи?",["причастие","деепричастие","глагол"],0,"причастие"),Q("«Читая» — это?","Что делая?","Часть речи?",["причастие","деепричастие","наречие"],1,"деепричастие")]},
-    {grade:8,title:"Н и НН в суффиксах",theory:"Серебряный (1 Н), стеклянный (искл., 2 НН).",catTip:"Стеклянный, оловянный, деревянный — 2 НН!",ex:["Книга, прочитанная вчера"],q:[Q("Сколько Н в «серебряный»?","-ян- → одна Н.","Н?",["1","2","3"],0,"1"),Q("Сколько Н в «стеклянный»?","Исключение.","Н?",["1","2","3"],1,"2")]},
-    {grade:9,title:"ССП, СПП и БСП",theory:"ССП — и, но. СПП — потому что, если. БСП — без союзов.",catTip:"«Потому что» — союз СПП!",ex:["Я пришёл, потому что хотел."],q:[Q("«Я пришёл, потому что хотел» — это?","Есть союз потому что.","Тип?",["ССП","СПП","БСП"],1,"СПП"),Q("«Солнце село, стало темно» — это?","Без союза.","Тип?",["ССП","СПП","БСП"],2,"БСП")]},
-    {grade:10,title:"НЕ и НИ, паронимы",theory:"НЕ — отрицание, НИ — усиление. Одеть/надеть.",catTip:"Надеть что-то на себя, одеть — кого-то!",ex:["Надеть пальто на себя"],q:[Q("Как правильно?","Надеть что-то на себя.","Выражение?",["одеть пальто","надеть пальто","одеть себя"],1,"надеть пальто"),Q("Куда ___ посмотришь?","Усиление → НИ.","Частица?",["не","ни"],1,"ни")]},
-    {grade:11,title:"Стили речи",theory:"Научный, публицистический, художественный, деловой, разговорный.",catTip:"Учебник — научный, беседа — разговорный!",ex:["Рецензия — публицистический"],q:[Q("Учебник физики — стиль?","Точные термины.","Стиль?",["научный","разговорный","художественный"],0,"научный"),Q("«Мне бы кофе» — стиль?","Бытовая речь.","Стиль?",["разговорный","деловой","научный"],0,"разговорный")]}
+    {grade:5,title:"-тся и -ться",theory:"Что делает? → -тся. Что делать? → -ться.",catTip:"Есть Ь в вопросе — пиши Ь!",ex:["Он учится. Надо учиться."],q:[Q("Он учит...","что делает?","-тся или -ться?",["-тся","-ться"],0,"-тся"),Q("Надо учит...","что делать?","-тся или -ться?",["-тся","-ться"],1,"-ться")]},
+    {grade:9,title:"ССП, СПП и БСП",theory:"ССП — и, но. СПП — потому что. БСП — без союзов.",catTip:"«Потому что» — СПП!",ex:["Я пришёл, потому что хотел."],q:[Q("«Я пришёл, потому что хотел» — это?","Есть союз.","Тип?",["ССП","СПП","БСП"],1,"СПП")]}
   ]
 };
 
-const OFFLINE_DB = {
-  subjects:[
-    {id:"english",name:"Английский",icon:"🇬🇧",lang:"en",lessons:RAW.english.map(l=>buildLesson(l,"en"))},
-    {id:"german",name:"Немецкий",icon:"🇩🇪",lang:"de",lessons:RAW.german.map(l=>buildLesson(l,"de"))},
-    {id:"math",name:"Математика",icon:"🧮",lang:"",lessons:RAW.math.map(l=>buildLesson(l,""))},
-    {id:"russian",name:"Русский",icon:"🇷🇺",lang:"",lessons:RAW.russian.map(l=>buildLesson(l,""))}
-  ]
+/* ============================================================
+   СЛОВАРНЫЕ ПАКИ: 60 уроков EN + 60 уроков DE (~600 слов)
+   ============================================================ */
+const WORD_PACKS_EN = `
+1: cat=кот|dog=собака|sun=солнце|red=красный|blue=синий|moon=луна|star=звезда|tree=дерево|fish=рыба|bird=птица
+1: house=дом|book=книга|run=бегать|jump=прыгать|big=большой|small=маленький|hot=горячий|cold=холодный|good=хороший|bad=плохой
+1: one=один|two=два|three=три|four=четыре|five=пять|six=шесть|seven=семь|eight=восемь|nine=девять|ten=десять
+2: mother=мама|father=папа|sister=сестра|brother=брат|friend=друг|teacher=учитель|school=школа|class=класс|lesson=урок|week=неделя
+2: day=день|night=ночь|water=вода|bread=хлеб|milk=молоко|apple=яблоко|table=стол|chair=стул|door=дверь|window=окно
+2: car=машина|bus=автобус|train=поезд|plane=самолёт|road=дорога|street=улица|park=парк|shop=магазин|market=рынок|city=город
+3: month=месяц|year=год|time=время|money=деньги|work=работа|play=играть|read=читать|write=писать|speak=говорить|listen=слушать
+3: green=зелёный|yellow=жёлтый|black=чёрный|white=белый|brown=коричневый|orange=оранжевый|pink=розовый|grey=серый|purple=фиолетовый|gold=золотой
+3: arm=рука|leg=нога|head=голова|eye=глаз|ear=ухо|nose=нос|mouth=рот|hand=кисть|foot=ступня|body=тело
+4: rain=дождь|snow=снег|wind=ветер|cloud=облако|sky=небо|sea=море|river=река|mountain=гора|forest=лес|field=поле
+4: morning=утро|evening=вечер|today=сегодня|tomorrow=завтра|yesterday=вчера|always=всегда|never=никогда|often=часто|sometimes=иногда|usually=обычно
+4: happy=счастливый|sad=грустный|angry=злой|tired=усталый|hungry=голодный|thirsty=жаждущий|sleepy=сонный|busy=занятый|free=свободный|ready=готовый
+5: understand=понимать|remember=помнить|forget=забывать|think=думать|know=знать|learn=учить|teach=обучать|help=помогать|ask=спрашивать|answer=отвечать
+5: begin=начинать|finish=заканчивать|start=стартовать|stop=останавливать|continue=продолжать|try=пытаться|use=использовать|need=нуждаться|want=хотеть|wish=желать
+5: spring=весна|summer=лето|autumn=осень|winter=зима|season=сезон|weather=погода|temperature=температура|fog=туман|storm=гроза|ice=лёд
+6: animal=животное|plant=растение|flower=цветок|grass=трава|leaf=лист|root=корень|seed=семя|fruit=фрукт|vegetable=овощ|berry=ягода
+6: kitchen=кухня|bathroom=ванная|bedroom=спальня|living=гостиная|floor=пол|ceiling=потолок|wall=стена|roof=крыша|garden=сад|yard=двор
+6: family=семья|parent=родитель|child=ребёнок|baby=малыш|grandmother=бабушка|grandfather=дедушка|uncle=дядя|aunt=тётя|cousin=двоюродный|neighbour=сосед
+7: travel=путешествовать|visit=посещать|buy=покупать|sell=продавать|open=открывать|close=закрывать|price=цена|cost=стоить|cheap=дешёвый|expensive=дорогой
+7: beautiful=красивый|ugly=некрасивый|clean=чистый|dirty=грязный|strong=сильный|weak=слабый|fast=быстрый|slow=медленный|easy=лёгкий|hard=трудный
+7: difficult=трудный|interesting=интересный|important=важный|different=разный|useful=полезный|dangerous=опасный|popular=популярный|famous=известный|modern=современный|old=старый
+8: imagine=представлять|describe=описывать|explain=объяснять|compare=сравнивать|decide=решать|suggest=предлагать|allow=позволять|require=требовать|provide=обеспечивать|achieve=достигать
+8: science=наука|art=искусство|music=музыка|history=история|geography=география|physics=физика|chemistry=химия|biology=биология|literature=литература|language=язык
+8: question=вопрос|problem=проблема|solution=решение|answer=ответ|example=пример|rule=правило|word=слово|sentence=предложение|text=текст|story=история
+9: develop=развивать|improve=улучшать|increase=увеличивать|reduce=уменьшать|create=создавать|destroy=разрушать|support=поддерживать|prevent=предотвращать|affect=влиять|consider=рассматривать
+9: approximately=приблизительно|sufficient=достаточный|inevitable=неизбежный|controversial=спорный|significant=значительный|consequence=последствие|advantage=преимущество|disadvantage=недостаток|opportunity=возможность|responsibility=ответственность
+9: technology=технология|development=развитие|environment=окружающая среда|government=правительство|society=общество|economy=экономика|culture=культура|education=образование|medicine=медицина|industry=промышленность
+10: analysis=анализ|argument=аргумент|conclusion=вывод|evidence=доказательство|hypothesis=гипотеза|method=метод|principle=принцип|process=процесс|research=исследование|theory=теория
+10: ancient=древний|modern=современный|contemporary=современный|historical=исторический|traditional=традиционный|cultural=культурный|political=политический|social=социальный|economic=экономический|scientific=научный
+10: sustainable=устойчивый|efficient=эффективный|reliable=надёжный|adequate=адекватный|appropriate=подходящий|complex=сложный|simple=простой|obvious=очевидный|rare=редкий|common=обычный
+11: approximately=приблизительно|substantial=существенный|fundamental=фундаментальный|essential=важный|relevant=актуальный|consistent=последовательный|inevitable=неизбежный|comprehensive=всесторонний|explicit=явный|implicit=неявный
+11: hypothesis=гипотеза|phenomenon=феномен|paradigm=парадигма|criteria=критерии|framework=рамки|perspective=перспектива|approach=подход|concept=концепция|notion=понятие|assumption=допущение
+`.trim();
+
+const WORD_PACKS_DE = `
+1: hallo=привет|tschüss=пока|guten=добрый|tag=день|katze=кошка|hund=собака|baum=дерево|haus=дом|buch=книга|tisch=стол
+1: wasser=вода|brot=хлеб|milch=молоко|apfel=яблоко|blume=цветок|sonne=солнце|mond=луна|stern=звезда|himmel=небо|meer=море
+1: eins=один|zwei=два|drei=три|vier=четыре|fünf=пять|sechs=шесть|sieben=семь|acht=восемь|neun=девять|zehn=десять
+2: rot=красный|blau=синий|grün=зелёный|gelb=жёлтый|schwarz=чёрный|weiß=белый|grau=серый|braun=коричневый|orange=оранжевый|rosa=розовый
+2: vater=отец|mutter=мать|bruder=брат|schwester=сестра|freund=друг|lehrer=учитель|schüler=ученик|schule=школа|klasse=класс|stunde=урок
+2: stuhl=стул|bett=кровать|fenster=окно|tür=дверь|zimmer=комната|küche=кухня|straße=улица|stadt=город|land=страна|welt=мир
+3: heute=сегодня|morgen=завтра|gestern=вчера|jetzt=сейчас|immer=всегда|oft=часто|manchmal=иногда|nie=никогда|bald=скоро|früh=рано
+3: gut=хороший|schlecht=плохой|groß=большой|klein=маленький|neu=новый|alt=старый|schnell=быстрый|langsam=медленный|heiß=горячий|kalt=холодный
+3: frühling=весна|sommer=лето|herbst=осень|winter=зима|wetter=погода|regen=дождь|schnee=снег|wind=ветер|wolke=облако|sonne=солнце
+4: kopf=голова|auge=глаз|ohr=ухо|nase=нос|mund=рот|hand=рука|fuß=нога|arm=рука|bein=нога|herz=сердце
+4: brot=хлеб|butter=масло|käse=сыр|fleisch=мясо|fisch=рыба|ei=яйцо|gemüse=овощи|obst=фрукты|zucker=сахар|salz=соль
+4: gehen=идти|kommen=приходить|fahren=ехать|fliegen=лететь|schwimmen=плавать|laufen=бежать|springen=прыгать|sitzen=сидеть|stehen=стоять|liegen=лежать
+5: verstehen=понимать|wissen=знать|lernen=учить|lesen=читать|schreiben=писать|sprechen=говорить|hören=слышать|sehen=видеть|denken=думать|vergessen=забывать
+5: kaufen=покупать|verkaufen=продавать|öffnen=открывать|schließen=закрывать|beginnen=начинать|beenden=заканчивать|suchen=искать|finden=находить|helfen=помогать|fragen=спрашивать
+5: arbeit=работа|geld=деньги|zeit=время|jahr=год|monat=месяц|woche=неделя|tag=день|stunde=час|minute=минута|moment=момент
+6: tier=животное|pflanze=растение|baum=дерево|berg=гора|fluss=река|see=озеро|wald=лес|feld=поле|garten=сад|park=парк
+6: körper=тело|gesundheit=здоровье|krankheit=болезнь|arzt=врач|medizin=лекарство|schmerz=боль|fieber=температура|husten=кашель|grippe=грипп|erkältung=простуда
+6: stimme=голос|lied=песня|musik=музыка|tanz=танец|theater=театр|film=фильм|kunst=искусство|bild=картина|foto=фото|buch=книга
+7: reisen=путешествовать|urlaub=отпуск|ferien=каникулы|hotel=отель|zimmer=комната|flughafen=аэропорт|bahnhof=вокзал|ticket=билет|koffer=чемодан|landkarte=карта
+7: schön=красивый|hässlich=некрасивый|sauber=чистый|schmutzig=грязный|stark=сильный|schwach=слабый|einfach=простой|schwer=трудный|wichtig=важный|interessant=интересный
+7: verschiedene=разные|bekannt=известный|berühmt=знаменитый|modern=современный|altmodisch=старомодный|nützlich=полезный|gefährlich=опасный|beliebt=популярный|einfach=простой|schwierig=трудный
+8: vorstellen=представлять|beschreiben=описывать|erklären=объяснять|vergleichen=сравнивать|entscheiden=решать|vorschlagen=предлагать|erlauben=позволять|fordern=требовать|bieten=предлагать|erreichen=достигать
+8: wissenschaft=наука|kunst=искусство|musik=музыка|geschichte=история|geografie=география|physik=физика|chemie=химия|biologie=биология|literatur=литература|sprache=язык
+8: frage=вопрос|problem=проблема|lösung=решение|antwort=ответ|beispiel=пример|regel=правило|wort=слово|satz=предложение|text=текст|geschichte=история
+9: entwickeln=развивать|verbessern=улучшать|erhöhen=увеличивать|reduzieren=уменьшать|schaffen=создавать|zerstören=разрушать|unterstützen=поддерживать|verhindern=предотвращать|beeinflussen=влиять|betrachten=рассматривать
+9: ungefähr=приблизительно|ausreichend=достаточный|unvermeidlich=неизбежный|umstritten=спорный|bedeutend=значительный|folge=последствие|vorteil=преимущество|nachteil=недостаток|möglichkeit=возможность|verantwortung=ответственность
+9: technologie=технология|entwicklung=развитие|umwelt=окружающая среда|regierung=правительство|gesellschaft=общество|wirtschaft=экономика|kultur=культура|bildung=образование|medizin=медицина|industrie=промышленность
+10: analyse=анализ|argument=аргумент|schluss=вывод|beweis=доказательство|hypothese=гипотеза|methode=метод|prinzip=принцип|prozess=процесс|forschung=исследование|theorie=теория
+10: alt=древний|modern=современный|zeitgemäß=современный|historisch=исторический|traditionell=традиционный|kulturell=культурный|politisch=политический|sozial=социальный|wirtschaftlich=экономический|wissenschaftlich=научный
+10: nachhaltig=устойчивый|effizient=эффективный|zuverlässig=надёжный|angemessen=адекватный|geeignet=подходящий|komplex=сложный|einfach=простой|offensichtlich=очевидный|selten=редкий|häufig=частый
+11: ungefähr=приблизительно|wesentlich=существенный|grundlegend=фундаментальный|wichtig=важный|relevant=актуальный|konsequent=последовательный|unvermeidlich=неизбежный|umfassend=всесторонний|ausdrücklich=явный|implizit=неявный
+11: hypothese=гипотеза|phänomen=феномен|paradigma=парадигма|kriterien=критерии|rahmen=рамки|perspektive=перспектива|ansatz=подход|konzept=концепция|begriff=понятие|annahme=допущение
+`.trim();
+
+function parseWords(str,lang){
+  const lessons=[];
+  str.split("\n").forEach(line=>{
+    const idx=line.indexOf(":");
+    if(idx<0)return;
+    const g=parseInt(line.slice(0,idx))||1;
+    const data=line.slice(idx+1);
+    const words=data.split("|").map(w=>w.trim().split("=")).filter(w=>w.length===2&&w[0]&&w[1]);
+    for(let i=0;i<words.length;i+=5){
+      const chunk=words.slice(i,i+5);
+      if(chunk.length<3)continue;
+      const theory=chunk.map(([e,r])=>`<b>${e}</b> — ${r}`).join("<br>");
+      const qs=[
+        M("Сопоставь","Жми слева, потом справа","Пары",chunk.map(c=>c[0]),chunk.map(c=>c[1]),chunk.map((_,i)=>i),"Молодец!"),
+        F("Переведи","Вспомни перевод",`«${chunk[0][0]}» — это...`,[chunk[0][1]],`«${chunk[0][0]}» = ${chunk[0][1]}`),
+        F("Переведи","Вспомни перевод",`«${chunk[1][0]}» — это...`,[chunk[1][1]],`«${chunk[1][0]}» = ${chunk[1][1]}`)
+      ];
+      lessons.push({grade:g,title:`Слова: ${chunk.slice(0,3).map(c=>c[0]).join(", ")}`,theory,catTip:"Учи новые слова!",ex:[],q:qs});
+    }
+  });
+  return lessons;
+}
+
+/* ============================================================
+   ГЕНЕРАТОР МАТЕМАТИКИ (~500 уроков)
+   ============================================================ */
+function genMath(){
+  const lessons=[];let s=42;
+  const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
+  
+  // Сложение до max
+  [5,10,20,50,100,1000].forEach(max=>{
+    for(let v=1;v<=4;v++){
+      const qs=[0,1].map(()=>{
+        const a=1+Math.floor(rnd()*(max-1));
+        const b=1+Math.floor(rnd()*(max-a));
+        return F("Сложи","Сложи числа",`${a} + ${b} = ?`,String(a+b),`${a}+${b}=${a+b}`);
+      });
+      lessons.push({grade:max<=20?1:max<=100?2:3,title:`Сложение до ${max} (#${v})`,theory:`Складывай числа. Пример: 2+3=5.`,catTip:"Мяу! Считай внимательно!",ex:[],q:qs});
+    }
+  });
+  
+  // Вычитание
+  [10,20,50,100,1000].forEach(max=>{
+    for(let v=1;v<=4;v++){
+      const qs=[0,1].map(()=>{
+        const a=1+Math.floor(rnd()*max);
+        const b=1+Math.floor(rnd()*a);
+        return F("Вычти","Вычти числа",`${a} − ${b} = ?`,String(a-b),`${a}−${b}=${a-b}`);
+      });
+      lessons.push({grade:max<=20?1:max<=100?2:3,title:`Вычитание до ${max} (#${v})`,theory:`Вычитай числа. Пример: 5−2=3.`,catTip:"Мяу! Вычитай столбиком!",ex:[],q:qs});
+    }
+  });
+  
+  // Умножение (таблица 2-9, 4 варианта)
+  for(let n=2;n<=9;n++){
+    for(let v=1;v<=4;v++){
+      const qs=[0,1].map(()=>{
+        const b=1+Math.floor(rnd()*10);
+        return F("Умножь","Вспомни таблицу",`${n} × ${b} = ?`,String(n*b),`${n}×${b}=${n*b}`);
+      });
+      lessons.push({grade:2,title:`Таблица умножения на ${n} (#${v})`,theory:`Учи таблицу: ${n}×1=${n}, ${n}×2=${n*2}, ..., ${n}×10=${n*10}.`,catTip:"Мяу! Таблица умножения — твой друг!",ex:[],q:qs});
+    }
+  }
+  
+  // Деление (2-9, 4 варианта)
+  for(let n=2;n<=9;n++){
+    for(let v=1;v<=4;v++){
+      const qs=[0,1].map(()=>{
+        const b=1+Math.floor(rnd()*10);
+        return F("Раздели","Вспомни таблицу",`${n*b} ÷ ${n} = ?`,String(b),`${n*b}÷${n}=${b}`);
+      });
+      lessons.push({grade:3,title:`Деление на ${n} (#${v})`,theory:`Деление — обратное умножению.`,catTip:"Мяу! Деление — просто!",ex:[],q:qs});
+    }
+  }
+  
+  // Проценты
+  [5,10,20,25,50,75].forEach(pct=>{
+    for(let v=1;v<=3;v++){
+      const base=[50,100,200,300,400,500,1000][Math.floor(rnd()*7)];
+      const ans=Math.round(base*pct/100);
+      lessons.push({grade:5,title:`${pct}% от ${base} (#${v})`,theory:`Чтобы найти ${pct}% от числа, умножь на ${pct} и раздели на 100.`,catTip:"Мяу! Проценты — просто!",ex:[],q:[F("Найди процент","Умножь и раздели",`${pct}% от ${base} = ?`,String(ans),`${pct}% от ${base} = ${ans}`)]});
+    }
+  });
+  
+  // Дроби (сложение с одинаковым знаменателем)
+  for(let den=2;den<=10;den++){
+    for(let v=1;v<=3;v++){
+      const a=1+Math.floor(rnd()*(den-2));
+      const b=1+Math.floor(rnd()*(den-2));
+      if(a+b>=den)continue;
+      lessons.push({grade:4,title:`Дроби: ${a}/${den} + ${b}/${den} (#${v})`,theory:`Складывай с одинаковым знаменателем: складывай числители.`,catTip:"Мяу! Знаменатель тот же!",ex:[],q:[F("Сложи дроби","Знаменатель тот же",`${a}/${den} + ${b}/${den} = ?`,String(a+b)+"/"+den,`${a}/${den}+${b}/${den}=${a+b}/${den}`)]});
+    }
+  }
+  
+  // Линейные уравнения (x + a = b)
+  for(let a=1;a<=20;a++){
+    const b=a+1+Math.floor(rnd()*30);
+    const x=b-a;
+    lessons.push({grade:6,title:`Уравнение x + ${a} = ${b}`,theory:`x + ${a} = ${b}. Перенеси ${a} вправо: x = ${b} − ${a} = ${x}.`,catTip:"Мяу! Переноси с другим знаком!",ex:[],q:[F("Реши уравнение","Перенеси число",`x + ${a} = ${b}. x = ?`,String(x),`x = ${x}`)]});
+  }
+  
+  // Уравнения (a·x = b)
+  for(let a=2;a<=10;a++){
+    for(let v=1;v<=2;v++){
+      const x=1+Math.floor(rnd()*10);
+      const b=a*x;
+      lessons.push({grade:6,title:`Уравнение ${a}·x = ${b} (#${v})`,theory:`${a}·x = ${b}. Раздели обе части на ${a}: x = ${x}.`,catTip:"Мяу! Деление — обратное умножению!",ex:[],q:[F("Реши уравнение","Раздели на коэффициент",`${a}·x = ${b}. x = ?`,String(x),`x = ${x}`)]});
+    }
+  }
+  
+  // Квадратичные уравнения
+  for(let v=1;v<=10;v++){
+    const r1=1+Math.floor(rnd()*8);
+    const r2=r1+1+Math.floor(rnd()*8);
+    const b=-(r1+r2),c=r1*r2;
+    const bStr=b<0?`− ${-b}`:`+ ${b}`;
+    lessons.push({grade:8,title:`Квадратное уравнение (#${v})`,theory:`x² ${bStr}x + ${c} = 0. D = b²−4ac. Корни: ${r1} и ${r2}.`,catTip:"Мяу! Сначала D, потом корни!",ex:[],q:[F("Найди больший корень","Разложи на множители",`x² ${bStr}x + ${c} = 0. Больший корень?`,String(r2),`Корни: ${r1} и ${r2}`)]});
+  }
+  
+  // Геометрия (периметр, площадь)
+  for(let v=1;v<=15;v++){
+    const a=2+Math.floor(rnd()*10);
+    const b=2+Math.floor(rnd()*10);
+    lessons.push({grade:5,title:`Прямоугольник ${a}×${b} (#${v})`,theory:`P = 2(a+b), S = a×b. Для ${a}×${b}: P=${2*(a+b)}, S=${a*b}.`,catTip:"Мяу! Площадь и периметр!",ex:[],q:[F("Найди площадь","S = a×b",`S при a=${a}, b=${b} = ?`,String(a*b),`S = ${a*b}`),F("Найди периметр","P = 2(a+b)",`P при a=${a}, b=${b} = ?`,String(2*(a+b)),`P = ${2*(a+b)}`)]});
+  }
+  
+  // Теорема Пифагора (тройки)
+  const pythTriples=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[20,21,29]];
+  pythTriples.forEach(([a,b,c])=>{
+    lessons.push({grade:8,title:`Пифагор: ${a}, ${b}, ${c}`,theory:`a²+b²=c². ${a}²+${b}²=${c}².`,catTip:"Мяу! Теорема Пифагора!",ex:[],q:[F("Гипотенуза","√(a²+b²)",`Катеты ${a}, ${b}. Гипотенуза?`,String(c),`c = ${c}`),F("Катет","√(c²−a²)",`Гипотенуза ${c}, катет ${a}. Второй катет?`,String(b),`b = ${b}`)]});
+  });
+  
+  // Тригонометрия (табличные значения)
+  [["sin 0°","0"],["sin 30°","0,5"],["sin 45°","√2/2"],["sin 60°","√3/2"],["sin 90°","1"],["cos 0°","1"],["cos 30°","√3/2"],["cos 60°","0,5"],["cos 90°","0"],["tg 45°","1"]].forEach(([q,a])=>{
+    lessons.push({grade:10,title:`Тригонометрия: ${q}`,theory:`Табличные значения: ${q} = ${a}.`,catTip:"Мяу! Запомни значения!",ex:[],q:[F("Значение","Вспомни таблицу",`${q} = ?`,a,`${q} = ${a}`)]});
+  });
+  
+  // Логарифмы
+  for(let base of [2,3,10]){
+    for(let v=1;v<=3;v++){
+      const exp=1+Math.floor(rnd()*4);
+      const val=Math.pow(base,exp);
+      lessons.push({grade:10,title:`log${base} ${val} (#${v})`,theory:`log_${base} ${val} = ${exp}, т.к. ${base}^${exp} = ${val}.`,catTip:"Мяу! Логарифм — это степень!",ex:[],q:[F("Вычисли","В какую степень возвести?",`log_${base} ${val} = ?`,String(exp),`${base}^${exp} = ${val}`)]});
+    }
+  }
+  
+  // Производные
+  for(let n=2;n<=5;n++){
+    const expected=`${n}·x${n-1===1?"":n-1===2?"²":n-1===3?"³":"⁴"}`;
+    const disp=n-1===1?"x":n-1===2?"x²":n-1===3?"x³":"x⁴";
+    lessons.push({grade:11,title:`Производная x^${n}`,theory:`(xⁿ)' = n·xⁿ⁻¹. (x^${n})' = ${n}·${disp}.`,catTip:"Мяу! Умножь на степень и уменьши!",ex:[],q:[Q("Найди производную","n·x^(n−1)",`(x^${n})' = ?`, ["x^"+(n-1), `${n}·${disp}`, "x^"+(n+1)], 1, `${n}·${disp}`)]});
+  }
+  
+  // Вероятности
+  [["Вероятность выпадения 3 на кубике","1/6"],["Вероятность выпадения чётного","1/2"],["Вероятность выпадения 6","1/6"],["Вероятность выпадения больше 4","1/3"],["Вероятность выпадения 1 или 2","1/3"]].forEach(([q,a])=>{
+    lessons.push({grade:11,title:`Вероятность: ${q}`,theory:`Вероятность = благоприятные / все исходы.`,catTip:"Мяу! Считай исходы!",ex:[],q:[F("Найди вероятность","Считай исходы",`${q} = ?`,a,`Ответ: ${a}`)]});
+  });
+  
+  return lessons;
+}
+
+/* ============================================================
+   ДОПОЛНИТЕЛЬНЫЕ ПРЕДМЕТЫ: 8 штук × ~50 тем ≈ 400
+   Формат: "grade|title|theory|q|answer"
+   ============================================================ */
+const OTHER_TOPICS = {
+  science: {name:"Окружающий мир", icon:"🔬", data:`
+1|Солнце|Солнце — звезда в центре Солнечной системы.|Солнце — это?|звезда
+1|Луна|Луна — естественный спутник Земли.|Спутник Земли?|Луна
+1|Вода|Вода нужна всем живым существам.|Что нужно всем живым?|вода
+1|Воздух|Воздух — смесь газов, нужен для дыхания.|Что нужно для дыхания?|воздух
+1|Земля|Земля — третья планета от Солнца.|Какая планета от Солнца третья?|Земля
+2|Растения|Растения питаются водой и светом.|Что нужно растению?|свет
+2|Животные|Животные бывают домашние и дикие.|Домашние и дикие — это?|животные
+2|Времена года|В году четыре времени года: зима, весна, лето, осень.|Сколько времён года?|четыре
+2|Дни недели|В неделе семь дней.|Сколько дней в неделе?|семь
+2|Месяцы|В году двенадцать месяцев.|Сколько месяцев в году?|двенадцать
+3|Деревья|Деревья — многолетние растения с корнями, стволом и кроной.|У дерева есть ствол и ...?|крона
+3|Грибы|Грибы — отдельное царство живой природы.|Грибы — это?|царство
+3|Насекомые|Насекомые имеют шесть ног.|Сколько ног у насекомого?|шесть
+3|Птицы|Птицы имеют перья и крылья.|Чем покрыто тело птиц?|перья
+3|Рыбы|Рыбы дышат жабрами.|Чем дышат рыбы?|жабры
+4|Круговорот воды|Вода испаряется, образует облака и выпадает дождём.|Как называется круговорот?|воды
+4|Почва|Почва — верхний плодородный слой земли.|Плодородный слой?|почва
+4|Полезные ископаемые|Нефть, газ, уголь — полезные ископаемые.|Нефть — это?|ископаемое
+4|Строение тела|Тело человека состоит из органов и систем.|Тело состоит из?|органов
+4|Органы чувств|Глаза, уши, нос, язык, кожа — органы чувств.|Сколько органов чувств?|пять
+5|Солнечная система|В Солнечной системе восемь планет.|Сколько планет?|восемь
+5|Горы|Горы — высокие участки суши.|Высокие участки суши?|горы
+5|Океаны|На Земле пять океанов.|Сколько океанов?|пять
+5|Материки|Шесть материков на Земле.|Сколько материков?|шесть
+5|Реки|Река впадает в море, озеро или другую реку.|Куда впадает река?|море
+6|Погода|Погода — состояние атмосферы в данный момент.|Погода — это состояние?|атмосферы
+6|Климат|Климат — многолетний режим погоды.|Многолетний режим?|климат
+6|Почва и её состав|В почве есть минеральные и органические вещества.|Что есть в почве?|вещества
+6|Вулканы|Вулкан — гора с кратером, извергающая лаву.|Извергает лаву?|вулкан
+6|Землетрясения|Землетрясение — колебания земной коры.|Колебания коры?|землетрясение
+7|Атмосфера|Атмосфера — воздушная оболочка Земли.|Воздушная оболочка?|атмосфера
+7|Гидросфера|Гидросфера — водная оболочка Земли.|Водная оболочка?|гидросфера
+7|Литосфера|Литосфера — твёрдая оболочка Земли.|Твёрдая оболочка?|литосфера
+7|Биосфера|Биосфера — область жизни на Земле.|Область жизни?|биосфера
+7|Природные зоны|Природные зоны: тундра, тайга, степь, пустыня.|Тундра — это?|зона
+8|Клетка|Клетка — основная единица живого организма.|Основная единица жизни?|клетка
+8|Фотосинтез|Фотосинтез — процесс образования органики из CO₂ и воды на свету.|Что образуется при фотосинтезе?|органика
+8|Дыхание|Дыхание — процесс получения энергии из кислорода.|Что даёт дыхание?|энергия
+8|Питание|Питание — поступление веществ в организм.|Поступление веществ?|питание
+8|Размножение|Размножение — воспроизведение себе подобных.|Воспроизведение?|размножение
+9|Экосистема|Экосистема — сообщество живых организмов и среды.|Сообщество организмов?|экосистема
+9|Пищевая цепь|Пищевая цепь — последовательность поедания.|Последовательность поедания?|цепь
+9|Биоценоз|Биоценоз — совокупность живых организмов в среде.|Совокупность организмов?|биоценоз
+9|Биогеоценоз|Биогеоценоз — единство биоценоза и среды.|Единство биоценоза и среды?|биогеоценоз
+9|Сукцессия|Сукцессия — смена экосистем во времени.|Смена экосистем?|сукцессия
+10|Генетика|Генетика — наука о наследственности.|Наследственность изучает?|генетика
+10|ДНК|ДНК — носитель наследственной информации.|Носитель информации?|ДНК
+10|РНК|РНК участвует в синтезе белка.|Синтез белка с участием?|РНК
+10|Белок|Белок — полимер из аминокислот.|Из чего состоит белок?|аминокислот
+10|Ферменты|Ферменты — биологические катализаторы.|Биологические катализаторы?|ферменты
+11|Эволюция|Эволюция — постепенное изменение организмов.|Изменение организмов?|эволюция
+11|Естественный отбор|Естественный отбор — выживание наиболее приспособленных.|Выживание приспособленных?|отбор
+11|Мутация|Мутация — изменение наследственного материала.|Изменение наследственного материала?|мутация
+11|Популяция|Популяция — группа особей одного вида.|Группа особей одного вида?|популяция
+11|Биоразнообразие|Биоразнообразие — многообразие видов на Земле.|Многообразие видов?|биоразнообразие
+`.trim()},
+  history: {name:"История", icon:"🏛", data:`
+1|Древний Египет|Древний Египет — одна из древнейших цивилизаций на реке Нил.|На какой реке?|Нил
+1|Пирамиды|Пирамиды — гробницы фараонов в Египте.|Гробницы фараонов?|пирамиды
+1|Древняя Греция|Древняя Греция — родина демократии и Олимпийских игр.|Родина Олимпийских игр?|Греция
+1|Древний Рим|Древний Рим — столица Римской империи.|Столица Римской империи?|Рим
+1|Славяне|Славяне — древние предки русских, украинцев, белорусов.|Предки русских?|славяне
+2|Киевская Русь|Киевская Русь — древнее русское государство.|Древнерусское государство?|Киевская Русь
+2|Крещение Руси|Крещение Руси произошло в 988 году.|В каком году крещение Руси?|988
+2|Князь Владимир|Князь Владимир крестил Русь.|Кто крестил Русь?|Владимир
+2|Ярослав Мудрый|Ярослав Мудрый — великий князь Киевский.|Кто был Ярославом?|Мудрый
+2|Былины|Былины — народные эпические песни о богатырях.|Эпос о богатырях?|былины
+3|Монголо-татарское иго|Иго длилось с 1237 по 1480 годы.|Когда было иго?|1240
+3|Куликовская битва|Куликовская битва 1380 года.|Год Куликовской битвы?|1380
+3|Дмитрий Донской|Дмитрий Донской — князь, победивший на Куликовом поле.|Князь Донской?|Дмитрий
+3|Стояние на Угре|В 1480 году иго закончилось стоянием на Угре.|Когда закончилось иго?|1480
+3|Иван III|Иван III объединил русские земли.|Кто объединил земли?|Иван III
+4|Иван Грозный|Иван Грозный — первый русский царь.|Первый русский царь?|Иван Грозный
+4|Опричнина|Опричнина — политика Ивана Грозного.|Политика Грозного?|опричнина
+4|Смутное время|Смутное время — кризис в России в 1598-1613.|Кризис конца XVI — начала XVII века?|Смута
+4|Минин и Пожарский|Минин и Пожарский возглавили ополчение 1612 года.|Кто возглавил ополчение 1612?|Минин
+4|Романовы|Династия Романовых правила с 1613 по 1917.|Династия с 1613?|Романовы
+5|Пётр I|Пётр I — император, основатель Санкт-Петербурга.|Основатель Петербурга?|Пётр
+5|Северная война|Северная война 1700-1721 годов.|Северная война годы?|1700
+5|Полтавская битва|Полтавская битва 1709 года.|Год Полтавской битвы?|1709
+5|Екатерина II|Екатерина II — императрица, при которой был расцвет.|Кто правила при расцвете?|Екатерина II
+5|Пугачёвщина|Восстание Пугачёва 1773-1775 годов.|Восстание Пугачёва?|1773
+6|Отечественная война 1812|Война с Наполеоном в 1812 году.|Война с Наполеоном?|1812
+6|Бородинское сражение|Бородинское сражение 1812 года.|Год Бородинского сражения?|1812
+6|Кутузов|Кутузов — главнокомандующий в 1812.|Главнокомандующий 1812?|Кутузов
+6|Декабристы|Декабристы — участники восстания 14 декабря 1825 года.|Восстание декабристов?|1825
+6|Николай I|Николай I правил в 1825-1855.|Кто правил в 1825-1855?|Николай I
+7|Отмена крепостного права|Отменено в 1861 году Александром II.|Год отмены крепостного права?|1861
+7|Александр II|Александр II — царь-освободитель.|Царь-освободитель?|Александр II
+7|Русско-турецкая война|Война 1877-1878 годов.|Война 1877-1878?|русско-турецкая
+7|Революция 1905 года|Первая русская революция 1905-1907.|Первая революция?|1905
+7|Столыпин|Столыпин — реформатор начала XX века.|Реформатор начала XX века?|Столыпин
+8|Первая мировая война|Первая мировая война 1914-1918.|Годы Первой мировой?|1914
+8|Февральская революция|Февральская революция 1917 года.|Год Февральской революции?|1917
+8|Октябрьская революция|Октябрьская революция 1917 года.|Год Октябрьской революции?|1917
+8|Гражданская война|Гражданская война 1918-1922.|Годы гражданской войны?|1918
+8|СССР|СССР образован в 1922 году.|Год образования СССР?|1922
+9|Великая Отечественная война|Великая Отечественная война 1941-1945.|Годы ВОВ?|1941
+9|Битва за Москву|Битва за Москву 1941-1942.|Год битвы за Москву?|1941
+9|Сталинградская битва|Сталинградская битва 1942-1943.|Год Сталинградской битвы?|1942
+9|Курская битва|Курская битва 1943 года.|Год Курской битвы?|1943
+9|День Победы|День Победы — 9 мая 1945 года.|Дата Победы?|1945
+10|Холодная война|Холодная война — противостояние СССР и США.|Противостояние СССР и США?|холодная война
+10|Космос|Первый человек в космосе — Юрий Гагарин, 1961.|Первый космонавт?|Гагарин
+10|Оттепель|Оттепель — период правления Хрущёва.|Период Хрущёва?|оттепель
+10|Застой|Застой — период правления Брежнева.|Период Брежнева?|застой
+10|Перестройка|Перестройка — реформы Горбачёва.|Реформы Горбачёва?|перестройка
+11|Распад СССР|СССР распался в 1991 году.|Год распада СССР?|1991
+11|Российская Федерация|РФ — государство, образованное в 1991.|Год образования РФ?|1991
+11|Конституция РФ|Конституция РФ принята 12 декабря 1993 года.|Год Конституции?|1993
+11|Современная Россия|Россия — федеративное государство.|Форма правления?|федерация
+11|XXI век|XXI век — современная эпоха.|Какой сейчас век?|XXI
+`.trim()},
+  biology: {name:"Биология", icon:"🧬", data:`
+5|Клетка|Клетка — основная единица живого.|Основная единица живого?|клетка
+5|Растения|Растения — автотрофы, создают органику на свету.|Автотрофы?|растения
+5|Животные|Животные — гетеротрофы, питаются готовой органикой.|Гетеротрофы?|животные
+5|Грибы|Грибы — отдельное царство живой природы.|Царство грибов?|грибы
+5|Бактерии|Бактерии — одноклеточные без ядра.|Одноклеточные без ядра?|бактерии
+6|Корень|Корень — подземный орган растения.|Подземный орган?|корень
+6|Стебель|Стебель — осевой орган растения.|Осевой орган?|стебель
+6|Лист|Лист — орган фотосинтеза.|Орган фотосинтеза?|лист
+6|Цветок|Цветок — орган размножения растения.|Орган размножения?|цветок
+6|Плод|Плод — орган размножения и расселения.|Что образуется из цветка?|плод
+7|Скелет|Скелет — опорная система организма.|Опорная система?|скелет
+7|Мышцы|Мышцы — органы движения.|Органы движения?|мышцы
+7|Кровь|Кровь — жидкая соединительная ткань.|Жидкая ткань?|кровь
+7|Сердце|Сердце — насос кровеносной системы.|Насос кровеносной системы?|сердце
+7|Лёгкие|Лёгкие — органы дыхания.|Органы дыхания?|лёгкие
+8|Пищеварение|Пищеварение — расщепление пищи.|Расщепление пищи?|пищеварение
+8|Выделение|Выделение — удаление продуктов обмена.|Удаление продуктов обмена?|выделение
+8|Нервная система|Нервная система — регуляция организма.|Регуляция организма?|нервная
+8|Рефлекс|Рефлекс — ответ организма на раздражитель.|Ответ на раздражитель?|рефлекс
+8|Гормоны|Гормоны — биологически активные вещества.|Биологически активные вещества?|гормоны
+9|Генетика|Генетика — наука о наследственности.|Наследственность изучает?|генетика
+9|Ген|Ген — единица наследственности.|Единица наследственности?|ген
+9|Хромосома|Хромосома — носитель генов.|Носитель генов?|хромосома
+9|ДНК|ДНК — дезоксирибонуклеиновая кислота.|Дезоксирибонуклеиновая кислота?|ДНК
+9|РНК|РНК — рибонуклеиновая кислота.|Рибонуклеиновая кислота?|РНК
+10|Митоз|Митоз — деление клетки с сохранением числа хромосом.|Деление с сохранением хромосом?|митоз
+10|Мейоз|Мейоз — деление с уменьшением числа хромосом вдвое.|Деление с уменьшением?|мейоз
+10|Фотосинтез|Фотосинтез — образование органики из CO₂ и воды на свету.|Что образуется при фотосинтезе?|органика
+10|Дыхание|Дыхание — процесс получения энергии.|Процесс получения энергии?|дыхание
+10|Белковый синтез|Синтез белка идёт на рибосомах.|Где идёт синтез белка?|рибосома
+11|Эволюция|Эволюция — историческое развитие живой природы.|Развитие живой природы?|эволюция
+11|Дарвин|Дарвин — автор теории эволюции.|Автор теории эволюции?|Дарвин
+11|Естественный отбор|Естественный отбор — выживание приспособленных.|Выживание приспособленных?|отбор
+11|Мутация|Мутация — изменение наследственного материала.|Изменение наследственного материала?|мутация
+11|Популяция|Популяция — группа особей одного вида.|Группа особей одного вида?|популяция
+11|Вид|Вид — основная единица классификации.|Основная единица классификации?|вид
+`.trim()},
+  geography: {name:"География", icon:"🌍", data:`
+5|Материки|На Земле шесть материков.|Сколько материков?|шесть
+5|Океаны|На Земле пять океанов.|Сколько океанов?|пять
+5|Самый большой океан|Тихий океан — самый большой.|Самый большой океан?|Тихий
+5|Самый большой материк|Евразия — самый большой материк.|Самый большой материк?|Евразия
+5|Самый маленький материк|Австралия — самый маленький материк.|Самый маленький материк?|Австралия
+6|Африка|Африка — второй по площади материк.|Второй по площади материк?|Африка
+6|Амазонка|Амазонка — самая полноводная река.|Самая полноводная река?|Амазонка
+6|Нил|Нил — самая длинная река.|Самая длинная река?|Нил
+6|Эверест|Эверест — самая высокая гора.|Самая высокая гора?|Эверест
+6|Байкал|Байкал — самое глубокое озеро.|Самое глубокое озеро?|Байкал
+7|Евразия|Евразия — крупнейший материк.|Крупнейший материк?|Евразия
+7|Америка|Северная и Южная Америка — два материка.|Сколько Америк?|две
+7|Антарктида|Антарктида — самый холодный материк.|Самый холодный материк?|Антарктида
+7|Атлантический океан|Атлантический — второй по площади.|Второй по площади океан?|Атлантический
+7|Индийский океан|Индийский — третий по площади.|Третий по площади океан?|Индийский
+8|Россия|Россия — самая большая страна.|Самая большая страна?|Россия
+8|Столица России|Москва — столица России.|Столица России?|Москва
+8|Волга|Волга — самая длинная река Европы.|Самая длинная река Европы?|Волга
+8|Урал|Урал — граница Европы и Азии.|Граница Европы и Азии?|Урал
+8|Сибирь|Сибирь — крупный регион России.|Крупный регион России?|Сибирь
+9|Климат|Климат — многолетний режим погоды.|Многолетний режим погоды?|климат
+9|Погода|Погода — состояние атмосферы сейчас.|Состояние атмосферы сейчас?|погода
+9|Широтная зональность|Зоны меняются с широтой.|Зональность по широте?|широтная
+9|Высотная поясность|Пояса меняются с высотой.|Поясность по высоте?|высотная
+9|Муссоны|Муссоны — сезонные ветры.|Сезонные ветры?|муссоны
+10|Население|Население — жители страны.|Жители страны?|население
+10|Урбанизация|Урбанизация — рост городов.|Рост городов?|урбанизация
+10|Миграция|Миграция — перемещение людей.|Перемещение людей?|миграция
+10|Экономика|Экономика — хозяйство страны.|Хозяйство страны?|экономика
+10|Промышленность|Промышленность — отрасль производства.|Отрасль производства?|промышленность
+11|Глобализация|Глобализация — объединение стран.|Объединение стран?|глобализация
+11|Урбанизация мира|Более половины людей живут в городах.|Где живёт большая часть людей?|города
+11|Ресурсы|Ресурсы — запасы веществ в природе.|Запасы веществ?|ресурсы
+11|Экология|Экология — наука о взаимодействии организмов.|Наука о взаимодействии?|экология
+11|Устойчивое развитие|Устойчивое развитие — баланс экономики и природы.|Баланс экономики и природы?|устойчивое
+`.trim()},
+  physics: {name:"Физика", icon:"⚛️", data:`
+7|Скорость|Скорость = путь / время.|Формула скорости?|путь/время
+7|Путь|Путь = скорость × время.|Путь — это?|скорость×время
+7|Время|Время = путь / скорость.|Время — это?|путь/скорость
+7|Масса|Масса измеряется в килограммах.|Единица массы?|килограмм
+7|Сила|Сила измеряется в ньютонах.|Единица силы?|ньютон
+7|Плотность|Плотность = масса / объём.|Формула плотности?|масса/объём
+8|Работа|Работа = сила × путь.|Формула работы?|сила×путь
+8|Мощность|Мощность = работа / время.|Формула мощности?|работа/время
+8|Энергия|Энергия — способность совершать работу.|Способность совершать работу?|энергия
+8|Кинетическая энергия|Ek = mv²/2.|Формула кинетической энергии?|mv²/2
+8|Потенциальная энергия|Ep = mgh.|Формула потенциальной энергии?|mgh
+9|Ускорение|a = (v−v₀)/t.|Формула ускорения?|Δv/t
+9|Свободное падение|g ≈ 9,8 м/с².|Ускорение свободного падения?|9,8
+9|Импульс|p = m·v.|Формула импульса?|mv
+9|Закон сохранения импульса|Суммарный импульс сохраняется.|Что сохраняется?|импульс
+9|Закон сохранения энергии|Энергия не исчезает, а превращается.|Что сохраняется?|энергия
+10|Электрический заряд|Заряд измеряется в кулонах.|Единица заряда?|кулон
+10|Сила тока|I = q/t.|Формула силы тока?|q/t
+10|Напряжение|U — напряжение, измеряется в вольтах.|Единица напряжения?|вольт
+10|Сопротивление|R = U/I (закон Ома).|Формула закона Ома?|U/I
+10|Закон Ома|I = U/R.|Закон Ома?|I=U/R
+10|Мощность тока|P = U·I.|Мощность тока?|UI
+11|Электромагнитное поле|Поле — особая форма материи.|Особая форма материи?|поле
+11|Электромагнитные волны|Волны распространяются со скоростью света.|Скорость волн?|света
+11|Свет|Свет — электромагнитная волна.|Свет — это?|волна
+11|Квант|Квант — порция энергии.|Порция энергии?|квант
+11|Фотон|Фотон — квант света.|Квант света?|фотон
+11|Атом|Атом — наименьшая частица вещества.|Наименьшая частица вещества?|атом
+11|Ядро атома|Ядро состоит из протонов и нейтронов.|Из чего состоит ядро?|протонов
+11|Электрон|Электрон имеет отрицательный заряд.|Заряд электрона?|отрицательный
+11|Протон|Протон имеет положительный заряд.|Заряд протона?|положительный
+11|Нейтрон|Нейтрон не имеет заряда.|Заряд нейтрона?|ноль
+`.trim()},
+  chemistry: {name:"Химия", icon:"🧪", data:`
+8|Атом|Атом — наименьшая частица химического элемента.|Наименьшая частица элемента?|атом
+8|Молекула|Молекула — наименьшая частица вещества.|Наименьшая частица вещества?|молекула
+8|Химический элемент|Элемент — вид атомов с одинаковым зарядом ядра.|Вид атомов с одинаковым зарядом?|элемент
+8|Периодическая таблица|Периодическая таблица — система элементов Менделеева.|Кто создал таблицу?|Менделеев
+8|Простое вещество|Простое вещество состоит из одного элемента.|Из одного элемента?|простое
+9|Валентность|Валентность — способность атома соединяться.|Способность соединяться?|валентность
+9|Оксид|Оксид — соединение с кислородом.|Соединение с кислородом?|оксид
+9|Кислота|Кислота — соединение с водородом и кислотным остатком.|Кислота — это?|соединение
+9|Основание|Основание — соединение металла с OH-группой.|Основание — это?|соединение
+9|Соль|Соль — продукт реакции кислоты и основания.|Продукт кислоты и основания?|соль
+10|Реакция|Реакция — превращение веществ.|Превращение веществ?|реакция
+10|Закон сохранения массы|Масса веществ до = массе после.|Что сохраняется?|масса
+10|Окисление|Окисление — реакция с кислородом.|Реакция с кислородом?|окисление
+10|Восстановление|Восстановление — обратный процесс.|Обратный окислению?|восстановление
+10|Катализатор|Катализатор ускоряет реакцию.|Ускоряет реакцию?|катализатор
+11|Органическая химия|Органика — химия соединений углерода.|Химия соединений углерода?|органика
+11|Углерод|Углерод — основа органических веществ.|Основа органики?|углерод
+11|Метан|Метан — CH₄.|Формула метана?|CH₄
+11|Этанол|Этанол — C₂H₅OH.|Формула этанола?|C₂H₅OH
+11|Кислоты органические|Уксусная кислота — CH₃COOH.|Формула уксусной кислоты?|CH₃COOH
+`.trim()},
+  informatics: {name:"Информатика", icon:"💻", data:`
+5|Информация|Информация — сведения об окружающем мире.|Сведения о мире?|информация
+5|Компьютер|Компьютер — устройство для обработки информации.|Устройство для обработки?|компьютер
+5|Клавиатура|Клавиатура — устройство ввода.|Устройство ввода?|клавиатура
+5|Монитор|Монитор — устройство вывода.|Устройство вывода?|монитор
+5|Файл|Файл — поименованная область на диске.|Поименованная область?|файл
+6|Алгоритм|Алгоритм — последовательность действий.|Последовательность действий?|алгоритм
+6|Блок-схема|Блок-схема — графическое изображение алгоритма.|Графическое изображение?|блок-схема
+6|Цикл|Цикл — повторение действий.|Повторение действий?|цикл
+6|Условие|Условие — проверка истинности.|Проверка истинности?|условие
+6|Переменная|Переменная — именованная ячейка памяти.|Именованная ячейка?|переменная
+7|Бит|Бит — единица информации.|Единица информации?|бит
+7|Байт|Байт = 8 бит.|Сколько бит в байте?|восемь
+7|Килобайт|КБ = 1024 байт.|Сколько байт в КБ?|1024
+7|Система счисления|Двоичная система использует 0 и 1.|Какие цифры в двоичной?|0 и 1
+7|Кодирование|Кодирование — преобразование информации.|Преобразование информации?|кодирование
+8|Операционная система|ОС — программа управления компьютером.|Программа управления?|ОС
+8|Программа|Программа — набор инструкций.|Набор инструкций?|программа
+8|Интерфейс|Интерфейс — способ взаимодействия.|Способ взаимодействия?|интерфейс
+8|Сеть|Сеть — соединение компьютеров.|Соединение компьютеров?|сеть
+8|Интернет|Интернет — глобальная сеть.|Глобальная сеть?|Интернет
+9|Сайт|Сайт — набор веб-страниц.|Набор веб-страниц?|сайт
+9|Браузер|Браузер — программа просмотра сайтов.|Просмотр сайтов?|браузер
+9|HTML|HTML — язык разметки.|Язык разметки?|HTML
+9|URL|URL — адрес ресурса.|Адрес ресурса?|URL
+9|Поиск|Поиск — нахождение информации.|Нахождение информации?|поиск
+10|Язык программирования|Язык программирования — способ записи алгоритмов.|Способ записи алгоритмов?|язык
+10|Python|Python — язык программирования.|Python — это?|язык
+10|JavaScript|JavaScript — язык для веба.|Язык для веба?|JavaScript
+10|Компилятор|Компилятор переводит код в машинный.|Переводит код?|компилятор
+10|Отладка|Отладка — поиск ошибок.|Поиск ошибок?|отладка
+11|База данных|БД — организованное хранилище данных.|Хранилище данных?|БД
+11|SQL|SQL — язык запросов к БД.|Язык запросов к БД?|SQL
+11|Искусственный интеллект|ИИ — моделирование разума.|Моделирование разума?|ИИ
+11|Машинное обучение|МО — раздел ИИ.|Раздел ИИ?|МО
+11|Нейросеть|Нейросеть — модель из нейронов.|Модель из нейронов?|нейросеть
+`.trim()},
+  literature: {name:"Литература", icon:"📚", data:`
+1|Сказки|Сказки — народные произведения с волшебством.|Произведения с волшебством?|сказки
+1|Былины|Былины — эпические песни о богатырях.|Эпос о богатырях?|былины
+1|Загадки|Загадки — иносказательные вопросы.|Иносказательные вопросы?|загадки
+1|Пословицы|Пословицы — краткие изречения с моралью.|Краткие изречения?|пословицы
+1|Поговорки|Поговорки — образные выражения.|Образные выражения?|поговорки
+2|Пушкин|Пушкин — великий русский поэт.|Великий русский поэт?|Пушкин
+2|Сказки Пушкина|Сказка о рыбаке и рыбке — Пушкин.|Кто автор «Сказки о рыбаке»?|Пушкин
+2|Толстой|Толстой — автор рассказов для детей.|Автор рассказов для детей?|Толстой
+2|Чуковский|Чуковский — детский поэт.|Детский поэт?|Чуковский
+2|Барто|Барто — автор стихов для детей.|Автор стихов для детей?|Барто
+3|Басня|Басня — короткая история с моралью.|Короткая история с моралью?|басня
+3|Крылов|Крылов — баснописец.|Баснописец?|Крылов
+3|Маршак|Маршак — детский поэт.|Детский поэт?|Маршак
+3|Носов|Носов — автор «Незнайки».|Автор «Незнайки»?|Носов
+3|Андерсен|Андерсен — сказочник.|Сказочник?|Андерсен
+4|Лермонтов|Лермонтов — поэт.|Поэт?|Лермонтов
+4|Гоголь|Гоголь — автор «Ревизора».|Автор «Ревизора»?|Гоголь
+4|Тургенев|Тургенев — автор «Му-му».|Автор «Му-му»?|Тургенев
+4|Чехов|Чехов — автор рассказов.|Автор рассказов?|Чехов
+4|Гайдар|Гайдар — детский писатель.|Детский писатель?|Гайдар
+5|Стихотворение|Стихотворение — произведение с ритмом и рифмой.|Произведение с рифмой?|стихотворение
+5|Рассказ|Рассказ — небольшое прозаическое произведение.|Небольшое прозаическое?|рассказ
+5|Повесть|Повесть — средняя форма эпоса.|Средняя форма эпоса?|повесть
+5|Роман|Роман — крупное произведение.|Крупное произведение?|роман
+5|Поэма|Поэма — лироэпическое произведение.|Лироэпическое?|поэма
+6|Миф|Миф — древнее сказание.|Древнее сказание?|миф
+6|Легенда|Легенда — предание с элементом чудесного.|Предание с чудесным?|легенда
+6|Жанр|Жанр — вид литературного произведения.|Вид произведения?|жанр
+6|Тема|Тема — то, о чём произведение.|О чём произведение?|тема
+6|Идея|Идея — главная мысль.|Главная мысль?|идея
+7|Достоевский|Достоевский — автор «Преступления и наказания».|Автор «Преступления»?|Достоевский
+7|Толстой Л. Н.|Толстой — автор «Войны и мира».|Автор «Войны и мира»?|Толстой
+7|Гончаров|Гончаров — автор «Обломова».|Автор «Обломова»?|Гончаров
+7|Салтыков-Щедрин|Салтыков-Щедрин — сатирик.|Сатирик?|Щедрин
+7|Некрасов|Некрасов — поэт.|Поэт?|Некрасов
+8|Пушкин «Капитанская дочка»|Капитанская дочка — Пушкин.|Автор «Капитанской дочки»?|Пушкин
+8|Лермонтов «Мцыри»|Мцыри — Лермонтов.|Автор «Мцыри»?|Лермонтов
+8|Гоголь «Шинель»|Шинель — Гоголь.|Автор «Шинели»?|Гоголь
+8|Тургенев «Ася»|Ася — Тургенев.|Автор «Аси»?|Тургенев
+8|Чехов «Хамелеон»|Хамелеон — Чехов.|Автор «Хамелеона»?|Чехов
+9|Пушкин «Евгений Онегин»|Евгений Онегин — Пушкин.|Автор «Евгения Онегина»?|Пушкин
+9|Лермонтов «Герой нашего времени»|Герой нашего времени — Лермонтов.|Автор «Героя»?|Лермонтов
+9|Гоголь «Мёртвые души»|Мёртвые души — Гоголь.|Автор «Мёртвых душ»?|Гоголь
+9|Грибоедов «Горе от ума»|Горе от ума — Грибоедов.|Автор «Горя от ума»?|Грибоедов
+9|Островский|Островский — драматург.|Драматург?|Островский
+10|Толстой «Война и мир»|Война и мир — Л. Н. Толстой.|Автор «Войны и мира»?|Толстой
+10|Достоевский «Преступление и наказание»|Роман — Достоевский.|Автор «Преступления»?|Достоевский
+10|Тургенев «Отцы и дети»|Отцы и дети — Тургенев.|Автор «Отцов и детей»?|Тургенев
+10|Чехов «Вишнёвый сад»|Вишнёвый сад — Чехов.|Автор «Вишнёвого сада»?|Чехов
+10|Бунин|Бунин — писатель, лауреат Нобелевской премии.|Нобелевский лауреат?|Бунин
+11|Серебряный век|Серебряный век — период русской поэзии.|Период русской поэзии?|Серебряный
+11|Блок|Блок — поэт Серебряного века.|Поэт Серебряного века?|Блок
+11|Есенин|Есенин — поэт.|Поэт?|Есенин
+11|Маяковский|Маяковский — поэт-футурист.|Поэт-футурист?|Маяковский
+11|Булгаков|Булгаков — автор «Мастера и Маргариты».|Автор «Мастера и Маргариты»?|Булгаков
+`.trim()}
 };
+
+function parseOtherTopics(data, name, icon){
+  const lessons=[];
+  data.split("\n").forEach(line=>{
+    const p=line.split("|").map(s=>s.trim());
+    if(p.length<5)return;
+    const g=parseInt(p[0])||5;
+    const [title,theory,question,answer]=p.slice(1);
+    if(!title||!question||!answer)return;
+    lessons.push({
+      grade:g,title:title.slice(0,60),
+      theory:theory||title,
+      catTip:"Мяу! Запомни факт!",
+      ex:[],
+      q:[F("Впиши ответ","Вспомни факт",question,[answer],"Верно: "+answer)]
+    });
+  });
+  return lessons;
+}
+
+/* ============================================================
+   СБОРКА БАЗЫ
+   ============================================================ */
+const OFFLINE_DB = (()=>{
+  // Существующие детальные + новые сгенерированные
+  const englishLessons = [...RAW.english, ...parseWords(WORD_PACKS_EN,"en")].map(l=>buildLesson(l,"en"));
+  const germanLessons = [...RAW.german, ...parseWords(WORD_PACKS_DE,"de")].map(l=>buildLesson(l,"de"));
+  const mathLessons = [...RAW.math, ...genMath()].map(l=>buildLesson(l,""));
+  const russianLessons = [...RAW.russian].map(l=>buildLesson(l,""));
+  
+  const subjects = [
+    {id:"english",name:"Английский",icon:"🇬🇧",lang:"en",lessons:englishLessons},
+    {id:"german",name:"Немецкий",icon:"🇩🇪",lang:"de",lessons:germanLessons},
+    {id:"math",name:"Математика",icon:"🧮",lang:"",lessons:mathLessons},
+    {id:"russian",name:"Русский",icon:"🇷🇺",lang:"",lessons:russianLessons}
+  ];
+  
+  // Добавляем остальные предметы
+  Object.entries(OTHER_TOPICS).forEach(([id,info])=>{
+    const lessons = parseOtherTopics(info.data, info.name, info.icon).map(l=>buildLesson(l,""));
+    subjects.push({id, name:info.name, icon:info.icon, lang:"", lessons});
+  });
+  
+  return {subjects};
+})();
 
 /* ============================================================
    АККАУНТЫ / ХРАНИЛИЩЕ / ОБЛАКО
    ============================================================ */
-const AUTH_USERS_KEY = "catLearn_users_v5";
-const SESSION_KEY = "catLearn_session_v5";
-const PROGRESS_PREFIX = "catLearn_progress_v5_";
+const AUTH_USERS_KEY="catLearn_users_v6", SESSION_KEY="catLearn_session_v6", PROGRESS_PREFIX="catLearn_progress_v6_";
+function getUsers(){try{return JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||"{}")}catch(e){return{}}}
+function saveUsers(u){localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(u))}
+function normalizeEmail(e){return(e||"").trim().toLowerCase()}
+function isValidEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(e))}
+async function hashPass(p){const r="cs6:"+p;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(r));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(r)))}}
+function progressKey(e){return PROGRESS_PREFIX+(e?normalizeEmail(e):"guest")}
+function defaultProgress(name){return{name:name||"Ученик",xp:0,streak:0,lastStudyDate:null,dailyGoalMin:10,todayMin:0,todayDate:new Date().toDateString(),completedLessons:[],badges:[],soundOn:true,voiceOn:true,currentSubject:0,currentGradeFilter:"all",updatedAt:Date.now()}}
+function loadProgressFor(e){try{const r=localStorage.getItem(progressKey(e));if(!r)return null;const p=JSON.parse(r);const ts=new Date().toDateString();if(p.todayDate!==ts){p.todayMin=0;p.todayDate=ts}if(p.lastStudyDate){const last=new Date(p.lastStudyDate),now=new Date();const d=Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));if(d>1)p.streak=0}return p}catch(e){return null}}
 
-function getUsers(){ try{ return JSON.parse(localStorage.getItem(AUTH_USERS_KEY)||"{}"); }catch(e){ return {}; } }
-function saveUsers(u){ localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(u)); }
-function normalizeEmail(e){ return (e||"").trim().toLowerCase(); }
-function isValidEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(e)); }
-async function hashPass(pass){
-  const raw = "cat_salt_v5:" + pass;
-  try{
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-  }catch(e){ return btoa(unescape(encodeURIComponent(raw))); }
-}
-function progressKey(email){ return PROGRESS_PREFIX + (email ? normalizeEmail(email) : "guest"); }
-function defaultProgress(name){
-  return { name: name||"Ученик", xp:0, streak:0, lastStudyDate:null, dailyGoalMin:10, todayMin:0, todayDate:new Date().toDateString(), completedLessons:[], badges:[], soundOn:true, voiceOn:true, currentSubject:0, currentGradeFilter:"all", updatedAt:Date.now() };
-}
-function loadProgressFor(email){
-  try{
-    const raw = localStorage.getItem(progressKey(email));
-    if(!raw) return null;
-    const p = JSON.parse(raw);
-    const todayStr = new Date().toDateString();
-    if(p.todayDate !== todayStr){ p.todayMin=0; p.todayDate=todayStr; }
-    if(p.lastStudyDate){
-      const last = new Date(p.lastStudyDate), now = new Date();
-      const diff = Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));
-      if(diff>1) p.streak=0;
-    }
-    return p;
-  }catch(e){ return null; }
-}
-
-let state = {
-  screen:"auth", authMode:"login", userEmail:null, authError:"", authBusy:false,
-  currentSubject:0, currentGradeFilter:"all", currentLesson:0, currentLessonData:null,
-  step:0, selected:null, matched:[], textAnswer:"", feedback:null,
-  xp:0, streak:0, lastStudyDate:null, dailyGoalMin:10, todayMin:0, todayDate:null,
-  completedLessons:[], badges:[], name:"", soundOn:true, voiceOn:true, updatedAt:Date.now(),
-  summaryInfo:null, catMood:"idle",
-  catText:"Мяу! Войди по почте — и твой прогресс не потеряется!",
-  online:true, modal:null, generating:false, genSubject:"Английский", genGrade:5, genTopic:"",
-  catQuestion:"", catAnswer:"", syncing:false
+let state={
+  screen:"auth",authMode:"login",userEmail:null,authError:"",authBusy:false,
+  currentSubject:0,currentGradeFilter:"all",currentLesson:0,currentLessonData:null,
+  step:0,selected:null,matched:[],textAnswer:"",feedback:null,
+  xp:0,streak:0,lastStudyDate:null,dailyGoalMin:10,todayMin:0,todayDate:null,
+  completedLessons:[],badges:[],name:"",soundOn:true,voiceOn:true,updatedAt:Date.now(),
+  summaryInfo:null,catMood:"idle",catText:"Мяу! Войди — и твой прогресс сохранится!",
+  online:true,modal:null,generating:false,genSubject:"Английский",genGrade:5,genTopic:"",
+  catQuestion:"",catAnswer:"",syncing:false,showMore:0
 };
 
 function applyProgress(p){
-  if(!p) return;
-  state.name = p.name || state.name || "Ученик";
-  state.xp = p.xp||0; state.streak = p.streak||0; state.lastStudyDate = p.lastStudyDate||null;
-  state.dailyGoalMin = p.dailyGoalMin||10; state.todayMin = p.todayMin||0;
-  state.todayDate = p.todayDate||new Date().toDateString();
-  state.completedLessons = Array.isArray(p.completedLessons)?p.completedLessons:[];
-  state.badges = Array.isArray(p.badges)?p.badges:[];
-  state.soundOn = p.soundOn!==false; state.voiceOn = p.voiceOn!==false;
-  state.currentSubject = p.currentSubject||0; state.currentGradeFilter = p.currentGradeFilter||"all";
-  state.updatedAt = p.updatedAt||Date.now();
+  if(!p)return;
+  state.name=p.name||state.name||"Ученик";state.xp=p.xp||0;state.streak=p.streak||0;state.lastStudyDate=p.lastStudyDate||null;
+  state.dailyGoalMin=p.dailyGoalMin||10;state.todayMin=p.todayMin||0;state.todayDate=p.todayDate||new Date().toDateString();
+  state.completedLessons=Array.isArray(p.completedLessons)?p.completedLessons:[];
+  state.badges=Array.isArray(p.badges)?p.badges:[];
+  state.soundOn=p.soundOn!==false;state.voiceOn=p.voiceOn!==false;
+  state.currentSubject=p.currentSubject||0;state.currentGradeFilter=p.currentGradeFilter||"all";
+  state.updatedAt=p.updatedAt||Date.now();
 }
-function exportProgress(){
-  return { name:state.name, xp:state.xp, streak:state.streak, lastStudyDate:state.lastStudyDate, dailyGoalMin:state.dailyGoalMin, todayMin:state.todayMin, todayDate:state.todayDate, completedLessons:state.completedLessons, badges:state.badges, soundOn:state.soundOn, voiceOn:state.voiceOn, currentSubject:state.currentSubject, currentGradeFilter:state.currentGradeFilter, updatedAt:Date.now() };
-}
-function saveState(){ state.updatedAt=Date.now(); localStorage.setItem(progressKey(state.userEmail), JSON.stringify(exportProgress())); }
-function showToast(msg){ const t=document.getElementById("toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2400); }
+function exportProgress(){return{name:state.name,xp:state.xp,streak:state.streak,lastStudyDate:state.lastStudyDate,dailyGoalMin:state.dailyGoalMin,todayMin:state.todayMin,todayDate:state.todayDate,completedLessons:state.completedLessons,badges:state.badges,soundOn:state.soundOn,voiceOn:state.voiceOn,currentSubject:state.currentSubject,currentGradeFilter:state.currentGradeFilter,updatedAt:Date.now()}}
+function saveState(){state.updatedAt=Date.now();localStorage.setItem(progressKey(state.userEmail),JSON.stringify(exportProgress()))}
+function showToast(m){const t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 
-/* ====== ЗВУК И ОЗВУЧКА ====== */
-let audioCtx = null;
-function ensureAudio(){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){} return audioCtx; }
-function beep(freq,dur,type="sine",when=0,vol=0.07){
-  if(!state.soundOn && !state.voiceOn) return;
-  try{ const ctx=ensureAudio(); if(!ctx) return; const now=ctx.currentTime+when; const o=ctx.createOscillator(), g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.type=type; o.frequency.setValueAtTime(freq,now); g.gain.setValueAtTime(vol,now); g.gain.exponentialRampToValueAtTime(0.001,now+dur); o.start(now); o.stop(now+dur); }catch(e){}
-}
-function meowSynth(){
-  if(!state.soundOn && !state.voiceOn) return;
-  try{ const ctx=ensureAudio(); if(!ctx) return; const now=ctx.currentTime; const o=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1400; f.Q.value=4; o.type="sawtooth"; o.frequency.setValueAtTime(620,now); o.frequency.exponentialRampToValueAtTime(1120,now+0.14); o.frequency.exponentialRampToValueAtTime(660,now+0.32); g.gain.setValueAtTime(0.001,now); g.gain.linearRampToValueAtTime(0.12,now+0.04); g.gain.exponentialRampToValueAtTime(0.001,now+0.34); o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now+0.36); }catch(e){}
-}
-let ruVoiceCached = null;
-function pickRussianVoice(){
-  if(!("speechSynthesis" in window)) return null;
-  const voices = window.speechSynthesis.getVoices()||[];
-  if(!voices.length) return ruVoiceCached;
-  const ru = voices.filter(v=>(v.lang||"").toLowerCase().startsWith("ru"));
-  if(ru.length){ ruVoiceCached = ru.find(v=>/milena|irina|katya|alena|женск|female/i.test(v.name)) || ru[0]; return ruVoiceCached; }
-  ruVoiceCached = voices[0]; return ruVoiceCached;
-}
-if("speechSynthesis" in window){ window.speechSynthesis.onvoiceschanged=()=>pickRussianVoice(); pickRussianVoice(); }
+let audioCtx=null;
+function ensureAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}return audioCtx}
+function beep(f,d,ty="sine",w=0,v=0.07){if(!state.soundOn&&!state.voiceOn)return;try{const c=ensureAudio();if(!c)return;const n=c.currentTime+w,o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=ty;o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(0.001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
+function meowSynth(){if(!state.soundOn&&!state.voiceOn)return;try{const c=ensureAudio();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain(),ff=c.createBiquadFilter();ff.type="bandpass";ff.frequency.value=1400;ff.Q.value=4;o.type="sawtooth";o.frequency.setValueAtTime(620,n);o.frequency.exponentialRampToValueAtTime(1120,n+0.14);o.frequency.exponentialRampToValueAtTime(660,n+0.32);g.gain.setValueAtTime(0.001,n);g.gain.linearRampToValueAtTime(0.12,n+0.04);g.gain.exponentialRampToValueAtTime(0.001,n+0.34);o.connect(ff);ff.connect(g);g.connect(c.destination);o.start(n);o.stop(n+0.36)}catch(e){}}
 
-function cleanForSpeech(text){
-  let s = String(text||"");
-  s = s.replace(/<span class="w-tr">[\s\S]*?<span class="tr">\[?([^<]*?)\]?<\/span><\/span>/gi," $1 ");
-  s = s.replace(/([A-Za-zÄÖÜäöüßẞ'’]+)\s*\[([^\]]+)\]/g," $2 ");
-  s = s.replace(/<[^>]+>/g," ");
-  s = s.replace(/&[a-zA-Z#0-9]+;/g," ");
-  return s.replace(/\s+/g," ").trim();
-}
-function speakCat(text, opts={}){
-  if(!state.voiceOn) return;
-  const clean = cleanForSpeech(text);
-  if(!clean) return;
-  if(!("speechSynthesis" in window)){ showToast("Браузер не поддерживает озвучку"); return; }
-  try{
-    window.speechSynthesis.cancel();
-    if(opts.meow!==false) meowSynth();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = "ru-RU";
-    const v = pickRussianVoice(); if(v) u.voice = v;
-    u.pitch = opts.pitch ?? 1.7; u.rate = opts.rate ?? 1.04; u.volume = 1;
-    setTimeout(()=>{ try{ if("speechSynthesis" in window) window.speechSynthesis.speak(u); }catch(e){} }, opts.delay ?? 180);
-  }catch(e){}
-}
-function stopSpeech(){ try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){} }
-function sndCorrect(){ beep(760,.1); setTimeout(()=>beep(1040,.14),70); }
-function sndWrong(){ beep(190,.22,"sawtooth"); }
-function sndComplete(){ beep(523,.1); setTimeout(()=>beep(659,.1),90); setTimeout(()=>beep(784,.14),180); setTimeout(()=>beep(1046,.26),280); }
-function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
-function showXpFloat(text,x,y){ const el=document.createElement("div"); el.className="xp-float"; el.textContent=text; el.style.left=(x||window.innerWidth/2-25)+"px"; el.style.top=(y||110)+"px"; document.body.appendChild(el); setTimeout(()=>el.remove(),1000); }
-function burstConfetti(x,y){ const colors=["#58cc02","#1cb0f6","#ffc800","#ff4b4b","#ce82ff","#ff9600"]; const cx=x||window.innerWidth/2, cy=y||window.innerHeight/2; for(let i=0;i<24;i++){ const p=document.createElement("div"); p.className="confetti-piece"; p.style.left=cx+"px"; p.style.top=cy+"px"; p.style.background=colors[i%colors.length]; p.style.setProperty("--dx",(Math.random()*240-120)+"px"); p.style.setProperty("--dy",(Math.random()*220+40)+"px"); p.style.setProperty("--rot",(Math.random()*720-360)+"deg"); document.body.appendChild(p); setTimeout(()=>p.remove(),950); } }
+let ruVoiceCached=null;
+function pickRussianVoice(){if(!("speechSynthesis"in window))return null;const v=window.speechSynthesis.getVoices()||[];if(!v.length)return ruVoiceCached;const ru=v.filter(x=>(x.lang||"").toLowerCase().startsWith("ru"));if(ru.length){ruVoiceCached=ru.find(x=>/milena|irina|katya|alena|женск|female/i.test(x.name))||ru[0];return ruVoiceCached}ruVoiceCached=v[0];return ruVoiceCached}
+if("speechSynthesis"in window){window.speechSynthesis.onvoiceschanged=()=>pickRussianVoice();pickRussianVoice()}
 
-/* ====== HELPERS ====== */
-function today(){ return new Date().toDateString(); }
-function streakEmoji(n){ return n>=30?"🔥🔥🔥":n>=7?"🔥🔥":n>=1?"🔥":"🌱"; }
-function levelFromXp(xp){ return Math.floor(xp/100)+1; }
-function lessonKey(subjId, less){ return subjId+":"+less.title; }
-function getAllLessonCount(){ return OFFLINE_DB.subjects.reduce((s,x)=>s+x.lessons.length,0); }
+function cleanForSpeech(t){let s=String(t||"");s=s.replace(/<span class="w-tr">[\s\S]*?<span class="tr">\[?([^<]*?)\]?<\/span><\/span>/gi," $1 ");s=s.replace(/([A-Za-zÄÖÜäöüßẞ'’]+)\s*\[([^\]]+)\]/g," $2 ");s=s.replace(/<[^>]+>/g," ");s=s.replace(/&[a-zA-Z#0-9]+;/g," ");return s.replace(/\s+/g," ").trim()}
+function speakCat(t,o={}){if(!state.voiceOn)return;const c=cleanForSpeech(t);if(!c)return;if(!("speechSynthesis"in window)){showToast("Нет озвучки");return}try{window.speechSynthesis.cancel();if(o.meow!==false)meowSynth();const u=new SpeechSynthesisUtterance(c);u.lang="ru-RU";const v=pickRussianVoice();if(v)u.voice=v;u.pitch=o.pitch??1.7;u.rate=o.rate??1.04;u.volume=1;setTimeout(()=>{try{if("speechSynthesis"in window)window.speechSynthesis.speak(u)}catch(e){}},o.delay??180)}catch(e){}}
+function stopSpeech(){try{if("speechSynthesis"in window)window.speechSynthesis.cancel()}catch(e){}}
+function sndCorrect(){beep(760,.1);setTimeout(()=>beep(1040,.14),70)}
+function sndWrong(){beep(190,.22,"sawtooth")}
+function sndComplete(){beep(523,.1);setTimeout(()=>beep(659,.1),90);setTimeout(()=>beep(784,.14),180);setTimeout(()=>beep(1046,.26),280)}
+function vibrate(ms){if(navigator.vibrate)navigator.vibrate(ms)}
+function showXpFloat(t,x,y){const e=document.createElement("div");e.className="xp-float";e.textContent=t;e.style.left=(x||window.innerWidth/2-25)+"px";e.style.top=(y||110)+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+function burstConfetti(x,y){const cs=["#58cc02","#1cb0f6","#ffc800","#ff4b4b","#ce82ff","#ff9600"];const cx=x||window.innerWidth/2,cy=y||window.innerHeight/2;for(let i=0;i<24;i++){const p=document.createElement("div");p.className="confetti-piece";p.style.left=cx+"px";p.style.top=cy+"px";p.style.background=cs[i%cs.length];p.style.setProperty("--dx",(Math.random()*240-120)+"px");p.style.setProperty("--dy",(Math.random()*220+40)+"px");p.style.setProperty("--rot",(Math.random()*720-360)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),950)}}
 
-const BADGE_DEFS = [
+function today(){return new Date().toDateString()}
+function streakEmoji(n){return n>=30?"🔥🔥🔥":n>=7?"🔥🔥":n>=1?"🔥":"🌱"}
+function levelFromXp(xp){return Math.floor(xp/100)+1}
+function lessonKey(subjId,less){return subjId+":"+less.title}
+function getAllLessonCount(){return OFFLINE_DB.subjects.reduce((s,x)=>s+x.lessons.length,0)}
+
+const BADGE_DEFS=[
   {id:"first",icon:"🏅",name:"Первый шаг",desc:"1 урок",check:()=>state.completedLessons.length>=1},
   {id:"five",icon:"🌟",name:"Пятёрка",desc:"5 уроков",check:()=>state.completedLessons.length>=5},
   {id:"ten",icon:"🎓",name:"Десятка",desc:"10 уроков",check:()=>state.completedLessons.length>=10},
-  {id:"twenty",icon:"👑",name:"Двадцатка",desc:"20 уроков",check:()=>state.completedLessons.length>=20},
+  {id:"fifty",icon:"👑",name:"Полтинник",desc:"50 уроков",check:()=>state.completedLessons.length>=50},
+  {id:"hundred",icon:"💯",name:"Сотня",desc:"100 уроков",check:()=>state.completedLessons.length>=100},
   {id:"ai",icon:"🤖",name:"Друг котика",desc:"Урок из интернета",check:()=>state.completedLessons.some(k=>k.includes("ai:"))},
   {id:"streak3",icon:"🔥",name:"3 дня подряд",desc:"Серия 3",check:()=>state.streak>=3},
   {id:"lvl3",icon:"⭐",name:"Уровень 3",desc:"200 XP",check:()=>state.xp>=200},
-  {id:"goal",icon:"🎯",name:"Цель дня",desc:"Цель выполнена",check:()=>state.dailyGoalMin>0 && state.todayMin>=state.dailyGoalMin}
+  {id:"goal",icon:"🎯",name:"Цель дня",desc:"Цель выполнена",check:()=>state.dailyGoalMin>0&&state.todayMin>=state.dailyGoalMin}
 ];
-function checkBadges(){
-  const newly=[];
-  BADGE_DEFS.forEach(b=>{ if(!state.badges.includes(b.id) && b.check()){ state.badges.push(b.id); newly.push(b); } });
-  return newly;
-}
+function checkBadges(){const n=[];BADGE_DEFS.forEach(b=>{if(!state.badges.includes(b.id)&&b.check()){state.badges.push(b.id);n.push(b)}});return n}
 
-/* ====== ИНТЕРНЕТ ====== */
-async function fetchWikipediaSummary(topic){
-  try{
-    const url = "https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(topic);
-    const res = await fetch(url); if(!res.ok) return "";
-    const data = await res.json();
-    const pages = data?.query?.pages || {};
-    const first = Object.values(pages)[0];
-    if(first && first.extract) return first.extract.slice(0,700);
-  }catch(e){}
-  return "";
-}
-async function askPuterAI(prompt, timeoutMs=15000){
-  if(typeof puter === "undefined" || !puter.ai) throw new Error("Puter недоступен");
-  const timeout = new Promise((_, rej)=>setTimeout(()=>rej(new Error("Timeout")), timeoutMs));
-  const call = puter.ai.chat(prompt);
-  const res = await Promise.race([call, timeout]);
-  if(typeof res === "string") return res;
-  if(res?.message?.content) return res.message.content;
-  if(res?.text) return res.text;
-  return String(res || "");
-}
-function extractJSON(text){
-  if(!text) return null;
-  let s = text.trim();
-  s = s.replace(/^```json\s*/i,"").replace(/^```\s*/,"").replace(/```$/,"").trim();
-  const start = s.indexOf("{"), end = s.lastIndexOf("}");
-  if(start>=0 && end>start) s = s.slice(start, end+1);
-  try{ return JSON.parse(s); }catch(e){ return null; }
-}
-async function generateInternetLesson(subjectName, grade, topic){
-  const lang = detectSubjectLang(subjectName);
-  const wiki = await fetchWikipediaSummary(topic || `${subjectName} ${grade} класс`);
-  const transcriptionRule = lang ? `ВАЖНО: после каждого слова на английском/немецком в квадратных скобках пиши русскую транскрипцию: Hello [хэллоу], Guten Tag [гутэн так].` : "";
-  const prompt = `Ты — добрый котик-учитель для школьника ${grade} класса.
-Предмет: ${subjectName}. Тема: ${topic || "базовая тема"}.
-${wiki ? "Факты:\n"+wiki : ""}
-${transcriptionRule}
-Верни СТРОГО JSON:
-{"title":"...","theory":"...","catTip":"...","ex":["...","..."],"questions":[{"type":"choice","instruction":"...","howto":"...","q":"...","options":["A","B","C"],"correct":1,"explain":"..."},{"type":"fill","instruction":"...","howto":"...","q":"...","answer":["..."],"explain":"..."}]}
-4 вопроса: 2 choice, 2 fill.`;
-  let aiText = "";
-  try{ aiText = await askPuterAI(prompt); }catch(e){ return buildFallbackFromWiki(subjectName, grade, topic, wiki, lang); }
-  const parsed = extractJSON(aiText);
-  if(!parsed || !parsed.title) return buildFallbackFromWiki(subjectName, grade, topic, wiki, lang);
-  const qArr = (parsed.questions||[]).map(q=>{
-    if(q.type==="fill") return F(q.instruction||"Впиши ответ.", q.howto||"Вспомни правило.", q.q, q.answer||[""], q.explain||"");
-    return Q(q.instruction||"Выбери вариант.", q.howto||"Подумай.", q.q, q.options||["Да","Нет"], q.correct||0, q.explain||"");
-  });
-  const lesson = buildLesson({ grade, title: parsed.title, theory: parsed.theory||wiki||"Тема урока.", catTip: parsed.catTip||"Мяу!", ex: parsed.ex||[], q: qArr }, lang);
-  lesson.ai = true; lesson.subjectId = "ai";
-  return lesson;
-}
-function buildFallbackFromWiki(subjectName, grade, topic, wiki, lang){
-  const text = wiki || `Тема: ${topic || subjectName} (${grade} класс).`;
-  const t = topic || subjectName;
-  const lesson = buildLesson({ grade, title: `${t} (из интернета)`, theory: text, catTip:"Мяу! Взял из Википедии.", ex:[`Предмет: ${subjectName}`,`Класс: ${grade}`], q:[Q("Проверка.","Выбери вариант.",`О чём урок: «${t}»?`,["О теме урока","Ни о чём","О еде"],0,"Это тема."),F("Впиши слово.","Напиши ключевое слово.",`Напиши «${t.split(" ")[0]}»`,[t.split(" ")[0]],"Верно!")] }, lang);
-  lesson.ai = true; lesson.subjectId = "ai";
-  return lesson;
-}
-async function explainWithCat(question){
-  state.catAnswer = "Котик ищет ответ в интернете... 🐾";
-  state.modal = "cat";
-  render();
-  const wiki = await fetchWikipediaSummary(question);
-  const lang = detectSubjectLang(question);
-  try{
-    const prompt = `Ты — добрый котик-учитель. Объясни школьнику: "${question}"
-${wiki ? "Факты:\n"+wiki : ""}
-${lang ? "Иностранные слова с транскрипцией в [ ]." : ""}
-Ответь 3-5 предложениями. В конце "Мяу!" и совет.`;
-    const txt = await askPuterAI(prompt, 14000);
-    state.catAnswer = (txt||"").trim() || (wiki || "Мяу! Не получилось.");
-  }catch(e){
-    state.catAnswer = wiki ? "🐱 Из Википедии:\n\n"+wiki+"\n\nМяу!" : "Мяу... Проверь интернет.";
-  }
-  speakCat(state.catAnswer.slice(0,260), {meow:true});
-  render();
-}
+async function fetchWikipediaSummary(topic){try{const u="https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&origin=*&titles="+encodeURIComponent(topic);const r=await fetch(u);if(!r.ok)return"";const d=await r.json();const p=d?.query?.pages||{};const f=Object.values(p)[0];if(f&&f.extract)return f.extract.slice(0,700)}catch(e){}return""}
+async function askPuterAI(prompt,timeoutMs=15000){if(typeof puter==="undefined"||!puter.ai)throw new Error("no puter");const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),timeoutMs));const call=puter.ai.chat(prompt);const res=await Promise.race([call,timeout]);if(typeof res==="string")return res;if(res?.message?.content)return res.message.content;if(res?.text)return res.text;return String(res||"")}
+function extractJSON(t){if(!t)return null;let s=t.trim();s=s.replace(/^```json\s*/i,"").replace(/^```\s*/,"").replace(/```$/,"").trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a)s=s.slice(a,b+1);try{return JSON.parse(s)}catch(e){return null}}
+async function generateInternetLesson(subjectName,grade,topic){const lang=detectSubjectLang(subjectName);const wiki=await fetchWikipediaSummary(topic||`${subjectName} ${grade} класс`);const trRule=lang?`После каждого слова на иностранном пиши русскую транскрипцию в [ ].`:"";
+const prompt=`Ты — добрый котик-учитель для школьника ${grade} класса. Предмет: ${subjectName}. Тема: ${topic||"базовая тема"}.${wiki?"Факты:\n"+wiki:""}${trRule}
+Верни СТРОГО JSON: {"title":"...","theory":"...","catTip":"...","ex":["...","..."],"questions":[{"type":"choice","instruction":"...","howto":"...","q":"...","options":["A","B","C"],"correct":1,"explain":"..."},{"type":"fill","instruction":"...","howto":"...","q":"...","answer":["..."],"explain":"..."}]}. 4 вопроса: 2 choice, 2 fill.`;
+let ai="";try{ai=await askPuterAI(prompt)}catch(e){return buildFallbackFromWiki(subjectName,grade,topic,wiki,lang)}
+const parsed=extractJSON(ai);if(!parsed||!parsed.title)return buildFallbackFromWiki(subjectName,grade,topic,wiki,lang);
+const qArr=(parsed.questions||[]).map(q=>{if(q.type==="fill")return F(q.instruction||"Впиши ответ.",q.howto||"Вспомни.",q.q,q.answer||[""],q.explain||"");return Q(q.instruction||"Выбери.",q.howto||"Подумай.",q.q,q.options||["Да","Нет"],q.correct||0,q.explain||"")});
+const lesson=buildLesson({grade,title:parsed.title,theory:parsed.theory||wiki||"Тема.",catTip:parsed.catTip||"Мяу!",ex:parsed.ex||[],q:qArr},lang);
+lesson.ai=true;lesson.subjectId="ai";return lesson}
+function buildFallbackFromWiki(subjectName,grade,topic,wiki,lang){const text=wiki||`Тема: ${topic||subjectName} (${grade} класс).`;const t=topic||subjectName;const lesson=buildLesson({grade,title:`${t} (из интернета)`,theory:text,catTip:"Мяу! Из Википедии.",ex:[`Предмет: ${subjectName}`,`Класс: ${grade}`],q:[Q("Проверка.","Выбери вариант.",`О чём урок: «${t}»?`,["О теме урока","Ни о чём","О еде"],0,"Это тема."),F("Впиши слово.","Напиши ключевое слово.",`Напиши «${t.split(" ")[0]}»`,[t.split(" ")[0]],"Верно!")]},lang);lesson.ai=true;lesson.subjectId="ai";return lesson}
+async function explainWithCat(question){state.catAnswer="Котик ищет ответ... 🐾";state.modal="cat";render();const wiki=await fetchWikipediaSummary(question);const lang=detectSubjectLang(question);try{const prompt=`Ты — добрый котик-учитель. Объясни школьнику: "${question}"${wiki?"\nФакты:\n"+wiki:""}${lang?"\nИностранные слова с транскрипцией в [ ].":""}\nОтветь 3-5 предложениями. В конце «Мяу!» и совет.`;const txt=await askPuterAI(prompt,14000);state.catAnswer=(txt||"").trim()||(wiki||"Мяу! Не получилось.")}catch(e){state.catAnswer=wiki?"🐱 Из Википедии:\n\n"+wiki+"\n\nМяу!":"Мяу... Проверь интернет."}speakCat(state.catAnswer.slice(0,260),{meow:true});render()}
 
-/* ====== ОБЛАКО ====== */
-async function syncCloud(){
-  if(state.syncing) return;
-  state.syncing = true; showToast("☁️ Подключаюсь...");
-  try{
-    if(typeof puter === "undefined" || !puter.kv) throw new Error("нет KV");
-    let signedIn = false;
-    try{ signedIn = puter.auth && (await puter.auth.isSignedIn()); }catch(e){ signedIn = false; }
-    if(!signedIn && puter.auth && puter.auth.signIn) await puter.auth.signIn();
-    const key = "catlearn_progress_" + normalizeEmail(state.userEmail || "guest");
-    const local = exportProgress();
-    let remote = null;
-    try{ const rawRemote = await puter.kv.get(key); if(rawRemote) remote = typeof rawRemote === "string" ? JSON.parse(rawRemote) : rawRemote; }catch(e){}
-    if(remote && (remote.updatedAt||0) > (local.updatedAt||0)){
-      const merged = { ...remote, completedLessons: Array.from(new Set([...(remote.completedLessons||[]),...(local.completedLessons||[])])), badges: Array.from(new Set([...(remote.badges||[]),...(local.badges||[])])), xp: Math.max(remote.xp||0, local.xp||0), streak: Math.max(remote.streak||0, local.streak||0), updatedAt: Date.now() };
-      applyProgress(merged); saveState(); showToast("☁️ Загружено из облака!");
-    } else {
-      await puter.kv.set(key, JSON.stringify(local)); showToast("☁️ Сохранено в облако!");
-    }
-  }catch(e){ showToast("⚠️ Облако недоступно"); }
-  state.syncing = false; render();
-}
+async function syncCloud(){if(state.syncing)return;state.syncing=true;showToast("☁️ Подключаюсь...");try{if(typeof puter==="undefined"||!puter.kv)throw new Error("no kv");let signedIn=false;try{signedIn=puter.auth&&(await puter.auth.isSignedIn())}catch(e){signedIn=false}if(!signedIn&&puter.auth&&puter.auth.signIn)await puter.auth.signIn();const key="catlearn_progress_"+normalizeEmail(state.userEmail||"guest");const local=exportProgress();let remote=null;try{const raw=await puter.kv.get(key);if(raw)remote=typeof raw==="string"?JSON.parse(raw):raw}catch(e){}if(remote&&(remote.updatedAt||0)>(local.updatedAt||0)){const merged={...remote,completedLessons:Array.from(new Set([...(remote.completedLessons||[]),...(local.completedLessons||[])])),badges:Array.from(new Set([...(remote.badges||[]),...(local.badges||[])])),xp:Math.max(remote.xp||0,local.xp||0),streak:Math.max(remote.streak||0,local.streak||0),updatedAt:Date.now()};applyProgress(merged);saveState();showToast("☁️ Загружено!")}else{await puter.kv.set(key,JSON.stringify(local));showToast("☁️ Сохранено!")}}catch(e){showToast("⚠️ Облако недоступно")}state.syncing=false;render()}
 
-/* ====== АВТОРИЗАЦИЯ ====== */
-function switchAuthMode(m){ state.authMode=m; state.authError=""; render(); }
-async function submitAuth(){
-  if(state.authBusy) return;
-  const email = normalizeEmail(document.getElementById("authEmail")?.value);
-  const pass = document.getElementById("authPass")?.value || "";
-  const name = (document.getElementById("authName")?.value || "").trim();
-  if(!isValidEmail(email)){ state.authError="Введи корректную почту"; render(); return; }
-  if(pass.length<4){ state.authError="Пароль минимум 4 символа"; render(); return; }
-  if(state.authMode==="register" && !name){ state.authError="Введи имя"; render(); return; }
-  state.authBusy = true; state.authError = ""; render();
-  const users = getUsers();
-  const hash = await hashPass(pass);
-  if(state.authMode==="register"){
-    if(users[email]){ state.authError="Такая почта уже есть. Войди."; state.authBusy=false; render(); return; }
-    users[email] = { name, passHash: hash, createdAt: Date.now() };
-    saveUsers(users);
-    localStorage.setItem(SESSION_KEY, email);
-    state.userEmail = email;
-    let p = loadProgressFor(email); if(!p){ p = defaultProgress(name); localStorage.setItem(progressKey(email), JSON.stringify(p)); }
-    applyProgress(p); state.authBusy = false; state.screen = "home";
-    state.catText = "Мяу! Аккаунт создан. Прогресс сохранён!";
-    speakCat("Мяу! Привет! Я котик-учитель. Ура! Начинаем учиться!");
-    saveState(); render(); return;
-  }
-  const u = users[email];
-  if(!u){ state.authError="Аккаунт не найден."; state.authBusy=false; render(); return; }
-  if(u.passHash !== hash){ state.authError="Неверный пароль"; state.authBusy=false; render(); return; }
-  localStorage.setItem(SESSION_KEY, email);
-  state.userEmail = email;
-  let p = loadProgressFor(email); if(!p){ p = defaultProgress(u.name); localStorage.setItem(progressKey(email), JSON.stringify(p)); }
-  applyProgress(p); state.authBusy = false; state.screen = "home";
-  state.catText = `С возвращением, ${state.name}!`;
-  speakCat(`Мяу! С возвращением, ${state.name}!`);
-  render();
-}
-function loginAsGuest(){
-  state.userEmail = "guest";
-  let p = loadProgressFor("guest"); if(!p){ p = defaultProgress("Гость"); localStorage.setItem(progressKey("guest"), JSON.stringify(p)); }
-  applyProgress(p); state.screen = "home"; render();
-}
-function logout(){ stopSpeech(); saveState(); localStorage.removeItem(SESSION_KEY); state.userEmail = null; state.screen = "auth"; state.authMode = "login"; state.authError = ""; render(); }
+function switchAuthMode(m){state.authMode=m;state.authError="";render()}
+async function submitAuth(){if(state.authBusy)return;const email=normalizeEmail(document.getElementById("authEmail")?.value);const pass=document.getElementById("authPass")?.value||"";const name=(document.getElementById("authName")?.value||"").trim();if(!isValidEmail(email)){state.authError="Введи корректную почту";render();return}if(pass.length<4){state.authError="Пароль минимум 4 символа";render();return}if(state.authMode==="register"&&!name){state.authError="Введи имя";render();return}state.authBusy=true;state.authError="";render();const users=getUsers();const hash=await hashPass(pass);if(state.authMode==="register"){if(users[email]){state.authError="Почта уже есть. Войди.";state.authBusy=false;render();return}users[email]={name,passHash:hash,createdAt:Date.now()};saveUsers(users);localStorage.setItem(SESSION_KEY,email);state.userEmail=email;let p=loadProgressFor(email);if(!p){p=defaultProgress(name);localStorage.setItem(progressKey(email),JSON.stringify(p))}applyProgress(p);state.authBusy=false;state.screen="home";state.catText="Мяу! Аккаунт создан!";speakCat("Мяу! Привет! Я котик-учитель. Ура! Начинаем учиться!");saveState();render();return}const u=users[email];if(!u){state.authError="Аккаунт не найден.";state.authBusy=false;render();return}if(u.passHash!==hash){state.authError="Неверный пароль";state.authBusy=false;render();return}localStorage.setItem(SESSION_KEY,email);state.userEmail=email;let p=loadProgressFor(email);if(!p){p=defaultProgress(u.name);localStorage.setItem(progressKey(email),JSON.stringify(p))}applyProgress(p);state.authBusy=false;state.screen="home";state.catText=`С возвращением, ${state.name}!`;speakCat(`Мяу! С возвращением, ${state.name}!`);render()}
+function loginAsGuest(){state.userEmail="guest";let p=loadProgressFor("guest");if(!p){p=defaultProgress("Гость");localStorage.setItem(progressKey("guest"),JSON.stringify(p))}applyProgress(p);state.screen="home";render()}
+function logout(){stopSpeech();saveState();localStorage.removeItem(SESSION_KEY);state.userEmail=null;state.screen="auth";state.authMode="login";state.authError="";render()}
 
-/* ====== RENDER ====== */
-const app = document.getElementById("app");
+const app=document.getElementById("app");
 function render(){
-  if(state.screen==="auth") renderAuth();
-  else if(state.screen==="home") renderHome();
-  else if(state.screen==="lesson") renderLesson();
-  else if(state.screen==="summary") renderSummary();
-  if(state.modal==="cat") renderCatModal();
+  if(state.screen==="auth")renderAuth();
+  else if(state.screen==="home")renderHome();
+  else if(state.screen==="lesson")renderLesson();
+  else if(state.screen==="summary")renderSummary();
+  if(state.modal==="cat")renderCatModal();
 }
 
 function renderAuth(){
-  const isReg = state.authMode === "register";
-  app.innerHTML = `
-    <div class="scroll-area anim-slide">
-      <div style="text-align:center;margin:6px 0 10px">
-        <div class="cat-svg-wrap" style="margin:0 auto;width:86px;height:86px">${CAT_SVG}</div>
-        <h1 style="font-size:22px;font-weight:800;margin-top:6px">Котик Учит 🐱</h1>
-        <p style="color:var(--muted);font-size:13px;margin-top:4px">51 урок · 1–11 классы · голос котика</p>
-      </div>
-      <div class="auth-tabs">
-        <div class="auth-tab ${!isReg?'active':''}" onclick="switchAuthMode('login')">Вход</div>
-        <div class="auth-tab ${isReg?'active':''}" onclick="switchAuthMode('register')">Регистрация</div>
-      </div>
-      <div class="field-label">Почта (Email)</div>
-      <input class="text-input" id="authEmail" type="email" placeholder="name@mail.ru" autocomplete="email">
-      ${isReg?`<div class="field-label">Имя</div><input class="text-input" id="authName" placeholder="Как тебя зовут?" autocomplete="name">`:""}
-      <div class="field-label">Пароль</div>
-      <input class="text-input" id="authPass" type="password" placeholder="Минимум 4 символа"
-        autocomplete="${isReg?'new-password':'current-password'}"
-        onkeydown="if(event.key==='Enter') submitAuth()">
-      ${state.authError?`<div class="auth-error">${state.authError}</div>`:""}
-      <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
-        <button class="btn block" onclick="submitAuth()" ${state.authBusy?'disabled':''}>
-          ${state.authBusy?'<span class="loader"></span>Подожди...':(isReg?'Создать аккаунт 🚀':'Войти')}
-        </button>
-        <button class="btn secondary block" onclick="loginAsGuest()">Продолжить как гость</button>
-      </div>
-    </div>`;
+  const isReg=state.authMode==="register";
+  app.innerHTML=`<div class="scroll-area anim-slide"><div style="text-align:center;margin:6px 0 10px"><div class="cat-svg-wrap" style="margin:0 auto;width:86px;height:86px">${CAT_SVG}</div><h1 style="font-size:22px;font-weight:800;margin-top:6px">Котик Учит 🐱</h1><p style="color:var(--muted);font-size:13px;margin-top:4px">${getAllLessonCount()} уроков · 12 предметов · 1–11 классы</p></div><div class="auth-tabs"><div class="auth-tab ${!isReg?'active':''}" onclick="switchAuthMode('login')">Вход</div><div class="auth-tab ${isReg?'active':''}" onclick="switchAuthMode('register')">Регистрация</div></div><div class="field-label">Почта</div><input class="text-input" id="authEmail" type="email" placeholder="name@mail.ru" autocomplete="email">${isReg?`<div class="field-label">Имя</div><input class="text-input" id="authName" placeholder="Как зовут?" autocomplete="name">`:""}<div class="field-label">Пароль</div><input class="text-input" id="authPass" type="password" placeholder="Минимум 4 символа" autocomplete="${isReg?'new-password':'current-password'}" onkeydown="if(event.key==='Enter') submitAuth()">${state.authError?`<div class="auth-error">${state.authError}</div>`:""}<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><button class="btn block" onclick="submitAuth()" ${state.authBusy?'disabled':''}>${state.authBusy?'<span class="loader"></span>Подожди...':(isReg?'Создать аккаунт 🚀':'Войти')}</button><button class="btn secondary block" onclick="loginAsGuest()">Продолжить как гость</button></div></div>`;
 }
 
-function currentSubjectObj(){ return OFFLINE_DB.subjects[state.currentSubject] || OFFLINE_DB.subjects[0]; }
+function currentSubjectObj(){return OFFLINE_DB.subjects[state.currentSubject]||OFFLINE_DB.subjects[0]}
 function filteredLessons(){
-  const subj = currentSubjectObj();
-  const all = subj.lessons.map((l,i)=>({lesson:l,index:i}));
-  if(state.currentGradeFilter==="all") return all;
-  if(state.currentGradeFilter==="1-4") return all.filter(x=>x.lesson.grade<=4);
-  if(state.currentGradeFilter==="5-9") return all.filter(x=>x.lesson.grade>=5 && x.lesson.grade<=9);
-  if(state.currentGradeFilter==="10-11") return all.filter(x=>x.lesson.grade>=10);
+  const subj=currentSubjectObj();
+  const all=subj.lessons.map((l,i)=>({lesson:l,index:i}));
+  if(state.currentGradeFilter==="all")return all;
+  if(state.currentGradeFilter==="1-4")return all.filter(x=>x.lesson.grade<=4);
+  if(state.currentGradeFilter==="5-9")return all.filter(x=>x.lesson.grade>=5&&x.lesson.grade<=9);
+  if(state.currentGradeFilter==="10-11")return all.filter(x=>x.lesson.grade>=10);
   return all.filter(x=>x.lesson.grade===parseInt(state.currentGradeFilter));
 }
 
 function renderHome(){
-  const subj = currentSubjectObj();
-  const goalPct = Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
-  const list = filteredLessons();
-  const filters = ["all","1-4","5-9","10-11",...Array.from({length:11},(_,i)=>String(i+1))];
-  const labels = {all:"Все классы","1-4":"1–4","5-9":"5–9","10-11":"10–11"};
-  app.innerHTML = `
+  const subj=currentSubjectObj();
+  const goalPct=Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
+  const list=filteredLessons();
+  const limit=state.showMore||50;
+  const displayList=list.slice(0,limit);
+  const hasMore=list.length>limit;
+  const filters=["all","1-4","5-9","10-11",...Array.from({length:11},(_,i)=>String(i+1))];
+  const labels={all:"Все классы","1-4":"1–4","5-9":"5–9","10-11":"10–11"};
+  app.innerHTML=`
     <div class="scroll-area" style="padding-bottom:6px">
       <div class="home-header">
-        <div>
-          <div class="home-greeting">Привет, ${state.name}! 👋</div>
-          <div style="font-size:12px;color:var(--muted)">Уровень ${levelFromXp(state.xp)} · ${state.xp} XP · ${getAllLessonCount()} уроков</div>
-        </div>
+        <div><div class="home-greeting">Привет, ${state.name}! 👋</div><div style="font-size:12px;color:var(--muted)">Уровень ${levelFromXp(state.xp)} · ${state.xp} XP · ${getAllLessonCount()} уроков</div></div>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
           <span class="pill user">📧 ${state.userEmail||"гость"}</span>
           <button class="btn secondary small" onclick="toggleVoice()">${state.voiceOn?'🔊':'🔇'}</button>
@@ -731,440 +971,229 @@ function renderHome(){
           <button class="btn secondary small" onclick="logout()">Выйти</button>
         </div>
       </div>
-
-      <div class="cat-card">
-        <div class="cat-svg-wrap">${CAT_SVG}</div>
-        <div class="cat-bubble">
-          <b>Котик-учитель:</b><br>${decorateForeign(state.catText, detectSubjectLang(state.genSubject))}
-          <div class="cat-actions">
-            <button class="cat-mini-btn voice" onclick="testCatVoice()">🐱 Мяу</button>
-            <button class="cat-mini-btn" onclick="openCatModal()">💬 Спросить</button>
-            <button class="cat-mini-btn cloud" onclick="syncCloud()" ${state.syncing?'disabled':''}>
-              ${state.syncing?'☁️ ...':'☁️ Облако'}
-            </button>
-          </div>
-        </div>
-      </div>
-
+      <div class="cat-card"><div class="cat-svg-wrap">${CAT_SVG}</div><div class="cat-bubble"><b>Котик:</b><br>${decorateForeign(state.catText,detectSubjectLang(state.genSubject))}<div class="cat-actions"><button class="cat-mini-btn voice" onclick="testCatVoice()">🐱 Мяу</button><button class="cat-mini-btn" onclick="openCatModal()">💬 Спросить</button><button class="cat-mini-btn cloud" onclick="syncCloud()" ${state.syncing?'disabled':''}>${state.syncing?'☁️ ...':'☁️ Облако'}</button></div></div></div>
       <div class="stats-row">
-        <div class="stat-card"><div class="stat-icon">${streakEmoji(state.streak)}</div><div class="stat-value">${state.streak}</div><div class="stat-label">дней подряд</div></div>
+        <div class="stat-card"><div class="stat-icon">${streakEmoji(state.streak)}</div><div class="stat-value">${state.streak}</div><div class="stat-label">дней</div></div>
         <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-value">${state.xp}</div><div class="stat-label">XP</div></div>
         <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${state.badges.length}</div><div class="stat-label">бейджей</div></div>
       </div>
-
       <div class="internet-box">
-        <h3>🌐 Урок из интернета (1–11 кл.)</h3>
+        <h3>🌐 Урок из интернета</h3>
         <div class="internet-row">
           <select id="genSubj">
             <option value="Английский" ${state.genSubject==="Английский"?"selected":""}>🇬🇧 Английский</option>
             <option value="Немецкий" ${state.genSubject==="Немецкий"?"selected":""}>🇩🇪 Немецкий</option>
             <option value="Математика" ${state.genSubject==="Математика"?"selected":""}>🧮 Математика</option>
             <option value="Русский язык" ${state.genSubject==="Русский язык"?"selected":""}>🇷🇺 Русский</option>
-            <option value="Окружающий мир / Наука" ${state.genSubject==="Окружающий мир / Наука"?"selected":""}>🔬 Наука</option>
+            <option value="Окружающий мир" ${state.genSubject==="Окружающий мир"?"selected":""}>🔬 Наука</option>
             <option value="История" ${state.genSubject==="История"?"selected":""}>🏛 История</option>
+            <option value="Физика" ${state.genSubject==="Физика"?"selected":""}>⚛️ Физика</option>
+            <option value="Химия" ${state.genSubject==="Химия"?"selected":""}>🧪 Химия</option>
+            <option value="Биология" ${state.genSubject==="Биология"?"selected":""}>🧬 Биология</option>
           </select>
-          <select id="genGrade">
-            ${Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===state.genGrade?'selected':''}>${i+1} класс</option>`).join("")}
-          </select>
+          <select id="genGrade">${Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===state.genGrade?'selected':''}>${i+1} класс</option>`).join("")}</select>
         </div>
-        <div class="internet-row">
-          <input id="genTopic" placeholder="Тема (дроби, Present Simple...)" value="${state.genTopic}">
-        </div>
-        <button class="btn purple block" onclick="generateOnlineLesson()" ${state.generating?'disabled':''}>
-          ${state.generating?'<span class="loader"></span>Котик ищет...':'🐱 Сгенерировать урок из интернета'}
-        </button>
+        <div class="internet-row"><input id="genTopic" placeholder="Тема (дроби, Present Simple...)" value="${state.genTopic}"></div>
+        <button class="btn purple block" onclick="generateOnlineLesson()" ${state.generating?'disabled':''}>${state.generating?'<span class="loader"></span>Котик ищет...':'🐱 Сгенерировать урок'}</button>
       </div>
     </div>
-
     <div class="subject-tabs">
-      ${OFFLINE_DB.subjects.map((s,i)=>`
-        <div class="subject-tab ${i===state.currentSubject?'active':''}" onclick="switchSubject(${i})">${s.icon} ${s.name}</div>`).join("")}
+      ${OFFLINE_DB.subjects.map((s,i)=>`<div class="subject-tab ${i===state.currentSubject?'active':''}" onclick="switchSubject(${i})">${s.icon} ${s.name} (${s.lessons.length})</div>`).join("")}
     </div>
-
     <div class="grade-tabs">
-      ${filters.map(f=>`
-        <div class="grade-tab ${f===state.currentGradeFilter?'active':''}" onclick="setGradeFilter('${f}')">${labels[f]||(f+" кл.")}</div>`).join("")}
+      ${filters.map(f=>`<div class="grade-tab ${f===state.currentGradeFilter?'active':''}" onclick="setGradeFilter('${f}')">${labels[f]||(f+" кл.")}</div>`).join("")}
     </div>
-
     <div class="scroll-area" style="padding-top:0">
-      ${list.map(({lesson:l,index:i})=>{
-        const done = state.completedLessons.includes(lessonKey(subj.id,l));
-        return `
-          <div class="lesson-item ${done?'completed':''}" onclick="startOfflineLesson(${i})">
-            <div class="lesson-circle">${done?'✓':l.grade}</div>
-            <div class="lesson-info">
-              <div class="lesson-title"><span class="grade-badge">${l.grade} кл.</span>${decorateForeign(l.title, subj.lang)}</div>
-              <div class="lesson-meta">${l.estMin} мин · ${l.steps.length} шагов</div>
-            </div>
-            <div style="color:var(--muted);font-size:20px">›</div>
-          </div>`;
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Показано ${displayList.length} из ${list.length}</div>
+      ${displayList.map(({lesson:l,index:i})=>{
+        const done=state.completedLessons.includes(lessonKey(subj.id,l));
+        return `<div class="lesson-item ${done?'completed':''}" onclick="startOfflineLesson(${i})"><div class="lesson-circle">${done?'✓':l.grade}</div><div class="lesson-info"><div class="lesson-title"><span class="grade-badge">${l.grade} кл.</span>${decorateForeign(l.title,subj.lang)}</div><div class="lesson-meta">${l.estMin} мин · ${l.steps.length} шагов</div></div><div style="color:var(--muted);font-size:20px">›</div></div>`;
       }).join("")}
+      ${hasMore?`<button class="btn secondary block" style="margin-top:10px" onclick="showMoreLessons()">Показать ещё 50 (осталось ${list.length-limit})</button>`:""}
     </div>`;
 }
-function switchSubject(i){ state.currentSubject=i; saveState(); render(); }
-function setGradeFilter(f){ state.currentGradeFilter=f; saveState(); render(); }
-function toggleSound(){ state.soundOn=!state.soundOn; if(!state.soundOn) stopSpeech(); saveState(); render(); }
-function toggleVoice(){ state.voiceOn=!state.voiceOn; if(!state.voiceOn) stopSpeech(); else speakCat("Мяу! Голос включён!"); saveState(); render(); }
-function testCatVoice(){ state.voiceOn=true; speakCat("Мяу! Привет! Я котик-учитель. Ура! Переходим к следующему заданию!"); }
+function switchSubject(i){state.currentSubject=i;state.showMore=0;saveState();render()}
+function setGradeFilter(f){state.currentGradeFilter=f;state.showMore=0;saveState();render()}
+function showMoreLessons(){state.showMore=(state.showMore||50)+50;render()}
+function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopSpeech();saveState();render()}
+function toggleVoice(){state.voiceOn=!state.voiceOn;if(!state.voiceOn)stopSpeech();else speakCat("Мяу! Голос включён!");saveState();render()}
+function testCatVoice(){state.voiceOn=true;speakCat("Мяу! Привет! Я котик-учитель. Ура! Переходим к следующему заданию!")}
 
-/* ====== ГЕНЕРАЦИЯ ====== */
 async function generateOnlineLesson(){
-  const subj = document.getElementById("genSubj")?.value || "Английский";
-  const grade = parseInt(document.getElementById("genGrade")?.value || "5");
-  const topic = (document.getElementById("genTopic")?.value || "").trim();
-  state.genSubject = subj; state.genGrade = grade; state.genTopic = topic;
-  state.generating = true;
-  state.catText = `Ищу тему «${topic||subj}»... 🐾`;
-  render();
+  const subj=document.getElementById("genSubj")?.value||"Английский";
+  const grade=parseInt(document.getElementById("genGrade")?.value||"5");
+  const topic=(document.getElementById("genTopic")?.value||"").trim();
+  state.genSubject=subj;state.genGrade=grade;state.genTopic=topic;
+  state.generating=true;state.catText=`Ищу «${topic||subj}»... 🐾`;render();
   try{
-    const lesson = await generateInternetLesson(subj, grade, topic || subj);
-    state.currentLessonData = lesson;
-    state.step = 0; state.selected = null; state.matched = [];
-    state.textAnswer = ""; state.feedback = null;
-    state.screen = "lesson"; state.online = true;
-    speakCat("Мяу! Урок готов! Слушай правило!");
-  }catch(e){ state.catText = "Мяу... Не удалось."; }
-  state.generating = false; render();
+    const lesson=await generateInternetLesson(subj,grade,topic||subj);
+    state.currentLessonData=lesson;state.step=0;state.selected=null;state.matched=[];state.textAnswer="";state.feedback=null;state.screen="lesson";state.online=true;
+    speakCat("Мяу! Урок готов!");
+  }catch(e){state.catText="Мяу... Не удалось."}
+  state.generating=false;render();
 }
 
-/* ====== МОДАЛКА КОТИКА ====== */
-function openCatModal(){ state.modal="cat"; state.catQuestion=""; state.catAnswer=""; render(); }
-function closeModal(){ stopSpeech(); state.modal=null; render(); }
+function openCatModal(){state.modal="cat";state.catQuestion="";state.catAnswer="";render()}
+function closeModal(){stopSpeech();state.modal=null;render()}
 function renderCatModal(){
-  const old = document.querySelector(".modal-bg"); if(old) old.remove();
-  const bg = document.createElement("div");
-  bg.className = "modal-bg";
-  bg.onclick = e => { if(e.target===bg) closeModal(); };
-  const decoratedAnswer = state.catAnswer ? decorateForeign(state.catAnswer, detectSubjectLang(state.catQuestion)) : "";
-  bg.innerHTML = `
-    <div class="modal">
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
-        <div class="cat-svg-wrap" style="width:54px;height:54px">${CAT_SVG}</div>
-        <div><h2>Спроси котика 🐱</h2><div style="font-size:12px;color:var(--muted)">Википедия + ИИ</div></div>
-      </div>
-      <textarea id="catQ" placeholder="Например: Present Simple, дроби...">${state.catQuestion}</textarea>
-      <div style="display:flex;gap:8px">
-        <button class="btn purple" style="flex:1" onclick="submitCatQuestion()">Спросить</button>
-        <button class="btn secondary" onclick="closeModal()">Закрыть</button>
-      </div>
-      ${state.catAnswer?`<div class="explain-result">${decoratedAnswer}</div>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn blue" style="flex:1" onclick="speakCat(decorateForeign(state.catAnswer.slice(0,300), detectSubjectLang(state.catQuestion)))">🔊 Озвучить</button>
-          <button class="btn" style="flex:1" onclick="makeLessonFromCat()">🎓 Сделать урок</button>
-        </div>`:""}
-    </div>`;
+  const old=document.querySelector(".modal-bg");if(old)old.remove();
+  const bg=document.createElement("div");bg.className="modal-bg";
+  bg.onclick=e=>{if(e.target===bg)closeModal()};
+  const decAns=state.catAnswer?decorateForeign(state.catAnswer,detectSubjectLang(state.catQuestion)):"";
+  bg.innerHTML=`<div class="modal"><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div class="cat-svg-wrap" style="width:54px;height:54px">${CAT_SVG}</div><div><h2>Спроси котика 🐱</h2><div style="font-size:12px;color:var(--muted)">Википедия + ИИ</div></div></div><textarea id="catQ" placeholder="Например: Present Simple, дроби...">${state.catQuestion}</textarea><div style="display:flex;gap:8px"><button class="btn purple" style="flex:1" onclick="submitCatQuestion()">Спросить</button><button class="btn secondary" onclick="closeModal()">Закрыть</button></div>${state.catAnswer?`<div class="explain-result">${decAns}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn blue" style="flex:1" onclick="speakCat(decorateForeign(state.catAnswer.slice(0,300),detectSubjectLang(state.catQuestion)))">🔊 Озвучить</button><button class="btn" style="flex:1" onclick="makeLessonFromCat()">🎓 Сделать урок</button></div>`:""}</div>`;
   document.body.appendChild(bg);
 }
-async function submitCatQuestion(){
-  const q = document.getElementById("catQ")?.value.trim();
-  if(!q) return;
-  state.catQuestion = q; state.modal = "cat";
-  state.catAnswer = "Котик ищет ответ... 🐾";
-  render();
-  await explainWithCat(q);
-}
-function makeLessonFromCat(){
-  const q = state.catQuestion || "Интересная тема";
-  state.modal = null; state.genTopic = q;
-  generateOnlineLessonFromTopic(q, 5, detectSubjectLang(q) ? (detectSubjectLang(q)==="en"?"Английский":"Немецкий") : "Общая тема");
-}
-async function generateOnlineLessonFromTopic(topic, grade, subj){
-  state.generating = true; state.screen = "home";
-  state.catText = `Готовлю урок «${topic}»... 🐾`; render();
-  try{
-    const lesson = await generateInternetLesson(subj, grade, topic);
-    state.currentLessonData = lesson;
-    state.step = 0; state.selected = null; state.matched = [];
-    state.textAnswer = ""; state.feedback = null;
-    state.screen = "lesson";
-    speakCat("Мяу! Урок готов!");
-  }catch(e){ state.catText = "Не получилось."; }
-  state.generating = false; render();
+async function submitCatQuestion(){const q=document.getElementById("catQ")?.value.trim();if(!q)return;state.catQuestion=q;state.modal="cat";state.catAnswer="Котик ищет... 🐾";render();await explainWithCat(q)}
+function makeLessonFromCat(){const q=state.catQuestion||"Тема";state.modal=null;state.genTopic=q;generateOnlineLessonFromTopic(q,5,detectSubjectLang(q)?(detectSubjectLang(q)==="en"?"Английский":"Немецкий"):"Общая тема")}
+async function generateOnlineLessonFromTopic(topic,grade,subj){
+  state.generating=true;state.screen="home";state.catText=`Готовлю «${topic}»... 🐾`;render();
+  try{const lesson=await generateInternetLesson(subj,grade,topic);state.currentLessonData=lesson;state.step=0;state.selected=null;state.matched=[];state.textAnswer="";state.feedback=null;state.screen="lesson";speakCat("Мяу! Урок готов!")}catch(e){state.catText="Не получилось."}
+  state.generating=false;render();
 }
 
-/* ====== УРОК ====== */
-let pairCache = {};
+let pairCache={};
 function startOfflineLesson(index){
-  const subj = currentSubjectObj();
-  state.currentLesson = index; state.currentLessonData = subj.lessons[index];
-  state.step = 0; state.selected = null; state.matched = [];
-  state.textAnswer = ""; state.feedback = null;
-  state.screen = "lesson"; pairCache = {};
+  const subj=currentSubjectObj();
+  state.currentLesson=index;state.currentLessonData=subj.lessons[index];
+  state.step=0;state.selected=null;state.matched=[];state.textAnswer="";state.feedback=null;
+  state.screen="lesson";pairCache={};
   speakCat("Мяу! Начинаем урок!");
   render();
 }
-function activeLesson(){ if(state.currentLessonData) return state.currentLessonData; return currentSubjectObj().lessons[state.currentLesson]; }
-function currentStep(){ return activeLesson().steps[state.step]; }
-function readTheoryAloud(){
-  const s = currentStep(); const lesson = activeLesson();
-  if(!s || s.type!=="theory") return;
-  speakCat(decorateForeign(s.title+". "+s.content, lesson.lang||""));
-  state.catMood = "happy"; state.catText = "Мяу! Прочитал правило вслух!";
-  render();
-}
+function activeLesson(){if(state.currentLessonData)return state.currentLessonData;return currentSubjectObj().lessons[state.currentLesson]}
+function currentStep(){return activeLesson().steps[state.step]}
+function readTheoryAloud(){const s=currentStep(),l=activeLesson();if(!s||s.type!=="theory")return;speakCat(decorateForeign(s.title+". "+s.content,l.lang||""));state.catMood="happy";state.catText="Мяу! Прочитал правило вслух!";render()}
 
 function renderLesson(){
-  const lesson = activeLesson();
-  const stepData = lesson.steps[state.step];
-  if(!stepData){ completeLesson(); return; }
-  const lang = lesson.lang || "";
-  const dec = (t) => decorateForeign(t, lang);
-  const total = lesson.steps.length;
-  const pct = (state.step/total)*100;
-  let bodyHTML = "", bottomHTML = "";
-  const catMoodEmoji = state.catMood==="happy"?"✨":state.catMood==="sad"?"💧":"🐾";
-
+  const lesson=activeLesson();
+  const stepData=lesson.steps[state.step];
+  if(!stepData){completeLesson();return}
+  const lang=lesson.lang||"";
+  const dec=t=>decorateForeign(t,lang);
+  const total=lesson.steps.length;
+  const pct=(state.step/total)*100;
+  let bodyHTML="",bottomHTML="";
+  const catMoodEmoji=state.catMood==="happy"?"✨":state.catMood==="sad"?"💧":"🐾";
   if(stepData.type==="theory"){
-    bodyHTML = `<h2 class="theory-title anim-slide">${dec(stepData.title)}</h2>
-      <div class="anim-slide" style="animation-delay:.05s">${dec(stepData.content)}</div>
-      <button class="btn blue block" style="margin-top:10px" onclick="readTheoryAloud()">🔊 Озвучить котиком</button>`;
-    bottomHTML = `<button class="btn block" onclick="nextStep()">Продолжить →</button>`;
+    bodyHTML=`<h2 class="theory-title anim-slide">${dec(stepData.title)}</h2><div class="anim-slide" style="animation-delay:.05s">${dec(stepData.content)}</div><button class="btn blue block" style="margin-top:10px" onclick="readTheoryAloud()">🔊 Озвучить котиком</button>`;
+    bottomHTML=`<button class="btn block" onclick="nextStep()">Продолжить →</button>`;
+  }else if(stepData.type==="choice"){
+    bodyHTML=`<div class="task-box anim-slide"><span class="task-type">📌 Задание</span><br>${dec(stepData.instruction||"Выбери вариант.")}</div><div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Вспомни правило.")}</div><div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div><div class="options">${stepData.options.map((o,i)=>{let cls="option anim-pop";if(state.feedback){if(i===stepData.correct)cls+=" correct";else if(i===state.selected&&!state.feedback.ok)cls+=" wrong"}else if(state.selected===i)cls+=" selected";return `<div class="${cls}" style="animation-delay:${i*.04}s" onclick="selectOption(${i})">${dec(o)}</div>`}).join("")}</div>${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
+    bottomHTML=state.feedback?(state.feedback.ok?`<button class="btn block" onclick="nextStep()">Продолжить →</button>`:`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`):`<button class="btn block" onclick="checkChoice()" ${state.selected===null?'disabled':''}>Проверить</button>`;
+  }else if(stepData.type==="fill"){
+    bodyHTML=`<div class="task-box anim-slide"><span class="task-type">✏️ Задание</span><br>${dec(stepData.instruction||"Впиши ответ.")}</div><div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Вспомни правило.")}</div><div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div><input class="text-input anim-slide" id="answerInput" placeholder="Введи ответ..." value="${state.textAnswer.replace(/"/g,'&quot;')}" oninput="state.textAnswer=this.value; updateFillBtn()" onkeydown="if(event.key==='Enter'&&!state.feedback) checkFill()" ${state.feedback?'disabled':''}>${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
+    bottomHTML=state.feedback?(state.feedback.ok?`<button class="btn block" onclick="nextStep()">Продолжить →</button>`:`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`):`<button class="btn block" id="fillBtn" onclick="checkFill()" ${!state.textAnswer.trim()?'disabled':''}>Проверить</button>`;
+    setTimeout(()=>{const inp=document.getElementById("answerInput");if(inp&&!state.feedback)inp.focus()},80);
+  }else if(stepData.type==="match"){
+    const order=shuffledRight(stepData);
+    bodyHTML=`<div class="task-box anim-slide"><span class="task-type">🧩 Задание</span><br>${dec(stepData.instruction||"Сопоставь пары.")}</div><div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Жми слева, потом справа.")}</div><div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div><div class="pairs">${stepData.left.map((l,i)=>{const id="L"+i,m=state.matched.includes(id),sel=state.selected===id?"selected":"";return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${dec(l)}</div>`}).join("")}${order.map(p=>{const id="R"+p.origIdx,m=state.matched.includes(id),sel=state.selected===id?"selected":"";return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${dec(p.text)}</div>`}).join("")}</div>${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
+    bottomHTML=state.feedback&&state.feedback.ok?`<button class="btn block" onclick="nextStep()">Продолжить →</button>`:`<button class="btn block" disabled>Сопоставь все пары</button>`;
   }
-  else if(stepData.type==="choice"){
-    bodyHTML = `
-      <div class="task-box anim-slide"><span class="task-type">📌 Задание</span><br>${dec(stepData.instruction||"Выбери вариант.")}</div>
-      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Вспомни правило.")}</div>
-      <div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div>
-      <div class="options">
-        ${stepData.options.map((o,i)=>{
-          let cls = "option anim-pop";
-          if(state.feedback){ if(i===stepData.correct) cls+=" correct"; else if(i===state.selected && !state.feedback.ok) cls+=" wrong"; }
-          else if(state.selected===i) cls+=" selected";
-          return `<div class="${cls}" style="animation-delay:${i*.04}s" onclick="selectOption(${i})">${dec(o)}</div>`;
-        }).join("")}
-      </div>
-      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
-    bottomHTML = state.feedback
-      ? (state.feedback.ok?`<button class="btn block" onclick="nextStep()">Продолжить →</button>`:`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
-      : `<button class="btn block" onclick="checkChoice()" ${state.selected===null?'disabled':''}>Проверить</button>`;
-  }
-  else if(stepData.type==="fill"){
-    bodyHTML = `
-      <div class="task-box anim-slide"><span class="task-type">✏️ Задание</span><br>${dec(stepData.instruction||"Впиши ответ.")}</div>
-      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Вспомни правило.")}</div>
-      <div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div>
-      <input class="text-input anim-slide" id="answerInput" placeholder="Введи ответ..."
-        value="${state.textAnswer.replace(/"/g,'&quot;')}"
-        oninput="state.textAnswer=this.value; updateFillBtn()"
-        onkeydown="if(event.key==='Enter'&&!state.feedback) checkFill()"
-        ${state.feedback?'disabled':''}>
-      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
-    bottomHTML = state.feedback
-      ? (state.feedback.ok?`<button class="btn block" onclick="nextStep()">Продолжить →</button>`:`<button class="btn block" onclick="retryStep()">Попробовать снова</button>`)
-      : `<button class="btn block" id="fillBtn" onclick="checkFill()" ${!state.textAnswer.trim()?'disabled':''}>Проверить</button>`;
-    setTimeout(()=>{ const inp=document.getElementById("answerInput"); if(inp && !state.feedback) inp.focus(); }, 80);
-  }
-  else if(stepData.type==="match"){
-    const order = shuffledRight(stepData);
-    bodyHTML = `
-      <div class="task-box anim-slide"><span class="task-type">🧩 Задание</span><br>${dec(stepData.instruction||"Сопоставь пары.")}</div>
-      <div class="howto-box anim-slide" style="animation-delay:.04s"><b>💡 Как делать:</b> ${dec(stepData.howto||"Жми слева, потом справа.")}</div>
-      <div class="exercise-title anim-slide" style="animation-delay:.07s">${dec(stepData.q)}</div>
-      <div class="pairs">
-        ${stepData.left.map((l,i)=>{ const id="L"+i, m=state.matched.includes(id), sel=state.selected===id?"selected":""; return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${dec(l)}</div>`; }).join("")}
-        ${order.map(p=>{ const id="R"+p.origIdx, m=state.matched.includes(id), sel=state.selected===id?"selected":""; return `<div class="pair-item ${m?'matched':''} ${sel}" onclick="clickPair('${id}')">${dec(p.text)}</div>`; }).join("")}
-      </div>
-      ${state.feedback?`<div class="feedback ${state.feedback.ok?'ok':'err'}">${dec(state.feedback.text)}</div>`:""}`;
-    bottomHTML = state.feedback && state.feedback.ok ? `<button class="btn block" onclick="nextStep()">Продолжить →</button>` : `<button class="btn block" disabled>Сопоставь все пары</button>`;
-  }
-
-  app.innerHTML = `
-    <div class="lesson-header">
-      <button class="close-btn" onclick="exitLesson()">×</button>
-      <div class="progress-outer" style="flex:1"><div class="progress-inner" style="width:${pct}%"></div></div>
-      <div style="font-size:12px;color:var(--muted);font-weight:800">${state.step+1}/${total}</div>
-    </div>
-    <div class="scroll-area">
-      <div class="cat-card" style="padding:10px">
-        <div class="cat-svg-wrap" style="width:56px;height:56px">${CAT_SVG}</div>
-        <div class="cat-bubble"><b>Котик ${catMoodEmoji}:</b><br>${dec(state.catText)}</div>
-      </div>
-      ${bodyHTML}
-    </div>
-    <div class="bottom-bar" id="bottomBar">${bottomHTML}</div>`;
+  app.innerHTML=`<div class="lesson-header"><button class="close-btn" onclick="exitLesson()">×</button><div class="progress-outer" style="flex:1"><div class="progress-inner" style="width:${pct}%"></div></div><div style="font-size:12px;color:var(--muted);font-weight:800">${state.step+1}/${total}</div></div><div class="scroll-area"><div class="cat-card" style="padding:10px"><div class="cat-svg-wrap" style="width:56px;height:56px">${CAT_SVG}</div><div class="cat-bubble"><b>Котик ${catMoodEmoji}:</b><br>${dec(state.catText)}</div></div>${bodyHTML}</div><div class="bottom-bar" id="bottomBar">${bottomHTML}</div>`;
 }
-function shuffledRight(stepData){
-  const key = (activeLesson().title)+":"+state.step;
-  if(!pairCache[key]){
-    const arr = stepData.right.map((t,i)=>({text:t, origIdx:i}));
-    for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
-    pairCache[key] = arr;
-  }
-  return pairCache[key];
-}
-function exitLesson(){ stopSpeech(); saveState(); pairCache={}; state.screen="home"; state.currentLessonData=null; render(); }
-function updateFillBtn(){ const b=document.getElementById("fillBtn"); if(b) b.disabled=!state.textAnswer.trim(); }
-function selectOption(i){ if(state.feedback) return; state.selected=i; render(); }
+function shuffledRight(stepData){const key=activeLesson().title+":"+state.step;if(!pairCache[key]){const arr=stepData.right.map((t,i)=>({text:t,origIdx:i}));for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}pairCache[key]=arr}return pairCache[key]}
+function exitLesson(){stopSpeech();saveState();pairCache={};state.screen="home";state.currentLessonData=null;render()}
+function updateFillBtn(){const b=document.getElementById("fillBtn");if(b)b.disabled=!state.textAnswer.trim()}
+function selectOption(i){if(state.feedback)return;state.selected=i;render()}
 
 function checkChoice(){
-  const s = currentStep();
-  if(state.selected===null) return;
+  const s=currentStep();if(state.selected===null)return;
   if(state.selected===s.correct){
-    state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};
-    state.xp+=10; sndCorrect(); vibrate(25);
-    showXpFloat("+10 XP", window.innerWidth/2-25, 110);
-    burstConfetti(window.innerWidth/2, 160);
-    state.catMood="happy"; state.catText="Мяу! Ура! Переходим к следующему заданию! 🎉";
+    state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};state.xp+=10;sndCorrect();vibrate(25);
+    showXpFloat("+10 XP",window.innerWidth/2-25,110);burstConfetti(window.innerWidth/2,160);
+    state.catMood="happy";state.catText="Мяу! Ура! Переходим к следующему заданию! 🎉";
     speakCat("Мяу! Ура! Переходим к следующему заданию!");
-  } else {
-    state.feedback={ok:false,text:"❌ Неверно. "+(s.explain||"")};
-    sndWrong(); vibrate([40,30,40]);
-    state.catMood="sad"; state.catText="Мяу... Неверно. Посмотри подсказку!";
+  }else{
+    state.feedback={ok:false,text:"❌ Неверно. "+(s.explain||"")};sndWrong();vibrate([40,30,40]);
+    state.catMood="sad";state.catText="Мяу... Неверно. Посмотри подсказку!";
     speakCat("Мяу... Неверно. Посмотри подсказку и попробуй ещё раз.");
   }
-  saveState(); render();
+  saveState();render();
 }
 function checkFill(){
-  const s = currentStep();
-  const ans = state.textAnswer.trim().toLowerCase();
-  if(!ans) return;
-  const correct = s.answer.some(a=>a.toLowerCase()===ans);
+  const s=currentStep();const ans=state.textAnswer.trim().toLowerCase();if(!ans)return;
+  const correct=s.answer.some(a=>a.toLowerCase()===ans);
   if(correct){
-    state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};
-    state.xp+=10; sndCorrect(); vibrate(25);
-    showXpFloat("+10 XP", window.innerWidth/2-25, 110);
-    burstConfetti(window.innerWidth/2, 160);
-    state.catMood="happy"; state.catText="Мяу! Ура! Переходим к следующему заданию! 🎉";
+    state.feedback={ok:true,text:"✅ Верно! "+(s.explain||"")};state.xp+=10;sndCorrect();vibrate(25);
+    showXpFloat("+10 XP",window.innerWidth/2-25,110);burstConfetti(window.innerWidth/2,160);
+    state.catMood="happy";state.catText="Мяу! Ура! Переходим к следующему заданию! 🎉";
     speakCat("Мяу! Ура! Переходим к следующему заданию!");
-  } else {
-    state.feedback={ok:false,text:"❌ Неверно. Правильно: «"+s.answer[0]+"». "+(s.explain||"")};
-    sndWrong(); vibrate([40,30,40]);
-    state.catMood="sad"; state.catText="Мяу... Правильно: "+s.answer[0];
+  }else{
+    state.feedback={ok:false,text:"❌ Неверно. Правильно: «"+s.answer[0]+"». "+(s.explain||"")};sndWrong();vibrate([40,30,40]);
+    state.catMood="sad";state.catText="Мяу... Правильно: "+s.answer[0];
     speakCat("Мяу... Неверно. Правильный ответ: "+s.answer[0]);
   }
-  saveState(); render();
+  saveState();render();
 }
 function clickPair(id){
-  if(state.feedback) return;
-  if(state.matched.includes(id)) return;
-  if(state.selected===null){ state.selected=id; }
-  else if(state.selected===id){ state.selected=null; }
-  else {
-    const a=state.selected, b=id;
-    if(a[0]===b[0]){ state.selected=id; }
-    else {
-      const leftId=a[0]==="L"?a:b, rightId=a[0]==="R"?a:b;
-      const li=parseInt(leftId.slice(1)), ri=parseInt(rightId.slice(1));
+  if(state.feedback)return;if(state.matched.includes(id))return;
+  if(state.selected===null){state.selected=id}else if(state.selected===id){state.selected=null}else{
+    const a=state.selected,b=id;
+    if(a[0]===b[0]){state.selected=id}else{
+      const leftId=a[0]==="L"?a:b,rightId=a[0]==="R"?a:b;
+      const li=parseInt(leftId.slice(1)),ri=parseInt(rightId.slice(1));
       const s=currentStep();
       if(s.pairs[li]===ri){
-        state.matched.push(leftId,rightId); state.selected=null;
-        sndCorrect(); vibrate(20);
+        state.matched.push(leftId,rightId);state.selected=null;sndCorrect();vibrate(20);
         if(state.matched.length===s.left.length*2){
-          state.feedback={ok:true,text:"✅ Все пары верны! "+(s.explain||"")};
-          state.xp+=10;
-          showXpFloat("+10 XP", window.innerWidth/2-25, 110);
-          burstConfetti(window.innerWidth/2, 160);
-          state.catMood="happy"; state.catText="Мяу! Ура! Все пары найдены!";
-          speakCat("Мяу! Ура! Все пары найдены! Переходим к следующему заданию!");
-          saveState();
+          state.feedback={ok:true,text:"✅ Все пары верны! "+(s.explain||"")};state.xp+=10;
+          showXpFloat("+10 XP",window.innerWidth/2-25,110);burstConfetti(window.innerWidth/2,160);
+          state.catMood="happy";state.catText="Мяу! Ура! Все пары найдены!";
+          speakCat("Мяу! Ура! Все пары найдены! Переходим к следующему заданию!");saveState();
         }
-      } else {
-        state.selected=null; sndWrong(); vibrate([30,20,30]);
-        state.catMood="sad"; state.catText="Мяу... Не та пара!";
-        speakCat("Мяу... Не та пара. Попробуй ещё раз!");
+      }else{
+        state.selected=null;sndWrong();vibrate([30,20,30]);
+        state.catMood="sad";state.catText="Мяу... Не та пара!";speakCat("Мяу... Не та пара. Попробуй ещё раз!");
       }
     }
   }
   render();
 }
-function nextStep(){
-  stopSpeech(); state.step++; state.selected=null; state.matched=[];
-  state.textAnswer=""; state.feedback=null;
-  state.catMood="idle"; state.catText="Следующий шаг!";
-  render();
-}
-function retryStep(){
-  stopSpeech(); state.feedback=null; state.selected=null; state.textAnswer=""; state.matched=[];
-  state.catMood="idle"; state.catText="Вперёд! Попробуй снова.";
-  render();
-}
+function nextStep(){stopSpeech();state.step++;state.selected=null;state.matched=[];state.textAnswer="";state.feedback=null;state.catMood="idle";state.catText="Следующий шаг!";render()}
+function retryStep(){stopSpeech();state.feedback=null;state.selected=null;state.textAnswer="";state.matched=[];state.catMood="idle";state.catText="Вперёд! Попробуй снова.";render()}
 
-/* ====== ЗАВЕРШЕНИЕ ====== */
 function completeLesson(){
-  const lesson = activeLesson();
-  const key = (lesson.subjectId||currentSubjectObj().id)+":"+lesson.title;
-  const isFirst = !state.completedLessons.includes(key);
-  if(isFirst) state.completedLessons.push(key);
-  state.todayMin += lesson.estMin || 3;
-  const todayStr = today();
-  if(state.lastStudyDate !== todayStr){
-    if(state.lastStudyDate){
-      const last=new Date(state.lastStudyDate), now=new Date();
-      const diff=Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));
-      state.streak = diff===1 ? state.streak+1 : 1;
-    } else state.streak = 1;
-    state.lastStudyDate = todayStr;
+  const lesson=activeLesson();
+  const key=(lesson.subjectId||currentSubjectObj().id)+":"+lesson.title;
+  const isFirst=!state.completedLessons.includes(key);
+  if(isFirst)state.completedLessons.push(key);
+  state.todayMin+=lesson.estMin||3;
+  const todayStr=today();
+  if(state.lastStudyDate!==todayStr){
+    if(state.lastStudyDate){const last=new Date(state.lastStudyDate),now=new Date();const diff=Math.floor((now.setHours(0,0,0,0)-last.setHours(0,0,0,0))/(1000*60*60*24));state.streak=diff===1?state.streak+1:1}else state.streak=1;
+    state.lastStudyDate=todayStr;
   }
-  if(isFirst) state.xp += 20;
-  const newBadges = checkBadges();
-  saveState(); sndComplete();
-  burstConfetti(window.innerWidth/2, window.innerHeight/2);
+  if(isFirst)state.xp+=20;
+  const newBadges=checkBadges();
+  saveState();sndComplete();
+  burstConfetti(window.innerWidth/2,window.innerHeight/2);
   speakCat("Мяу! Ура! Урок пройден! Ты большой молодец!");
-  state.summaryInfo = {
-    lessonTitle: lesson.title, grade: lesson.grade||"",
-    subjectName: lesson.ai ? "Интернет+ИИ" : currentSubjectObj().name,
-    isFirst, newBadges, mins: lesson.estMin||3,
-    xpFromSteps: lesson.steps.filter(s=>s.type!=="theory").length*10,
-    lang: lesson.lang || currentSubjectObj().lang || ""
-  };
-  state.currentLessonData = null;
-  state.screen = "summary";
-  render();
+  state.summaryInfo={lessonTitle:lesson.title,grade:lesson.grade||"",subjectName:lesson.ai?"Интернет+ИИ":currentSubjectObj().name,isFirst,newBadges,mins:lesson.estMin||3,xpFromSteps:lesson.steps.filter(s=>s.type!=="theory").length*10,lang:lesson.lang||currentSubjectObj().lang||""};
+  state.currentLessonData=null;state.screen="summary";render();
 }
 
 function renderSummary(){
-  const info = state.summaryInfo || {};
-  const goalPct = Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
-  const totalGain = info.xpFromSteps + (info.isFirst?20:0);
-  app.innerHTML = `
-    <div class="scroll-area">
-      <div class="summary">
-        <div class="badge-icon">🏆</div>
-        <h1>Урок пройден!</h1>
-        <p style="color:var(--muted);font-size:14px;line-height:1.6">${info.subjectName} · ${info.grade?info.grade+" класс · ":""}${decorateForeign(info.lessonTitle, info.lang)}</p>
-        <div class="xp-gain">+${totalGain} XP</div>
-        <div style="margin:8px 0">
-          <button class="btn blue small" onclick="speakCat('Мяу! Ура! Урок пройден! Ты большой молодец!')">🔊 Поздравление</button>
-        </div>
-        <div class="card">
-          <b>⏱ ~${info.mins} мин</b><br>
-          Цель: ${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин
-          <div class="progress-outer" style="margin:8px 0 0"><div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'var(--green)':'var(--blue)'}"></div></div>
-        </div>
-        ${info.newBadges && info.newBadges.length?`
-          <div class="card" style="background:#fff7e0">
-            <b>🎉 Новые бейджи:</b>
-            ${info.newBadges.map(b=>`<div style="margin-top:8px">${b.icon} <b>${b.name}</b> — ${b.desc}</div>`).join("")}
-          </div>`:""}
-        <div class="card">
-          <b>📊 Прогресс</b><br>
-          🔥 Серия: ${state.streak}<br>
-          ⚡ Всего XP: ${state.xp}<br>
-          ⭐ Уровень: ${levelFromXp(state.xp)}<br>
-          📚 Пройдено: ${state.completedLessons.length} / ${getAllLessonCount()}
-        </div>
-      </div>
-    </div>
-    <div class="bottom-bar">
-      <button class="btn block" onclick="backToHome()">На главную</button>
-    </div>`;
+  const info=state.summaryInfo||{};
+  const goalPct=Math.min(100,(state.todayMin/state.dailyGoalMin)*100);
+  const totalGain=info.xpFromSteps+(info.isFirst?20:0);
+  app.innerHTML=`
+    <div class="scroll-area"><div class="summary">
+      <div class="badge-icon">🏆</div>
+      <h1>Урок пройден!</h1>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6">${info.subjectName} · ${info.grade?info.grade+" класс · ":""}${decorateForeign(info.lessonTitle,info.lang)}</p>
+      <div class="xp-gain">+${totalGain} XP</div>
+      <div style="margin:8px 0"><button class="btn blue small" onclick="speakCat('Мяу! Ура! Урок пройден! Ты большой молодец!')">🔊 Поздравление</button></div>
+      <div class="card"><b>⏱ ~${info.mins} мин</b><br>Цель: ${Math.floor(state.todayMin)} / ${state.dailyGoalMin} мин<div class="progress-outer" style="margin:8px 0 0"><div class="progress-inner" style="width:${goalPct}%;background:${goalPct>=100?'var(--green)':'var(--blue)'}"></div></div></div>
+      ${info.newBadges&&info.newBadges.length?`<div class="card" style="background:#fff7e0"><b>🎉 Новые бейджи:</b>${info.newBadges.map(b=>`<div style="margin-top:8px">${b.icon} <b>${b.name}</b> — ${b.desc}</div>`).join("")}</div>`:""}
+      <div class="card"><b>📊 Прогресс</b><br>🔥 Серия: ${state.streak}<br>⚡ Всего XP: ${state.xp}<br>⭐ Уровень: ${levelFromXp(state.xp)}<br>📚 Пройдено: ${state.completedLessons.length} / ${getAllLessonCount()}</div>
+    </div></div>
+    <div class="bottom-bar"><button class="btn block" onclick="backToHome()">На главную</button></div>`;
 }
-function backToHome(){ stopSpeech(); pairCache={}; state.screen="home"; render(); }
+function backToHome(){stopSpeech();pairCache={};state.screen="home";render()}
 
-/* ====== INIT ====== */
 (function init(){
-  const sessionEmail = localStorage.getItem(SESSION_KEY);
-  if(sessionEmail){
-    const email = normalizeEmail(sessionEmail);
-    const users = getUsers();
-    if(users[email]){
-      state.userEmail = email;
-      const p = loadProgressFor(email) || defaultProgress(users[email].name);
-      applyProgress(p);
-      state.screen = "home";
-      state.catText = `С возвращением, ${state.name}! Прогресс на месте 🐾`;
-    } else state.screen = "auth";
-  } else state.screen = "auth";
+  const se=localStorage.getItem(SESSION_KEY);
+  if(se){const email=normalizeEmail(se);const users=getUsers();if(users[email]){state.userEmail=email;const p=loadProgressFor(email)||defaultProgress(users[email].name);applyProgress(p);state.screen="home";state.catText=`С возвращением, ${state.name}! Прогресс на месте 🐾`}else state.screen="auth"}else state.screen="auth";
   render();
 })();
 </script>
