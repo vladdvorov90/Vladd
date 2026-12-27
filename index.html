@@ -233,106 +233,191 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#60300e 0,t
 <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
  <div class="auth-card">
   <h2 id="accountTitle">Аккаунт KokaStudy AI</h2>
-  <p id="authIntro">Укажи имя и почту. Мы отправим код подтверждения на электронную почту.</p>
+  <p id="authIntro">Введи почту Gmail или другой адрес. Мы отправим одноразовый код на почту.</p>
+  <div class="auth-actions" style="margin-top:10px">
+   <button class="secondary" id="modeLogin" onclick="setAuthMode('login')">Войти</button>
+   <button class="secondary" id="modeRegister" onclick="setAuthMode('register')">Регистрация</button>
+  </div>
   <div id="signupFields">
    <label for="accountName">Имя</label><input id="accountName" maxlength="40" autocomplete="name" placeholder="Как тебя называть?">
    <label for="accountEmail">Электронная почта</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
   </div>
   <div id="codeFields" style="display:none">
-   <label for="verificationCode">Код из письма</label><input id="verificationCode" inputmode="numeric" maxlength="6" placeholder="6 цифр">
+   <label for="verificationCode">Код из письма</label><input id="verificationCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 цифр">
   </div>
   <div class="auth-message" id="authMessage" aria-live="polite"></div>
   <div class="auth-actions">
    <button class="secondary" onclick="closeAccount()">Закрыть</button>
    <button id="authAction" onclick="handleAccount()">Отправить код</button>
   </div>
-  <p style="font-size:11px;margin-bottom:0">Демо-версия: профиль сохранится только в этом браузере на этом устройстве. Не используй здесь важный пароль — пароль мы не запрашиваем.</p>
+  <p style="font-size:11px;margin-bottom:0">Демо-версия: профиль хранится только на этом устройстве. Для настоящего безопасного входа с разных устройств понадобится серверная авторизация.</p>
  </div>
 </div>
 <script>
 // EmailJS settings supplied by the project owner.
-const EMAILJS_PUBLIC_KEY = "w1RJ6HZFqkFdmFcWX";
-const EMAILJS_SERVICE_ID = "service_KokaLingo";
+const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
+const EMAILJS_SERVICE_ID  = "service_KokaLingo";
 const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
-if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+if (window.emailjs) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
 
 let pendingEmail = "";
 let pendingName = "";
 let pendingCode = "";
+let codeExpiresAt = 0;
 let accountStage = "details";
+let authMode = "login";
 let currentAccount = JSON.parse(localStorage.getItem("ks_account") || "null");
 
-function openAccount(){
- const modal=document.getElementById("accountModal");
- modal.classList.add("show");
- document.getElementById("authMessage").textContent="";
- if(currentAccount){
-  document.getElementById("accountTitle").textContent="Твой аккаунт";
-  document.getElementById("authIntro").textContent="Сейчас на этом устройстве сохранён такой профиль:";
-  document.getElementById("signupFields").style.display="block";
-  document.getElementById("accountName").value=currentAccount.name||"";
-  document.getElementById("accountEmail").value=currentAccount.email||"";
-  document.getElementById("accountName").disabled=true;
-  document.getElementById("accountEmail").disabled=true;
-  document.getElementById("codeFields").style.display="none";
-  document.getElementById("authAction").textContent="Выйти из аккаунта";
-  accountStage="signed";
- } else {
-  document.getElementById("accountTitle").textContent="Создать аккаунт";
-  document.getElementById("authIntro").textContent="Укажи имя и почту. Мы отправим код подтверждения на электронную почту.";
-  document.getElementById("signupFields").style.display="block";
-  document.getElementById("accountName").disabled=false;
-  document.getElementById("accountEmail").disabled=false;
-  document.getElementById("codeFields").style.display="none";
-  document.getElementById("authAction").textContent="Отправить код";
-  accountStage="details";
- }
+function setAuthMode(mode) {
+  authMode = mode;
+  accountStage = "details";
+  document.getElementById("signupFields").style.display = "block";
+  document.getElementById("codeFields").style.display = "none";
+  document.getElementById("accountName").style.display = mode === "register" ? "block" : "none";
+  document.querySelector('label[for="accountName"]').style.display = mode === "register" ? "block" : "none";
+  document.getElementById("accountName").disabled = false;
+  document.getElementById("accountEmail").disabled = false;
+  document.getElementById("accountEmail").value = currentAccount?.email || "";
+  document.getElementById("accountName").value = "";
+  document.getElementById("authTitle");
+  document.getElementById("accountTitle").textContent = mode === "login" ? "Вход в KokaStudy AI" : "Создать аккаунт";
+  document.getElementById("authIntro").textContent = mode === "login"
+    ? "Введи почту Gmail или другой адрес. Мы отправим код для входа."
+    : "Укажи имя и почту. Мы отправим код для подтверждения.";
+  document.getElementById("authAction").textContent = "Отправить код";
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("modeLogin").style.borderColor = mode === "login" ? "var(--orange)" : "";
+  document.getElementById("modeRegister").style.borderColor = mode === "register" ? "var(--orange)" : "";
 }
-function closeAccount(){document.getElementById("accountModal").classList.remove("show");}
-async function handleAccount(){
- const msg=document.getElementById("authMessage");
- const btn=document.getElementById("authAction");
- if(accountStage==="signed"){
-  localStorage.removeItem("ks_account");currentAccount=null;updateAccountButton();closeAccount();return;
- }
- if(accountStage==="details"){
-  pendingName=document.getElementById("accountName").value.trim();
-  pendingEmail=document.getElementById("accountEmail").value.trim();
-  if(!pendingName || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(pendingEmail)){
-   msg.textContent="Введи имя и корректный адрес электронной почты.";return;
+
+function openAccount() {
+  document.getElementById("accountModal").classList.add("show");
+  document.getElementById("authMessage").textContent = "";
+  if (currentAccount) {
+    document.getElementById("accountTitle").textContent = "Твой аккаунт";
+    document.getElementById("authIntro").textContent = "Вход выполнен для " + currentAccount.email;
+    document.getElementById("signupFields").style.display = "block";
+    document.getElementById("accountName").value = currentAccount.name || "";
+    document.getElementById("accountEmail").value = currentAccount.email || "";
+    document.getElementById("accountName").style.display = "block";
+    document.querySelector('label[for="accountName"]').style.display = "block";
+    document.getElementById("accountName").disabled = true;
+    document.getElementById("accountEmail").disabled = true;
+    document.getElementById("codeFields").style.display = "none";
+    document.getElementById("modeLogin").style.display = "none";
+    document.getElementById("modeRegister").style.display = "none";
+    document.getElementById("authAction").textContent = "Выйти из аккаунта";
+    accountStage = "signed";
+  } else {
+    document.getElementById("modeLogin").style.display = "";
+    document.getElementById("modeRegister").style.display = "";
+    setAuthMode("login");
   }
-  if(!window.emailjs){msg.textContent="Не удалось загрузить EmailJS. Проверь подключение к интернету.";return;}
-  pendingCode=String(Math.floor(100000+Math.random()*900000));
-  btn.disabled=true;btn.textContent="Отправляем...";
-  try{
-   await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
-    to_email:pendingEmail,
-    email:pendingEmail,
-    user_name:pendingName,
-    verification_code:pendingCode,
-    app_name:"KokaStudy AI"
-   });
-   accountStage="code";
-   document.getElementById("signupFields").style.display="none";
-   document.getElementById("codeFields").style.display="block";
-   document.getElementById("authIntro").textContent="Письмо отправлено на "+pendingEmail+". Введи код из письма.";
-   document.getElementById("authAction").textContent="Подтвердить почту";
-   msg.textContent="Письмо отправлено. Проверь входящие и папку «Спам».";
-  }catch(e){
-   msg.textContent="Не удалось отправить письмо. Проверь настройки EmailJS и шаблон.";
-  }finally{btn.disabled=false;}
- }else if(accountStage==="code"){
-  const entered=document.getElementById("verificationCode").value.trim();
-  if(entered!==pendingCode){msg.textContent="Код не совпадает. Проверь письмо и попробуй ещё раз.";return;}
-  currentAccount={name:pendingName,email:pendingEmail,verified:true};
-  localStorage.setItem("ks_account",JSON.stringify(currentAccount));
-  updateAccountButton();msg.textContent="Почта подтверждена! Аккаунт создан.";
-  btn.textContent="Готово";accountStage="complete";btn.onclick=closeAccount;
- }else if(accountStage==="complete"){closeAccount();}
 }
-function updateAccountButton(){
- const b=document.getElementById("accountButton");
- b.textContent=currentAccount?(currentAccount.name.split(" ")[0]||"Аккаунт"):"Войти";
+
+function closeAccount() {
+  document.getElementById("accountModal").classList.remove("show");
+}
+
+async function handleAccount() {
+  const msg = document.getElementById("authMessage");
+  const btn = document.getElementById("authAction");
+
+  if (accountStage === "signed") {
+    localStorage.removeItem("ks_account");
+    currentAccount = null;
+    updateAccountButton();
+    closeAccount();
+    return;
+  }
+
+  if (accountStage === "details") {
+    pendingEmail = document.getElementById("accountEmail").value.trim().toLowerCase();
+    pendingName = document.getElementById("accountName").value.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pendingEmail)) {
+      msg.textContent = "Введи корректный адрес электронной почты.";
+      return;
+    }
+    if (authMode === "register" && !pendingName) {
+      msg.textContent = "Введи имя для нового аккаунта.";
+      return;
+    }
+    if (!window.emailjs) {
+      msg.textContent = "EmailJS не загрузился. Проверь интернет-соединение.";
+      return;
+    }
+
+    pendingCode = String(Math.floor(100000 + Math.random() * 900000));
+    codeExpiresAt = Date.now() + 10 * 60 * 1000;
+    btn.disabled = true;
+    btn.textContent = "Отправляем...";
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: pendingEmail,
+        email: pendingEmail,
+        user_name: pendingName || "Ученик",
+        verification_code: pendingCode,
+        app_name: "KokaStudy AI"
+      });
+      accountStage = "code";
+      document.getElementById("signupFields").style.display = "none";
+      document.getElementById("codeFields").style.display = "block";
+      document.getElementById("authIntro").textContent = "Код отправлен на " + pendingEmail + ". Проверь Gmail, включая папку «Спам». Код действует 10 минут.";
+      btn.textContent = "Подтвердить код";
+      msg.textContent = "Письмо отправлено. Не сообщай этот код никому.";
+    } catch (error) {
+      msg.textContent = "Не удалось отправить письмо. Проверь настройки шаблона EmailJS.";
+      console.error("EmailJS error:", error);
+    } finally {
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  if (accountStage === "code") {
+    if (Date.now() > codeExpiresAt) {
+      msg.textContent = "Срок действия кода истёк. Запроси новый код.";
+      accountStage = "details";
+      document.getElementById("signupFields").style.display = "block";
+      document.getElementById("codeFields").style.display = "none";
+      btn.textContent = "Отправить код";
+      return;
+    }
+    const entered = document.getElementById("verificationCode").value.trim();
+    if (entered !== pendingCode) {
+      msg.textContent = "Неверный код. Проверь письмо и попробуй снова.";
+      return;
+    }
+
+    // Локальный демонстрационный профиль. Для реальной защиты проверка должна быть на сервере.
+    if (authMode === "login" && currentAccount && currentAccount.email !== pendingEmail) {
+      msg.textContent = "Этот адрес не совпадает с локальным профилем. В демоверсии доступен только профиль на этом устройстве.";
+      return;
+    }
+    currentAccount = {
+      name: pendingName || (currentAccount?.email === pendingEmail ? currentAccount.name : pendingEmail.split("@")[0]),
+      email: pendingEmail,
+      verified: true
+    };
+    localStorage.setItem("ks_account", JSON.stringify(currentAccount));
+    updateAccountButton();
+    msg.textContent = "Почта подтверждена! Добро пожаловать.";
+    btn.textContent = "Готово";
+    accountStage = "complete";
+    btn.onclick = closeAccount;
+    return;
+  }
+
+  if (accountStage === "complete") closeAccount();
+}
+
+function updateAccountButton() {
+  const b = document.getElementById("accountButton");
+  b.textContent = "👤";
 }
 document.getElementById("accountModal").addEventListener("click",e=>{if(e.target.id==="accountModal")closeAccount();});
 
