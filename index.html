@@ -3,529 +3,635 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Учебник с котом</title>
+<title>Учебник с котом — 10 000+ тем</title>
 <style>
-  :root { --bg:#f6f8ff; --card:#fff; --accent:#4c6ef5; --ok:#2f9e44; --err:#e03131; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-         background:var(--bg); color:#1c2333; padding:16px; max-width:720px; margin:0 auto; }
-  h1 { font-size:20px; text-align:center; margin:8px 0; }
-  .cat { font-size:76px; text-align:center; transition:transform .2s; }
-  .cat.talking { animation:b .5s infinite alternate; }
-  @keyframes b { from{transform:scale(1)} to{transform:scale(1.12)} }
-  .bubble { background:var(--card); border-radius:14px; padding:12px 16px;
-            box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:12px; min-height:44px;
-            font-size:16px; }
-  .menu { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px; }
-  .menu button { padding:10px 14px; border:none; border-radius:10px; background:#e7ecff;
-                 color:#1c2333; font-size:15px; cursor:pointer; }
-  .menu button.active { background:var(--accent); color:#fff; }
-  .card { background:var(--card); border-radius:14px; padding:16px;
-          box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:12px; }
-  .question { font-size:22px; text-align:center; margin:12px 0; min-height:30px; }
-  input { width:100%; padding:12px; font-size:18px; border-radius:10px;
-          border:1px solid #d1d5db; margin-bottom:8px; }
-  button.primary { width:100%; padding:12px; font-size:17px; border:none;
-                   border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
-  button.primary:disabled { opacity:.5; }
-  button.secondary { padding:8px 12px; border:none; border-radius:8px;
-                     background:#eef1ff; cursor:pointer; margin-top:8px; }
-  .row { display:flex; gap:8px; }
-  .row > * { flex:1; }
-  .progress { font-size:13px; color:#666; text-align:center; margin-top:8px; }
-  .ok { color:var(--ok); font-weight:600; }
-  .err { color:var(--err); font-weight:600; }
-  .rule { background:#ffe066; border-radius:4px; padding:0 2px; }
-  .word { display:inline-block; padding:4px 8px; margin:2px; border-radius:6px;
-          background:#eef1ff; cursor:pointer; }
-  .word.selected { background:var(--accent); color:#fff; }
-  .hidden { display:none; }
-  select { padding:8px; border-radius:8px; border:1px solid #d1d5db; font-size:14px; }
+  :root{--bg:#f6f8ff;--card:#fff;--accent:#7c3aed;--ok:#2f9e44;--err:#e03131;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       background:var(--bg);color:#1c2333;padding:14px;max-width:760px;margin:0 auto;}
+  h1{font-size:18px;text-align:center;margin:6px 0;}
+  .cat{font-size:64px;text-align:center;transition:transform .2s;}
+  .cat.talking{animation:b .5s infinite alternate;}
+  @keyframes b{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .bubble{background:var(--card);border-radius:14px;padding:10px 14px;
+          box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;min-height:40px;font-size:15px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .row>*{flex:1;min-width:120px;}
+  select,input{padding:10px;border-radius:10px;border:1px solid #d1d5db;font-size:14px;width:100%;}
+  button{padding:10px 14px;border:none;border-radius:10px;background:var(--accent);
+         color:#fff;font-size:14px;cursor:pointer;}
+  button.sec{background:#eef1ff;color:#1c2333;}
+  button:disabled{opacity:.5;}
+  .card{background:var(--card);border-radius:14px;padding:14px;
+        box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;}
+  .q{font-size:20px;text-align:center;margin:10px 0;min-height:28px;}
+  .meta{font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px;}
+  .rule{background:#ffe066;border-radius:4px;padding:0 2px;}
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;}
+  .progress{font-size:12px;color:#666;text-align:center;margin-top:6px;}
 </style>
 </head>
 <body>
   <h1>🐱 Учебник с котом</h1>
-  <div class="cat" id="cat">🐱</div>
-  <div class="bubble" id="bubble">Привет! Выбери предмет ниже.</div>
 
-  <div class="menu" id="menu">
-    <button data-subject="math">Математика</button>
-    <button data-subject="russian">Русский</button>
-    <button data-subject="english">English</button>
-    <button data-subject="german">Deutsch</button>
+  <div class="row">
+    <select id="voiceSel" title="Голос кота"></select>
   </div>
 
-  <div class="card" id="panel">
-    <div class="question" id="question">Выбери предмет</div>
+  <div class="row">
+    <button class="sec" data-subj="english">English</button>
+    <button class="sec" data-subj="german">Deutsch</button>
+    <button class="sec" data-subj="russian">Русский</button>
+    <button class="sec" data-subj="math">Математика</button>
+    <button class="sec" data-subj="math_inst">Высшая мат.</button>
+  </div>
+  <div class="row">
+    <button class="sec" data-subj="physics">Физика</button>
+    <button class="sec" data-subj="chemistry">Химия</button>
+    <button class="sec" data-subj="biology">Биология</button>
+    <button class="sec" data-subj="history">История</button>
+    <button class="sec" data-subj="philosophy">Философия</button>
+    <button class="sec" data-subj="economics">Экономика</button>
+    <button class="sec" data-subj="programming">Программирование</button>
+  </div>
+
+  <div class="row">
+    <select id="catSel"></select>
+    <select id="topicSel"></select>
+  </div>
+  <div class="row">
+    <button id="randomBtn" class="sec">🎲 Случайная тема</button>
+    <button id="startBtn">Начать</button>
+  </div>
+
+  <div class="cat" id="cat">🐱</div>
+  <div class="bubble" id="bubble">Привет! Выбери предмет, тему или нажми «Случайная тема».</div>
+
+  <div class="card">
+    <div class="meta" id="meta"></div>
+    <div class="q" id="question">—</div>
     <div id="controls"></div>
   </div>
 
   <div class="progress" id="progress"></div>
   <div class="progress" id="weak"></div>
+  <div class="progress" id="totalInfo"></div>
 
 <script>
-/* ============================================================
-   1. STATE — профиль, прогресс, SRS, сложность (localStorage)
-   ============================================================ */
-const KEY = "edu-app-v1";
-let data = load();
+/* ===================== УТИЛИТЫ ===================== */
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const norm=s=>(s||"").toString().toLowerCase().trim()
+  .replace(/ё/g,"е").replace(/[.,!?;:«»"']/g,"").replace(/\s+/g," ");
+const normWord=s=>(s||"").toString().toLowerCase().trim().replace(/[\s\-]/g,"");
 
-function load() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) || { topics:{}, srs:{} };
-  } catch { return { topics:{}, srs:{} }; }
-}
-function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+/* ===================== STATE ===================== */
+const KEY="edu-app-v2";
+let data=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{topics:{},srs:{}};}catch{return{topics:{},srs:{}};}})();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const getDifficulty=id=>data.topics[id]?.difficulty??2;
+const setDifficulty=(id,d)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.difficulty=Math.max(1,Math.min(5,d));save();};
+const recordAnswer=(id,ok)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.stats.total=(t.stats.total||0)+1;t.stats.correct=(t.stats.correct||0)+(ok?1:0);save();};
+const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
+const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
 
-function getDifficulty(topicId) {
-  return data.topics[topicId]?.difficulty ?? 2;
+/* ===================== ГОЛОС ===================== */
+let currentVoice=null;
+function initVoices(){
+  const voices=speechSynthesis.getVoices();
+  const sel=document.getElementById("voiceSel");
+  sel.innerHTML="";
+  voices.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o);});
+  const ru=voices.filter(v=>/ru/i.test(v.lang));
+  const fem=ru.find(v=>/female|жен|irina|milena|alena|svetlana|elena|tatiana|katerina|amina|katya/i.test(v.name))
+        ||ru.find(v=>/google/i.test(v.name))||ru[0]||voices[0];
+  if(fem){sel.value=fem.name;currentVoice=fem;}
+  sel.onchange=()=>{currentVoice=voices.find(v=>v.name===sel.value)||null;};
 }
-function setDifficulty(topicId, d) {
-  const t = data.topics[topicId] || (data.topics[topicId] = { stats:{} });
-  t.difficulty = Math.max(1, Math.min(5, d));
-  save();
-}
-function recordAnswer(topicId, correct) {
-  const t = data.topics[topicId] || (data.topics[topicId] = { stats:{} });
-  t.stats.total = (t.stats.total || 0) + 1;
-  t.stats.correct = (t.stats.correct || 0) + (correct ? 1 : 0);
-  save();
-}
-function getStats(topicId) {
-  return data.topics[topicId]?.stats || { total:0, correct:0 };
-}
-function getWeakTopics() {
-  return Object.entries(data.topics).filter(([,t]) => {
-    const s = t.stats || {};
-    return (s.total||0) >= 5 && ((s.correct||0) / s.total) < 0.7;
-  }).map(([id]) => id);
-}
+if("speechSynthesis"in window){speechSynthesis.onvoiceschanged=initVoices;initVoices();}
 
-/* SRS (упрощённый SM-2) */
-function srsGet(id) { return data.srs[id] || { ease:2.5, interval:0, due:0, reps:0 }; }
-function srsSchedule(id, quality) {
-  const c = srsGet(id);
-  if (quality < 3) {
-    c.interval = 1;
-    c.ease = Math.max(1.3, c.ease - 0.2);
-  } else {
-    c.ease = c.ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-    c.interval = c.interval ? Math.round(c.interval * c.ease) : 1;
-  }
-  c.reps = (c.reps || 0) + 1;
-  c.due = Date.now() + c.interval * 86400000;
-  data.srs[id] = c;
-  save();
-  return c;
-}
-function srsDue(id) { return srsGet(id).due <= Date.now(); }
-
-/* ============================================================
-   2. CAT — реплики + озвучка (браузерный TTS)
-   ============================================================ */
-const PHRASES = {
-  start:   ["Начнём!", "Поехали!", "Готов? Вперёд!", "Я рядом, начнём."],
-  correct: ["Молодец!", "Отлично!", "Верно!", "Так держать!", "Точно!"],
-  wrong:   ["Почти! Попробуем ещё.", "Не переживай, разберёмся.", "Ошибка — шаг к пониманию.", "Давай подумаем вместе."],
-  finish:  ["Ты справился!", "Отличная работа!", "Урок окончен. Ты молодец!"],
-  hint:    ["Подсказка:", "Смотри внимательнее:", "Попробуй так:"]
-};
-let lastSpoke = 0;
-
-function pick(type) {
-  const arr = PHRASES[type] || [];
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-function react(type, opts = {}) {
-  const now = Date.now();
-  if (type === "correct" && opts.fast && now - lastSpoke < 800) return;
-  const text = opts.text || pick(type);
-  lastSpoke = now;
-  say(text);
-  setBubble(text);
-  return text;
-}
-function say(text) {
-  if (!("speechSynthesis" in window)) return;
+function say(text,lang){
+  if(!("speechSynthesis"in window))return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const voices = speechSynthesis.getVoices();
-  const v = voices.find(x => /ru/i.test(x.lang) && /male|dmitry|pavel|yuri/i.test(x.name))
-         || voices.find(x => /ru/i.test(x.lang))
-         || voices[0];
-  if (v) u.voice = v;
-  u.lang = v?.lang || "ru-RU";
-  u.rate = 0.95;
-  u.pitch = 0.85;
+  const u=new SpeechSynthesisUtterance(text);
+  if(currentVoice)u.voice=currentVoice;
+  u.lang=lang||currentVoice?.lang||"ru-RU";
+  u.rate=1.0;u.pitch=1.15;
   document.getElementById("cat").classList.add("talking");
-  u.onend = () => document.getElementById("cat").classList.remove("talking");
-  u.onerror = () => document.getElementById("cat").classList.remove("talking");
+  u.onend=()=>document.getElementById("cat").classList.remove("talking");
+  u.onerror=()=>document.getElementById("cat").classList.remove("talking");
   speechSynthesis.speak(u);
 }
-function setBubble(t) { document.getElementById("bubble").textContent = t; }
 
-/* ============================================================
-   3. ENGINE — микрошаг + адаптивность
-   ============================================================ */
-async function runStep(step, ctx) {
-  const t0 = Date.now();
-  const result = await step.input();
-  const elapsed = Date.now() - t0;
-  const checked = step.check(result.answer);
-  const correct = checked.correct;
+/* ===================== КОТ (реплики) ===================== */
+const PHRASES={
+  start:["Начнём!","Поехали!","Готов? Вперёд!","Я рядом."],
+  correct:["Молодец!","Отлично!","Верно!","Так держать!","Точно!"],
+  wrong:["Почти! Попробуем ещё.","Не переживай, разберёмся.","Ошибка — шаг к пониманию.","Давай подумаем вместе."],
+  finish:["Ты справился!","Отличная работа!","Урок окончен."],
+  hint:["Подсказка:","Смотри внимательнее:","Попробуй так:"]
+};
+let lastSpoke=0;
+const pick=t=>{const a=PHRASES[t]||[];return a[rand(0,a.length-1)];};
+const setBubble=t=>document.getElementById("bubble").textContent=t;
+function react(type,opts={}){
+  const now=Date.now();
+  if(type==="correct"&&opts.fast&&now-lastSpoke<800)return;
+  const text=opts.text||pick(type);lastSpoke=now;say(text);setBubble(text);return text;
+}
 
-  recordAnswer(ctx.topicId, correct);
+/* ===================== ЧИСЛА ПРОПИСЬЮ ===================== */
+const EN_ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const EN_TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function enNum(n){
+  if(n<20)return EN_ONES[n];
+  if(n<100){const t=Math.floor(n/10),o=n%10;return EN_TENS[t]+(o?"-"+EN_ONES[o]:"");}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;return EN_ONES[h]+" hundred"+(r?" "+enNum(r):"");}
+  const th=Math.floor(n/1000),r=n%1000;return enNum(th)+" thousand"+(r?" "+enNum(r):"");
+}
+const DE_ONES=["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+const DE_TENS=["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+function deNum(n){
+  if(n<20)return DE_ONES[n];
+  if(n<100){const t=Math.floor(n/10),o=n%10;if(!o)return DE_TENS[t];const ones=o===1?"ein":DE_ONES[o];return ones+"und"+DE_TENS[t];}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;const hs=h===1?"ein":DE_ONES[h];return hs+"hundert"+(r?deNum(r):"");}
+  const th=Math.floor(n/1000),r=n%1000;const ts=th===1?"ein":DE_ONES[th];return ts+"tausend"+(r?deNum(r):"");
+}
 
-  if (correct) react("correct", { fast: elapsed < 1200 });
-  else {
-    react("wrong");
-    if (checked.explain) react("hint", { text: checked.explain });
-  }
+/* ===================== КАТАЛОГ ===================== */
+const CATALOG=[];
+const addTopic=(subject,category,title,gen,opts={})=>CATALOG.push({id:subject+":"+CATALOG.length,subject,category,title,gen,...opts});
 
-  const d = getDifficulty(ctx.topicId);
-  if (!correct && ctx.consecutiveWrong + 1 >= 2) {
-    setDifficulty(ctx.topicId, d - 1);
-    ctx.consecutiveWrong = 0; ctx.consecutiveCorrect = 0;
-  } else if (correct && ctx.consecutiveCorrect + 1 >= 3) {
-    setDifficulty(ctx.topicId, d + 1);
-    ctx.consecutiveCorrect = 0; ctx.consecutiveWrong = 0;
-  } else {
-    ctx.consecutiveWrong = correct ? 0 : ctx.consecutiveWrong + 1;
-    ctx.consecutiveCorrect = correct ? ctx.consecutiveCorrect + 1 : 0;
-  }
+/* --- Языки: числа и слова --- */
+function numTask(n,word,lang,task){
+  const L=lang==="en"?"английски":"немецки";const langCode=lang==="en"?"en-US":"de-DE";
+  if(task==="fwd")return{prompt:`Как по-${L} число ${n}?`,answer:word,explain:`${n} = ${word}`};
+  if(task==="bwd")return{prompt:`Что за число: «${word}»?`,answer:String(n),explain:`${word} = ${n}`};
+  if(task==="listen")return{prompt:`Послушай и напиши число цифрами`,audio:word,lang:langCode,answer:String(n),explain:`${word} = ${n}`};
+  return{prompt:`Послушай и напиши слово`,audio:word,lang:langCode,answer:word,explain:`${n} = ${word}`};
+}
+for(let n=1;n<=2000;n++){const w=enNum(n);for(const t of["fwd","bwd","listen","spell"])addTopic("english","Числа",`${n} • ${t}`,()=>numTask(n,w,"en",t));}
+for(let n=1;n<=400;n++){const w=deNum(n);for(const t of["fwd","bwd","listen","spell"])addTopic("german","Числа",`${n} • ${t}`,()=>numTask(n,w,"de",t));}
+
+const EN_VOCAB=[["cat","кошка"],["dog","собака"],["book","книга"],["apple","яблоко"],["house","дом"],["water","вода"],["sun","солнце"],["moon","луна"],["tree","дерево"],["flower","цветок"],["car","машина"],["road","дорога"],["city","город"],["country","страна"],["people","люди"],["friend","друг"],["family","семья"],["mother","мать"],["father","отец"],["child","ребёнок"],["food","еда"],["bread","хлеб"],["milk","молоко"],["tea","чай"],["coffee","кофе"],["table","стол"],["chair","стул"],["window","окно"],["door","дверь"],["room","комната"],["school","школа"],["teacher","учитель"],["student","студент"],["lesson","урок"],["question","вопрос"],["answer","ответ"],["time","время"],["day","день"],["night","ночь"],["morning","утро"],["evening","вечер"],["year","год"],["month","месяц"],["week","неделя"],["red","красный"],["blue","синий"],["green","зелёный"],["yellow","жёлтый"],["black","чёрный"],["white","белый"],["big","большой"],["small","маленький"],["good","хороший"],["bad","плохой"],["new","новый"],["old","старый"],["run","бегать"],["go","идти"],["see","видеть"],["eat","есть"]];
+const DE_VOCAB=[["Katze","кошка"],["Hund","собака"],["Buch","книга"],["Apfel","яблоко"],["Haus","дом"],["Wasser","вода"],["Sonne","солнце"],["Mond","луна"],["Baum","дерево"],["Blume","цветок"],["Auto","машина"],["Straße","дорога"],["Stadt","город"],["Land","страна"],["Leute","люди"],["Freund","друг"],["Familie","семья"],["Mutter","мать"],["Vater","отец"],["Kind","ребёнок"],["Essen","еда"],["Brot","хлеб"],["Milch","молоко"],["Tee","чай"],["Kaffee","кофе"],["Tisch","стол"],["Stuhl","стул"],["Fenster","окно"],["Tür","дверь"],["Zimmer","комната"],["Schule","школа"],["Lehrer","учитель"],["Student","студент"],["Stunde","урок"],["Frage","вопрос"],["Antwort","ответ"],["Zeit","время"],["Tag","день"],["Nacht","ночь"],["Morgen","утро"],["Abend","вечер"],["Jahr","год"],["Monat","месяц"],["Woche","неделя"],["rot","красный"],["blau","синий"],["grün","зелёный"],["gelb","жёлтый"],["schwarz","чёрный"],["weiß","белый"],["groß","большой"],["klein","маленький"],["gut","хороший"],["schlecht","плохой"],["neu","новый"],["alt","старый"],["laufen","бегать"],["gehen","идти"],["sehen","видеть"],["essen","есть"]];
+function vocabTask(w,t,lang,task){
+  const L=lang==="en"?"английски":"немецки";const langCode=lang==="en"?"en-US":"de-DE";
+  if(task==="fwd")return{prompt:`Как переводится «${w}»?`,answer:t,explain:`${w} — ${t}`};
+  if(task==="bwd")return{prompt:`Как по-${L} «${t}»?`,answer:w,explain:`${t} — ${w}`};
+  if(task==="listen")return{prompt:`Послушай и напиши по-русски`,audio:w,lang:langCode,answer:t,explain:`${w} — ${t}`};
+  return{prompt:`Послушай и напиши слово`,audio:w,lang:langCode,answer:w,explain:`${w} — ${t}`};
+}
+for(const[w,t]of EN_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("english","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"en",task));
+for(const[w,t]of DE_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("german","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"de",task));
+
+/* --- Математика (школьная) --- */
+const addSub=(maxA,maxB,op)=>()=>{let a=rand(1,maxA),b=rand(1,maxB);if(op==="-"){if(a<b)[a,b]=[b,a];}const ans=op==="+"?a+b:a-b;return{prompt:`${a} ${op} ${b} = ?`,answer:String(ans),explain:`${a} ${op} ${b} = ${ans}`};};
+const mulGen=(maxA,maxB)=>()=>{const a=rand(2,maxA),b=rand(2,maxB);return{prompt:`${a} × ${b} = ?`,answer:String(a*b),explain:`${a} × ${b} = ${a*b}`};};
+const divGen=(maxB)=>()=>{const b=rand(2,maxB),ans=rand(2,9),a=b*ans;return{prompt:`${a} ÷ ${b} = ?`,answer:String(ans),explain:`${b} × ${ans} = ${a}`};};
+const sqGen=()=>{const n=rand(1,15);return{prompt:`${n}² = ?`,answer:String(n*n),explain:`${n} × ${n} = ${n*n}`};};
+const cubeGen=()=>{const n=rand(1,10);return{prompt:`${n}³ = ?`,answer:String(n*n*n),explain:`${n}×${n}×${n} = ${n*n*n}`};};
+const sqrtGen=()=>{const n=rand(2,15);return{prompt:`√${n*n} = ?`,answer:String(n),explain:`${n}² = ${n*n}`};};
+const fracAddGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);if(a+b>=d){a=1;b=1;}const num=a+b;const gcd=(x,y)=>y?gcd(y,x%y):x;const g=gcd(num,d);return{prompt:`${a}/${d} + ${b}/${d} = ? (несократимая)`,answer:`${num/g}/${d/g}`,explain:`${a+b}/${d} = ${num/g}/${d/g}`};};
+const fracCompareGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);while(a===b)b=rand(1,d-1);return{prompt:`Что больше: ${a}/${d} или ${b}/${d}? (напиши > или <)`,answer:a>b?">":"<",explain:`${a}/${d} ${a>b?">":"<"} ${b}/${d}`};};
+const decAddGen=()=>{const a=rand(1,99)/10,b=rand(1,99)/10;return{prompt:`${a} + ${b} = ?`,answer:String(Math.round((a+b)*10)/10),explain:`${a} + ${b} = ${Math.round((a+b)*10)/10}`};};
+const pctGen=()=>{const p=[5,10,20,25,50][rand(0,4)],n=rand(10,200);const ans=Math.round(n*p/100);return{prompt:`${p}% от ${n} = ?`,answer:String(ans),explain:`${n} × ${p}/100 = ${ans}`};};
+const eqLinGen=()=>{const a=rand(2,9),x=rand(1,12),b=rand(1,20);return{prompt:`${a}x + ${b} = ${a*x+b}. Найди x.`,answer:String(x),explain:`${a}x = ${a*x+b-b}; x = ${x}`};};
+const eqMulGen=()=>{const a=rand(2,9),x=rand(1,12);return{prompt:`${a}x = ${a*x}. Найди x.`,answer:String(x),explain:`x = ${a*x} / ${a} = ${x}`};};
+const rectAreaGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Площадь прямоугольника ${a}×${b} = ?`,answer:String(a*b),explain:`S = ${a} × ${b} = ${a*b}`};};
+const rectPerGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Периметр прямоугольника ${a}×${b} = ?`,answer:String(2*(a+b)),explain:`P = 2(${a}+${b}) = ${2*(a+b)}`};};
+const triAreaGen=()=>{const a=rand(2,20),h=rand(2,20);const ans=a*h/2;return{prompt:`Площадь треугольника: основание ${a}, высота ${h} = ?`,answer:String(ans),explain:`S = ${a}×${h}/2 = ${ans}`};};
+const pythGen=()=>{const tri=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25]];const[a,b,c]=tri[rand(0,tri.length-1)];return{prompt:`Катеты ${a} и ${b}. Гипотенуза = ?`,answer:String(c),explain:`c = √(${a}²+${b}²) = ${c}`};};
+const arithSeqGen=()=>{const a1=rand(1,10),d=rand(1,5),n=rand(5,15);const an=a1+(n-1)*d;return{prompt:`Арифм. прогрессия: a₁=${a1}, d=${d}. Найди a${n} = ?`,answer:String(an),explain:`a${n} = ${a1} + ${n-1}×${d} = ${an}`};};
+const roundGen=()=>{const n=rand(11,999);const to=[10,100][rand(0,1)];const ans=Math.round(n/to)*to;return{prompt:`Округли ${n} до ${to} = ?`,answer:String(ans),explain:`${n} ≈ ${ans}`};};
+const MATH_SCHOOL=[
+  ["Арифметика","Сложение до 10",addSub(10,10,"+")],
+  ["Арифметика","Сложение до 20",addSub(20,20,"+")],
+  ["Арифметика","Сложение до 50",addSub(50,50,"+")],
+  ["Арифметика","Сложение до 100",addSub(100,100,"+")],
+  ["Арифметика","Вычитание до 10",addSub(10,10,"-")],
+  ["Арифметика","Вычитание до 20",addSub(20,20,"-")],
+  ["Арифметика","Вычитание до 50",addSub(50,50,"-")],
+  ["Арифметика","Вычитание до 100",addSub(100,100,"-")],
+  ["Арифметика","Умножение 2–9",mulGen(9,9)],
+  ["Арифметика","Умножение до 20",mulGen(20,9)],
+  ["Арифметика","Деление 2–9",divGen(9)],
+  ["Арифметика","Квадраты 1–15",sqGen],
+  ["Арифметика","Кубы 1–10",cubeGen],
+  ["Арифметика","Квадратные корни",sqrtGen],
+  ["Арифметика","Округление",roundGen],
+  ["Дроби","Сложение дробей",fracAddGen],
+  ["Дроби","Сравнение дробей",fracCompareGen],
+  ["Десятичные","Сложение",decAddGen],
+  ["Проценты","Процент от числа",pctGen],
+  ["Уравнения","ax + b = c",eqLinGen],
+  ["Уравнения","ax = b",eqMulGen],
+  ["Геометрия","Площадь прямоугольника",rectAreaGen],
+  ["Геометрия","Периметр прямоугольника",rectPerGen],
+  ["Геометрия","Площадь треугольника",triAreaGen],
+  ["Геометрия","Теорема Пифагора",pythGen],
+  ["Прогрессии","Арифметическая прогрессия",arithSeqGen]
+];
+for(const[c,t,g]of MATH_SCHOOL)addTopic("math",c,t,g);
+
+/* --- Высшая математика --- */
+const derivPolyGen=()=>{const n=rand(2,6),a=rand(1,5);return{prompt:`Производная от ${a}x^${n} = ?`,answer:`${a*n}x^${n-1}`,explain:`(${a}x^${n})' = ${a*n}x^${n-1}`};};
+const derivTrigGen=()=>{const f=["sin x","cos x","tan x","e^x","ln x"];const d=["cos x","−sin x","1/cos²x","e^x","1/x"];const i=rand(0,f.length-1);return{prompt:`Производная от ${f[i]} = ?`,answer:d[i],explain:`(${f[i]})' = ${d[i]}`};};
+const integrGen=()=>{const n=rand(1,6);return{prompt:`∫ x^${n} dx = ?`,answer:`x^${n+1}/${n+1} + C`,explain:`∫x^${n}dx = x^${n+1}/${n+1}+C`};};
+const det2Gen=()=>{const a=rand(1,9),b=rand(1,9),c=rand(1,9),d=rand(1,9);return{prompt:`det [[${a},${b}],[${c},${d}]] = ?`,answer:String(a*d-b*c),explain:`${a}·${d} − ${b}·${c} = ${a*d-b*c}`};};
+const vecLenGen=()=>{const a=rand(1,5),b=rand(1,5);return{prompt:`|вектор (${a},${b})| = ?`,answer:String(Math.round(Math.sqrt(a*a+b*b)*100)/100),explain:`√(${a}²+${b}²)`};};
+const combGen=()=>{const n=rand(3,9),k=rand(1,n-1);const C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);};return{prompt:`C(${n}, ${k}) = ?`,answer:String(C(n,k)),explain:`C(${n},${k}) = ${C(n,k)}`};};
+const probGen=()=>{const cases=[["Выпадет 6 на кубике","1/6"],["Выпадет чётное на кубике","1/2"],["Ровно 1 орёл из 2 монет","1/2"],["Ровно 2 орла из 2 монет","1/4"]];const[c,a]=cases[rand(0,cases.length-1)];return{prompt:`Вероятность: ${c} = ?`,answer:a,explain:`Ответ: ${a}`};};
+const limitGen=()=>{const a=rand(1,5),b=rand(1,9);return{prompt:`lim(x→${a}) (x²+${b}) = ?`,answer:String(a*a+b),explain:`Подставляем x=${a}: ${a*a+b}`};};
+const complexGen=()=>{const a=rand(1,6),b=rand(1,6);return{prompt:`|${a}+${b}i| = ?`,answer:String(Math.round(Math.sqrt(a*a+b*b)*100)/100),explain:`√(${a}²+${b}²)`};};
+const seriesGeoGen=()=>{const a=rand(1,5),q=[2,3][rand(0,1)],n=rand(2,5);const s=a*(Math.pow(q,n)-1)/(q-1);return{prompt:`Сумма геом. прогрессии: a=${a}, q=${q}, n=${n} = ?`,answer:String(s),explain:`S = ${a}(${q}^${n}−1)/(${q}−1) = ${s}`};};
+const MATH_INST=[
+  ["Производные","Многочлен",derivPolyGen],
+  ["Производные","Табличные",derivTrigGen],
+  ["Интегралы","Степень",integrGen],
+  ["Матрицы","Определитель 2×2",det2Gen],
+  ["Векторы","Длина",vecLenGen],
+  ["Комбинаторика","Сочетания",combGen],
+  ["Вероятность","Классика",probGen],
+  ["Пределы","Полином",limitGen],
+  ["Комплексные","Модуль",complexGen],
+  ["Ряды","Геометрическая сумма",seriesGeoGen]
+];
+for(const[c,t,g]of MATH_INST)addTopic("math_inst",c,t,g);
+
+/* --- Институт: Q/A банки --- */
+const QA={
+  physics:[
+    ["Формула второго закона Ньютона","F=ma"],
+    ["Единица силы в СИ","ньютон"],
+    ["Формула кинетической энергии","E=mv²/2"],
+    ["Формула потенциальной энергии","E=mgh"],
+    ["Формула импульса","p=mv"],
+    ["Формула давления","p=F/S"],
+    ["Формула плотности","ρ=m/V"],
+    ["Формула работы","A=Fs"],
+    ["Формула мощности","N=A/t"],
+    ["Закон Ома","I=U/R"],
+    ["Формула мощности тока","P=UI"],
+    ["Количество теплоты при нагреве","Q=cmΔT"],
+    ["Скорость волны","v=λf"],
+    ["Период колебаний","T=1/f"],
+    ["Формула линзы (тонкая)","1/F=1/d+1/f"],
+    ["Закон всемирного тяготения","F=Gm₁m₂/r²"],
+    ["Формула центростремительного ускорения","a=v²/r"],
+    ["Ускорение свободного падения (≈)","9.8 м/с²"],
+    ["Единица энергии в СИ","джоуль"],
+    ["Единица мощности в СИ","ватт"]
+  ],
+  chemistry:[
+    ["Формула количества вещества","n=m/M"],
+    ["Число Авогадро","6.02×10²³"],
+    ["Молярный объём газа при н.у.","22.4 л/моль"],
+    ["Формула концентрации","C=n/V"],
+    ["Формула массовой доли","w=m(в-ва)/m(р-ра)"],
+    ["pH нейтральной среды","7"],
+    ["Формула воды","H₂O"],
+    ["Формула поваренной соли","NaCl"],
+    ["Формула углекислого газа","CO₂"],
+    ["Формула серной кислоты","H₂SO₄"],
+    ["Формула аммиака","NH₃"],
+    ["Формула метана","CH₄"],
+    ["Валентность кислорода (обычно)","2"],
+    ["Валентность водорода","1"],
+    ["Атомный номер углерода","6"],
+    ["Атомный номер кислорода","8"],
+    ["Атомный номер железа","26"],
+    ["Символ натрия","Na"],
+    ["Символ калия","K"],
+    ["Символ кальция","Ca"]
+  ],
+  biology:[
+    ["Основная единица жизни","клетка"],
+    ["Молекула наследственности","ДНК"],
+    ["Органоид — «энергостанция» клетки","митохондрия"],
+    ["Процесс синтеза органики на свету","фотосинтез"],
+    ["Газ, поглощаемый при фотосинтезе","CO₂"],
+    ["Газ, выделяемый при фотосинтезе","O₂"],
+    ["Число хромосом у человека","46"],
+    ["Основной пигмент крови","гемоглобин"],
+    ["Орган, качающий кровь","сердце"],
+    ["Орган дыхания у человека","лёгкие"],
+    ["Орган фильтрации крови","почки"],
+    ["Клетки для иммунитета","лейкоциты"],
+    ["Клетки для переноса кислорода","эритроциты"],
+    ["Наука о наследственности","генетика"],
+    ["Основной источник энергии клетки","АТФ"],
+    ["Органоид синтеза белка","рибосома"],
+    ["Органоид с ДНК (кроме ядра)","митохондрия"],
+    ["Тип деления половых клеток","мейоз"],
+    ["Тип деления соматических клеток","митоз"],
+    ["Группа крови «универсальный донор»","I (0)"]
+  ],
+  history:[
+    ["Год начала Второй мировой войны","1939"],
+    ["Год окончания Второй мировой войны","1945"],
+    ["Год Великой Октябрьской революции","1917"],
+    ["Год падения Берлинской стены","1989"],
+    ["Год открытия Америки Колумбом","1492"],
+    ["Год начала Первой мировой войны","1914"],
+    ["Год окончания Первой мировой войны","1918"],
+    ["Год распада СССР","1991"],
+    ["Год основания Санкт-Петербурга","1703"],
+    ["Год Полтавской битвы","1709"],
+    ["Год Бородинского сражения","1812"],
+    ["Год отмены крепостного права в России","1861"],
+    ["Год Куликовской битвы","1380"],
+    ["Год взятия Константинополя турками","1453"],
+    ["Год Французской революции","1789"],
+    ["Год Великой депрессии (начало)","1929"],
+    ["Год первого полёта человека в космос","1961"],
+    ["Год высадки на Луну","1969"],
+    ["Год изобретения печатного станка Гутенбергом","1440"],
+    ["Год подписания Декларации независимости США","1776"]
+  ],
+  philosophy:[
+    ["Автор «Государства»","Платон"],
+    ["Автор «Никомаховой этики»","Аристотель"],
+    ["Автор «Критики чистого разума»","Кант"],
+    ["Автор «Так говорил Заратустра»","Ницше"],
+    ["Автор «Левиафана»","Гоббс"],
+    ["Автор «Об общественном договоре»","Руссо"],
+    ["Автор «Бытие и время»","Хайдеггер"],
+    ["Автор «Капитала»","Маркс"],
+    ["Автор «Республики» (диалог)","Платон"],
+    ["Понятие «бытие» изучает","онтология"],
+    ["Наука о познании","гносеология"],
+    ["Наука о морали","этика"],
+    ["Наука о красоте","эстетика"],
+    ["Автор «Я мыслю, следовательно, существую»","Декарт"],
+    ["Автор «Опыт о человеческом разумении»","Локк"]
+  ],
+  economics:[
+    ["Закон спроса: при росте цены спрос","падает"],
+    ["Закон предложения: при росте цены предложение","растёт"],
+    ["Формула прибыли","π=TR−TC"],
+    ["Формула выручки","TR=P×Q"],
+    ["ВВП расшифровывается","валовый внутренний продукт"],
+    ["Инфляция — это","рост общего уровня цен"],
+    ["Формула эластичности спроса по цене","(ΔQ/Q)/(ΔP/P)"],
+    ["Центральный банк отвечает за","денежно-кредитную политику"],
+    ["Основной налог на доходы физлиц в РФ","НДФЛ"],
+    ["Ставка НДФЛ в РФ (базовая)","13%"],
+    ["Формула средних издержек","AC=TC/Q"],
+    ["Формула предельных издержек","MC=ΔTC/ΔQ"],
+    ["Рыночная структура с одним продавцом","монополия"],
+    ["Рыночная структура со многими продавцами","конкуренция"],
+    ["Функция денег «мера стоимости» — это","измерение ценности"]
+  ],
+  programming:[
+    ["Сложность бинарного поиска","O(log n)"],
+    ["Сложность пузырьковой сортировки","O(n²)"],
+    ["Сложность быстрой сортировки (средняя)","O(n log n)"],
+    ["Структура данных LIFO","стек"],
+    ["Структура данных FIFO","очередь"],
+    ["Структура данных «ключ-значение»","хеш-таблица"],
+    ["Что делает return","возвращает значение из функции"],
+    ["Цикл с условием входа","while"],
+    ["Цикл с известным числом итераций","for"],
+    ["Рекурсия — это","вызов функцией самой себя"],
+    ["Тип данных для целых чисел в JS","number"],
+    ["Тип данных для строк в JS","string"],
+    ["Оператор строгого равенства в JS","==="],
+    ["Что выведет: console.log(2+2)","4"],
+    ["Что выведет: typeof []","object"],
+    ["HTTP-метод для получения данных","GET"],
+    ["HTTP-метод для отправки данных","POST"],
+    ["Код состояния «OK»","200"],
+    ["Код состояния «Not Found»","404"],
+    ["Код состояния «Internal Server Error»","500"]
+  ],
+  english_grammar:[
+    ["Present Simple: he ___ (go) to school","goes"],
+    ["Past Simple: I ___ (see) him yesterday","saw"],
+    ["Future Simple: I ___ (call) you","will call"],
+    ["Present Continuous: She ___ (read) now","is reading"],
+    ["Present Perfect: They ___ (finish) the task","have finished"],
+    ["Past Perfect: He ___ (leave) before I came","had left"],
+    ["Conditional I: If it rains, I ___ stay home","will"],
+    ["Conditional II: If I were you, I ___ go","would"],
+    ["Passive: The book ___ (write) in 1990","was written"],
+    ["Article: ___ sun rises in the east","The"],
+    ["Article: I have ___ cat","a"],
+    ["Article: She is ___ doctor","a"],
+    ["Plural of child","children"],
+    ["Plural of mouse","mice"],
+    ["Comparative of good","better"],
+    ["Superlative of bad","worst"],
+    ["Preposition: depend ___","on"],
+    ["Preposition: interested ___","in"],
+    ["Preposition: good ___ math","at"],
+    ["Modal: You ___ smoke here (запрет)","mustn't"],
+    ["Modal: She ___ swim very well (умеет)","can"],
+    ["Question: ___ you like tea?","Do"],
+    ["Question: Where ___ he live?","does"],
+    ["Tag: You are tired, ___?","aren't you"],
+    ["Tag: She doesn't know, ___?","does she"]
+  ],
+  german_grammar:[
+    ["Артикль: ___ Mann (муж.)","der"],
+    ["Артикль: ___ Frau (жен.)","die"],
+    ["Артикль: ___ Kind (ср.)","das"],
+    ["Винительный падеж: ich sehe ___ Mann","den"],
+    ["Дательный падеж: ich gebe ___ Frau das Buch","der"],
+    ["Родительный падеж: das Buch ___ Mannes","des"],
+    ["Множественное число: das Kind → ___","die Kinder"],
+    ["Множественное число: der Tisch → ___","die Tische"],
+    ["Спряжение: ich ___ (gehen)","gehe"],
+    ["Спряжение: du ___ (gehen)","gehst"],
+    ["Спряжение: er ___ (gehen)","geht"],
+    ["Спряжение: wir ___ (gehen)","gehen"],
+    ["Perfekt: ich ___ gegangen","bin"],
+    ["Perfekt: ich ___ gemacht","habe"],
+    ["Präteritum: ich ___ (sein)","war"],
+    ["Präteritum: ich ___ (haben)","hatte"],
+    ["Модальный: ich ___ (können) schwimmen","kann"],
+    ["Модальный: du ___ (müssen) gehen","musst"],
+    ["Отрицание: ich habe ___ Zeit","keine"],
+    ["Предлог: ich fahre ___ Berlin","nach"],
+    ["Предлог: ich wohne ___ Berlin","in"],
+    ["Предлог: ich komme ___ Russland","aus"],
+    ["Порядок слов: Gestern ___ ich ins Kino","ging"],
+    ["Придаточное: ..., weil ich müde ___","bin"],
+    ["Вопрос: ___ heißt du?","Wie"]
+  ],
+  russian:[
+    ["Найди подлежащее: «Мама мыла раму»","мама"],
+    ["Найди сказуемое: «Кот пьёт молоко»","пьёт"],
+    ["Найди подлежащее: «Дети играют во дворе»","дети"],
+    ["Найди сказуемое: «Я читаю книгу»","читаю"],
+    ["Найди дополнение: «Мама мыла раму»","раму"],
+    ["Найди обстоятельство: «Дети играют во дворе»","во дворе"],
+    ["Вставь букву: ж_знь","и"],
+    ["Вставь букву: ч_до","у"],
+    ["Вставь букву: щ_ка","у"],
+    ["Вставь букву: ч_ща","а"],
+    ["Вставь букву: ш_на","и"],
+    ["Вставь букву: ж_раф","и"],
+    ["Как пишется: (жи/шы)","жи"],
+    ["Как пишется: (ча/чя)","ча"],
+    ["Как пишется: (щу/щю)","щу"],
+    ["Корень в слове «лесник»","лес"],
+    ["Приставка в слове «пришёл»","при"],
+    ["Суффикс в слове «домик»","ик"],
+    ["Окончание в слове «книга»","а"],
+    ["Сколько звуков в слове «ёж»","3"],
+    ["Сколько букв в слове «ёж»","2"],
+    ["Сколько слогов в слове «молоко»","3"],
+    ["Ударение в слове «звонит» на","и"],
+    ["Ударение в слове «торты» на","о"],
+    ["Ударение в слове «красивее» на","и"]
+  ]
+};
+for(const[subj,items]of Object.entries(QA)){
+  for(const[q,a]of items)addTopic(subj,"Теория",q,()=>({prompt:q,answer:a,explain:`Ответ: ${a}`}));
+}
+
+/* ===================== ДВИЖОК ===================== */
+async function runStep(step,ctx){
+  const t0=Date.now();
+  const result=await step.input();
+  const elapsed=Date.now()-t0;
+  const checked=step.check(result.answer);
+  const correct=checked.correct;
+  recordAnswer(ctx.topicId,correct);
+  if(correct)react("correct",{fast:elapsed<1200});
+  else{react("wrong");if(checked.explain)react("hint",{text:checked.explain});}
+  const d=getDifficulty(ctx.topicId);
+  if(!correct&&ctx.consecutiveWrong+1>=2){setDifficulty(ctx.topicId,d-1);ctx.consecutiveWrong=0;ctx.consecutiveCorrect=0;}
+  else if(correct&&ctx.consecutiveCorrect+1>=3){setDifficulty(ctx.topicId,d+1);ctx.consecutiveCorrect=0;ctx.consecutiveWrong=0;}
+  else{ctx.consecutiveWrong=correct?0:ctx.consecutiveWrong+1;ctx.consecutiveCorrect=correct?ctx.consecutiveCorrect+1:0;}
   return correct;
 }
-function makeCtx(topicId) {
-  return { topicId, consecutiveWrong:0, consecutiveCorrect:0 };
-}
+const makeCtx=topicId=>({topicId,consecutiveWrong:0,consecutiveCorrect:0});
 
-/* ============================================================
-   4. SUBJECTS
-   ============================================================ */
-const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+/* ===================== UI ===================== */
+const catSel=document.getElementById("catSel");
+const topicSel=document.getElementById("topicSel");
+const questionEl=document.getElementById("question");
+const controls=document.getElementById("controls");
+const metaEl=document.getElementById("meta");
+const progressEl=document.getElementById("progress");
+const weakEl=document.getElementById("weak");
+const totalInfo=document.getElementById("totalInfo");
+const bubbleEl=document.getElementById("bubble");
 
-/* ---------- МАТЕМАТИКА ---------- */
-function mathProblem(level) {
-  if (level <= 1) {
-    const a = rand(1,10), b = rand(1,10);
-    const op = Math.random() < 0.5 ? "+" : "-";
-    const x = op === "-" ? Math.max(a,b) : a;
-    const y = op === "-" ? Math.min(a,b) : b;
-    const ans = op === "+" ? x+y : x-y;
-    return { question:`${x} ${op} ${y} = ?`, answer:String(ans),
-             steps:[`Берём ${x}, ${op==="+"?"прибавляем":"вычитаем"} ${y}`, `Получаем ${ans}`] };
-  }
-  if (level === 2) {
-    const a = rand(10,50), b = rand(10,50);
-    const op = Math.random() < 0.5 ? "+" : "-";
-    const x = op === "-" ? Math.max(a,b) : a;
-    const y = op === "-" ? Math.min(a,b) : b;
-    const ans = op === "+" ? x+y : x-y;
-    return { question:`${x} ${op} ${y} = ?`, answer:String(ans),
-             steps:[`Разбиваем ${y} на десятки и единицы`,
-                    `${op==="+"?"Прибавляем":"Вычитаем"} десятки, потом единицы`,
-                    `Ответ: ${ans}`] };
-  }
-  if (level === 3) {
-    const a = rand(2,9), b = rand(2,9);
-    return { question:`${a} × ${b} = ?`, answer:String(a*b),
-             steps:[`Таблица умножения`, `${a} × ${b} = ${a*b}`] };
-  }
-  if (level === 4) {
-    const b = rand(2,9), ans = rand(2,9), a = b*ans;
-    return { question:`${a} ÷ ${b} = ?`, answer:String(ans),
-             steps:[`Ищем число, которое × ${b} даёт ${a}`, `${b} × ${ans} = ${a}`] };
-  }
-  const a = rand(2,9), b = rand(2,9), c = rand(1,20);
-  return { question:`${a} × ${b} + ${c} = ?`, answer:String(a*b+c),
-           steps:[`Умножение: ${a} × ${b} = ${a*b}`, `Сложение: ${a*b} + ${c} = ${a*b+c}`] };
-}
-function mathStep(problem) {
-  return {
-    prompt: problem.question,
-    input() {
-      return new Promise(resolve => {
-        const el = document.getElementById("answer");
-        const btn = document.getElementById("submit");
-        btn.onclick = () => resolve({ answer: el.value.trim() });
-      });
-    },
-    check(answer) {
-      const ok = answer === problem.answer;
-      return { correct: ok,
-               explain: ok ? null : `Правильный ответ: ${problem.answer}. ${problem.steps.join(" ")}` };
-    }
-  };
-}
+document.getElementById("totalInfo").textContent="Всего тем в каталоге: "+CATALOG.length.toLocaleString("ru");
 
-/* ---------- РУССКИЙ ---------- */
-const RU_SENTENCES = [
-  { text:"Мама мыла раму", roles:["подлежащее","сказуемое","дополнение"] },
-  { text:"Кот пьёт молоко", roles:["подлежащее","сказуемое","дополнение"] },
-  { text:"Дети играют во дворе", roles:["подлежащее","сказуемое","обстоятельство"] },
-  { text:"Я читаю книгу", roles:["подлежащее","сказуемое","дополнение"] }
-];
-function highlightSpelling(text) {
-  return text
-    .replace(/(жи|ши)/gi, '<span class="rule">$1</span>')
-    .replace(/(ча|ща)/gi, '<span class="rule">$1</span>')
-    .replace(/(чу|щу)/gi, '<span class="rule">$1</span>');
-}
-function russianParseStep(s) {
-  return {
-    prompt: `Разбери предложение: «${s.text}»`,
-    input() {
-      return new Promise(resolve => {
-        const words = s.text.split(" ");
-        const chosen = new Array(words.length).fill(null);
-        const roles = ["подлежащее","сказуемое","дополнение","обстоятельство","определение"];
-        const ctrl = document.getElementById("controls");
-        ctrl.innerHTML = "";
-        const wordRow = document.createElement("div");
-        words.forEach((w, i) => {
-          const el = document.createElement("span");
-          el.className = "word";
-          el.textContent = w;
-          el.onclick = () => {
-            const r = prompt(`Роль для «${w}»:\n1) ${roles[0]}\n2) ${roles[1]}\n3) ${roles[2]}\n4) ${roles[3]}\n5) ${roles[4]}`);
-            const idx = parseInt(r);
-            if (idx >= 1 && idx <= 5) {
-              chosen[i] = roles[idx-1];
-              el.textContent = `${w} (${chosen[i]})`;
-              el.classList.add("selected");
-            }
-          };
-          wordRow.appendChild(el);
-        });
-        ctrl.appendChild(wordRow);
-        const btn = document.createElement("button");
-        btn.className = "primary"; btn.textContent = "Проверить";
-        btn.onclick = () => resolve({ answer: chosen });
-        ctrl.appendChild(btn);
-      });
-    },
-    check(answer) {
-      const ok = JSON.stringify(answer) === JSON.stringify(s.roles);
-      return { correct: ok,
-               explain: ok ? null : `Разбор: ${s.roles.join(", ")}` };
-    }
-  };
-}
+let currentSubject=null;
+let currentTopic=null;
+let currentCtx=null;
 
-/* Диктант: кот диктует, ученик пишет */
-const RU_DICTATIONS = [
-  "жи ши пиши с буквой и",
-  "ча ща пиши с буквой а",
-  "чу щу пиши с буквой у"
-];
-function russianDictationStep(text) {
-  return {
-    prompt: `Напиши под диктовку (нажми «Озвучить»):`,
-    input() {
-      return new Promise(resolve => {
-        const ctrl = document.getElementById("controls");
-        ctrl.innerHTML = "";
-        const btn = document.createElement("button");
-        btn.className = "secondary"; btn.textContent = "🔊 Озвучить";
-        btn.onclick = () => say(text);
-        ctrl.appendChild(btn);
-        const inp = document.createElement("input");
-        inp.id = "answer"; inp.placeholder = "Твой текст";
-        ctrl.appendChild(inp);
-        const ok = document.createElement("button");
-        ok.className = "primary"; ok.textContent = "Проверить";
-        ok.onclick = () => resolve({ answer: inp.value.trim().toLowerCase() });
-        ctrl.appendChild(ok);
-      });
-    },
-    check(answer) {
-      const ok = answer === text.toLowerCase();
-      return { correct: ok, explain: ok ? null : `Правильно: ${text}` };
-    }
-  };
-}
-
-/* ---------- АНГЛИЙСКИЙ / НЕМЕЦКИЙ (SRS + произношение) ---------- */
-const EN_CARDS = [
-  { id:"en:cat", front:"cat", back:"кошка" },
-  { id:"en:dog", front:"dog", back:"собака" },
-  { id:"en:book", front:"book", back:"книга" },
-  { id:"en:apple", front:"apple", back:"яблоко" },
-  { id:"en:house", front:"house", back:"дом" }
-];
-const DE_CARDS = [
-  { id:"de:Katze", front:"Katze", back:"кошка" },
-  { id:"de:Hund", front:"Hund", back:"собака" },
-  { id:"de:Buch", front:"Buch", back:"книга" },
-  { id:"de:Apfel", front:"Apfel", back:"яблоко" },
-  { id:"de:Haus", front:"Haus", back:"дом" }
-];
-
-function cardStep(card) {
-  return {
-    prompt: `Как переводится «${card.front}»?`,
-    input() {
-      return new Promise(resolve => {
-        const el = document.getElementById("answer");
-        const btn = document.getElementById("submit");
-        btn.onclick = () => resolve({ answer: el.value.trim().toLowerCase() });
-      });
-    },
-    check(answer) {
-      const ok = answer === card.back.toLowerCase();
-      srsSchedule(card.id, ok ? 5 : 1);
-      return { correct: ok, explain: ok ? null : `Правильно: ${card.back}` };
-    }
-  };
-}
-
-function recordPronunciation(expected, lang) {
-  return new Promise(resolve => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return resolve({ correct:false, explain:"Распознавание недоступно" });
-    const r = new SR();
-    r.lang = lang;
-    r.onresult = e => {
-      const said = e.results[0][0].transcript.toLowerCase().trim();
-      const ok = said === expected.toLowerCase();
-      resolve({ correct: ok, explain: ok ? null : `Ты сказал: ${said}. Нужно: ${expected}` });
-    };
-    r.onerror = () => resolve({ correct:false, explain:"Не удалось распознать" });
-    r.start();
-  });
-}
-
-/* ============================================================
-   5. UI — меню и запуск предметов
-   ============================================================ */
-const menu = document.getElementById("menu");
-const questionEl = document.getElementById("question");
-const controls = document.getElementById("controls");
-const progressEl = document.getElementById("progress");
-const weakEl = document.getElementById("weak");
-
-let currentSubject = null;
-let currentCtx = null;
-
-menu.querySelectorAll("button").forEach(b => {
-  b.onclick = () => {
-    menu.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+document.querySelectorAll("[data-subj]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("[data-subj]").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
-    currentSubject = b.dataset.subject;
-    startSubject(currentSubject);
+    currentSubject=b.dataset.subj;
+    fillCategories();
   };
 });
 
-function clearControls() { controls.innerHTML = ""; }
-
-function setStandardInput() {
-  clearControls();
-  const inp = document.createElement("input");
-  inp.id = "answer"; inp.placeholder = "Твой ответ";
-  controls.appendChild(inp);
-  const btn = document.createElement("button");
-  btn.id = "submit"; btn.className = "primary"; btn.textContent = "Ответить";
-  controls.appendChild(btn);
-  return { inp, btn };
+function fillCategories(){
+  const cats=[...new Set(CATALOG.filter(t=>t.subject===currentSubject).map(t=>t.category))];
+  catSel.innerHTML="";
+  cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;catSel.appendChild(o);});
+  fillTopics();
 }
+catSel.onchange=fillTopics;
 
-function startSubject(subject) {
-  if (subject === "math") startMath();
-  else if (subject === "russian") startRussian();
-  else if (subject === "english") startLanguage("english", EN_CARDS, "en-US");
-  else if (subject === "german") startLanguage("german", DE_CARDS, "de-DE");
-}
-
-function startMath() {
-  react("start");
-  currentCtx = makeCtx("math");
-  const level = getDifficulty("math");
-  const problem = mathProblem(level);
-  questionEl.textContent = problem.question;
-  setStandardInput();
-  const step = mathStep(problem);
-  runStep(step, currentCtx).then(() => {
-    updateProgress("math");
-  });
-}
-
-function startRussian() {
-  react("start");
-  currentCtx = makeCtx("russian");
-  // выбираем случайно: разбор / орфограмма / диктант
-  const r = Math.random();
-  if (r < 0.4) {
-    const s = RU_SENTENCES[rand(0, RU_SENTENCES.length-1)];
-    questionEl.textContent = `Разбор: «${s.text}»`;
-    const step = russianParseStep(s);
-    runStep(step, currentCtx).then(() => updateProgress("russian"));
-  } else if (r < 0.7) {
-    const word = ["жи","ши","ча","ща","чу","щу"][rand(0,5)];
-    questionEl.innerHTML = `Найди орфограмму: <span class="rule">${word}</span>`;
-    setStandardInput();
-    const step = {
-      prompt: questionEl.textContent,
-      input() {
-        return new Promise(resolve => {
-          const el = document.getElementById("answer");
-          const btn = document.getElementById("submit");
-          btn.onclick = () => resolve({ answer: el.value.trim().toLowerCase() });
-        });
-      },
-      check(answer) {
-        const ok = answer === word.toLowerCase();
-        return { correct: ok, explain: ok ? null : `Правильно: ${word}` };
-      }
-    };
-    runStep(step, currentCtx).then(() => updateProgress("russian"));
-  } else {
-    const text = RU_DICTATIONS[rand(0, RU_DICTATIONS.length-1)];
-    questionEl.textContent = "Диктант";
-    const step = russianDictationStep(text);
-    runStep(step, currentCtx).then(() => updateProgress("russian"));
+function fillTopics(){
+  const list=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
+  topicSel.innerHTML="";
+  const cap=list.length>400?list.slice(0,400):list;
+  cap.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.title;topicSel.appendChild(o);});
+  if(list.length>400){
+    const o=document.createElement("option");o.value="__random__";o.textContent=`🎲 Случайная из ${list.length}`;topicSel.appendChild(o);
   }
 }
 
-function startLanguage(subject, cards, lang) {
+document.getElementById("randomBtn").onclick=()=>{
+  if(!currentSubject){react("start");return;}
+  const pool=CATALOG.filter(t=>t.subject===currentSubject);
+  const t=pool[rand(0,pool.length-1)];
+  startTopic(t);
+};
+
+document.getElementById("startBtn").onclick=()=>{
+  if(!currentSubject){react("start");return;}
+  const id=topicSel.value;
+  if(id==="__random__"){
+    const pool=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
+    startTopic(pool[rand(0,pool.length-1)]);
+    return;
+  }
+  const t=CATALOG.find(x=>x.id===id);
+  if(t)startTopic(t);
+};
+
+function clearControls(){controls.innerHTML="";}
+
+function startTopic(topic){
+  currentTopic=topic;
+  currentCtx=makeCtx(topic.id);
   react("start");
-  currentCtx = makeCtx(subject);
-  // выбираем карточку, которую пора повторить, иначе случайную
-  let card = cards.find(c => srsDue(c.id)) || cards[rand(0, cards.length-1)];
-  questionEl.textContent = `Как переводится «${card.front}»?`;
-  setStandardInput();
+  metaEl.textContent=`${topic.subject} • ${topic.category} • ${topic.title}`;
+  const problem=topic.gen();
 
-  // добавляем кнопку произношения
-  const pronBtn = document.createElement("button");
-  pronBtn.className = "secondary";
-  pronBtn.textContent = "🎤 Произнести";
-  pronBtn.onclick = async () => {
-    const res = await recordPronunciation(card.front, lang);
-    if (res.correct) { react("correct"); }
-    else { react("wrong"); if (res.explain) react("hint", { text: res.explain }); }
+  questionEl.textContent=problem.prompt;
+
+  clearControls();
+
+  if(problem.audio){
+    const btn=document.createElement("button");
+    btn.className="sec";btn.textContent="🔊 Озвучить";
+    btn.onclick=()=>say(problem.audio,problem.lang);
+    controls.appendChild(btn);
+    setTimeout(()=>say(problem.audio,problem.lang),600);
+  }
+
+  const inp=document.createElement("input");
+  inp.id="answer";inp.placeholder="Твой ответ";
+  controls.appendChild(inp);
+
+  const btn=document.createElement("button");
+  btn.id="submit";btn.textContent="Ответить";
+  controls.appendChild(btn);
+
+  const step={
+    prompt:problem.prompt,
+    input(){return new Promise(resolve=>{btn.onclick=()=>resolve({answer:inp.value});});},
+    check(answer){
+      let ok;
+      const a=norm(answer),b=norm(problem.answer);
+      if(problem.lang||topic.subject==="english"||topic.subject==="german"){
+        ok=normWord(answer)===normWord(problem.answer);
+      }else{
+        ok=a===b;
+      }
+      return{correct:ok,explain:ok?null:(problem.explain||`Правильно: ${problem.answer}`)};
+    }
   };
-  controls.appendChild(pronBtn);
 
-  const step = cardStep(card);
-  runStep(step, currentCtx).then(() => updateProgress(subject));
+  runStep(step,currentCtx).then(()=>{
+    updateProgress(topic.subject);
+  });
 }
 
-function updateProgress(topicId) {
-  const s = getStats(topicId);
-  const pct = s.total ? Math.round(s.correct / s.total * 100) : 0;
-  progressEl.textContent =
-    `Правильно: ${s.correct}/${s.total} (${pct}%) • уровень: ${getDifficulty(topicId)}`;
-  const weak = getWeakTopics();
-  weakEl.textContent = weak.length ? "Слабые темы: " + weak.join(", ") : "";
+function updateProgress(subject){
+  const s=getStats(currentTopic.id);
+  const pct=s.total?Math.round(s.correct/s.total*100):0;
+  progressEl.textContent=`Правильно: ${s.correct}/${s.total} (${pct}%)`;
+  const weak=getWeakTopics();
+  weakEl.textContent=weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
 }
 
-/* ============================================================
-   6. Старт
-   ============================================================ */
-if ("speechSynthesis" in window) {
-  speechSynthesis.onvoiceschanged = () => {};
-  speechSynthesis.getVoices();
-}
-setBubble("Привет! Выбери предмет — и начнём.");
+/* ===================== СТАРТ ===================== */
+setBubble("Привет! Выбери предмет, затем категорию и тему — или нажми «Случайная тема».");
+if("speechSynthesis"in window){speechSynthesis.getVoices();}
 </script>
 </body>
 </html>
