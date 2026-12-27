@@ -3,71 +3,82 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Учебник с котом — уроки</title>
+<title>Учебник с котом</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-  :root { --bg:#f6f8ff; --card:#fff; --accent:#7c3aed; --ok:#2f9e44; --err:#e03131; }
-  * { box-sizing:border-box; transition-timing-function:cubic-bezier(.4,0,.2,1); }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-         background:var(--bg); color:#1c2333; padding:14px; max-width:760px; margin:0 auto; }
-  h1 { font-size:18px; text-align:center; margin:6px 0; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-  .row > * { flex:1; min-width:120px; }
-  .subjects { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; }
-  .subjects button { padding:9px 12px; border:none; border-radius:10px; background:#e7ecff;
-                     color:#1c2333; font-size:13px; cursor:pointer;
-                     transition:transform .15s, background .2s; }
-  .subjects button:active { transform:scale(.95); }
-  .subjects button.active { background:var(--accent); color:#fff; }
-  select, input { padding:10px; border-radius:10px; border:1px solid #d1d5db;
-                  font-size:14px; width:100%; }
-  button.primary { padding:11px 14px; border:none; border-radius:10px; background:var(--accent);
-                   color:#fff; font-size:14px; cursor:pointer;
-                   transition:transform .15s, background .2s; }
-  button.primary:active { transform:scale(.96); }
-  button.primary:disabled { opacity:.5; }
-  button.sec { background:#eef1ff; color:#1c2333; }
-  .dots { display:flex; gap:6px; justify-content:center; margin:10px 0; min-height:14px; }
-  .dot { width:10px; height:10px; border-radius:50%; background:#d9dee8;
-         transition:all .35s; }
-  .dot.active { background:var(--accent); transform:scale(1.5); box-shadow:0 0 0 4px rgba(124,58,237,.18); }
-  .dot.correct { background:var(--ok); transform:scale(1.15); }
-  .dot.wrong { background:var(--err); transform:scale(1.15); }
-  .cat { font-size:64px; text-align:center; transition:transform .3s;
-         animation:idle 2s infinite alternate; }
-  @keyframes idle { from { transform:rotate(-1.5deg); } to { transform:rotate(1.5deg); } }
-  .cat.talking { animation:bounce .4s infinite alternate; }
-  @keyframes bounce { from { transform:scale(1) rotate(-3deg); }
-                      to { transform:scale(1.1) rotate(3deg); } }
-  .bubble { background:var(--card); border-radius:14px; padding:10px 14px;
-            box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:10px;
-            min-height:40px; font-size:15px; transition:all .3s; }
-  .card { background:var(--card); border-radius:14px; padding:14px;
-          box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:10px;
-          transition:opacity .3s, transform .3s, background .3s; }
-  .card.fade { opacity:.2; transform:translateY(8px); }
-  .card.flash-ok { background:#d3f9d8; }
-  .card.flash-err { background:#ffe3e3; }
-  .card.hidden { display:none; }
-  .meta { font-size:12px; color:#6b7280; text-align:center; margin-bottom:6px; }
-  .q { font-size:20px; text-align:center; margin:10px 0; min-height:28px;
-       transition:opacity .3s; }
-  .feedback { padding:8px 12px; border-radius:8px; margin-top:8px; font-size:14px; }
-  .feedback.err { background:#fff5f5; color:var(--err); }
-  .progress { font-size:12px; color:#666; text-align:center; margin-top:6px; }
-  #summary { text-align:center; padding:24px 14px; }
-  #summary:not(.hidden) { animation:sumIn .5s ease; }
-  @keyframes sumIn { from { opacity:0; transform:translateY(20px) scale(.95); }
-                     to { opacity:1; transform:translateY(0) scale(1); } }
-  .sum-emoji { font-size:64px; margin-bottom:8px; animation:pop .6s ease; }
-  @keyframes pop { 0% { transform:scale(0); } 60% { transform:scale(1.2); } 100% { transform:scale(1); } }
-  .sum-title { font-size:22px; font-weight:600; margin-bottom:8px; }
-  .sum-stat { font-size:16px; color:#666; margin-bottom:12px; }
-  .sum-bar { height:12px; background:#e5e7eb; border-radius:6px; overflow:hidden; margin:12px 0; }
-  .sum-bar-fill { height:100%; width:0; background:linear-gradient(90deg,var(--accent),#a78bfa);
-                  border-radius:6px; transition:width 1.2s ease; }
+  :root{--bg:#f6f8ff;--card:#fff;--accent:#7c3aed;--ok:#2f9e44;--err:#e03131;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       background:var(--bg);color:#1c2333;padding:14px;max-width:760px;margin:0 auto;}
+  h1{font-size:18px;text-align:center;margin:6px 0;}
+  .cat{font-size:64px;text-align:center;transition:transform .2s;}
+  .cat.talking{animation:b .5s infinite alternate;}
+  @keyframes b{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .bubble{background:var(--card);border-radius:14px;padding:10px 14px;
+          box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;min-height:40px;font-size:15px;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .row>*{flex:1;min-width:120px;}
+  select,input{padding:10px;border-radius:10px;border:1px solid #d1d5db;font-size:14px;width:100%;}
+  button{padding:10px 14px;border:none;border-radius:10px;background:var(--accent);
+         color:#fff;font-size:14px;cursor:pointer;}
+  button.sec{background:#eef1ff;color:#1c2333;}
+  button:disabled{opacity:.5;}
+  .card{background:var(--card);border-radius:14px;padding:14px;
+        box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;}
+  .q{font-size:20px;text-align:center;margin:10px 0;min-height:28px;}
+  .meta{font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px;}
+  .rule{background:#ffe066;border-radius:4px;padding:0 2px;}
+  .progress{font-size:12px;color:#666;text-align:center;margin-top:6px;}
+  .hidden{display:none!important;}
+  .userbar{display:flex;justify-content:space-between;align-items:center;
+           background:var(--card);border-radius:10px;padding:8px 12px;
+           margin-bottom:10px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .userbar b{color:var(--accent);}
+  .subjects{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;}
+  .subjects button{padding:9px 12px;border:none;border-radius:10px;background:#e7ecff;
+                   color:#1c2333;font-size:13px;cursor:pointer;}
+  .subjects button.active{background:var(--accent);color:#fff;}
+  .auth{max-width:380px;margin:60px auto;background:var(--card);border-radius:16px;
+        padding:24px;box-shadow:0 6px 22px rgba(0,0,0,.08);}
+  .auth h2{font-size:20px;text-align:center;margin:0 0 8px;}
+  .auth p{font-size:13px;color:#666;text-align:center;margin:0 0 16px;}
+  .auth input{margin-bottom:10px;}
+  .auth button{width:100%;padding:12px;font-size:16px;margin-bottom:8px;}
+  .err-txt{color:var(--err);font-size:13px;text-align:center;margin-top:8px;min-height:18px;}
 </style>
 </head>
 <body>
+
+<!-- ========== ЭКРАН ВХОДА (email + код) ========== -->
+<div id="authScreen" class="auth">
+  <h2>🐱 Вход в учебник</h2>
+  <p id="authHint">Введите почту — пришлём код подтверждения</p>
+
+  <div id="emailStep">
+    <input id="loginEmail" placeholder="your@email.com" type="email" autocomplete="email"/>
+    <button id="sendCodeBtn">Получить код</button>
+  </div>
+
+  <div id="codeStep" class="hidden">
+    <p style="color:#2f9e44;font-size:13px;text-align:center;margin:0 0 8px;">
+      Код отправлен на <b id="codeEmail"></b>
+    </p>
+    <input id="codeInput" placeholder="6-значный код" inputmode="numeric" maxlength="6" autocomplete="one-time-code"/>
+    <button id="verifyBtn">Подтвердить</button>
+    <button class="sec" id="resendBtn">Отправить ещё раз</button>
+    <button class="sec" id="changeEmailBtn">Изменить почту</button>
+  </div>
+
+  <div class="err-txt" id="authErr"></div>
+</div>
+
+<!-- ========== ГЛАВНЫЙ ЭКРАН ========== -->
+<div id="appScreen" class="hidden">
+  <div class="userbar">
+    <span>👤 Ученик: <b id="curUser"></b></span>
+    <button class="sec" id="logoutBtn" style="padding:6px 10px;font-size:12px;">Сменить</button>
+  </div>
+
   <h1>🐱 Учебник с котом</h1>
 
   <div class="row"><select id="voiceSel" title="Голос кота"></select></div>
@@ -80,64 +91,220 @@
   </div>
   <div class="row">
     <button id="randomBtn" class="sec">🎲 Случайная тема</button>
-    <button id="startBtn" class="primary">Начать урок</button>
+    <button id="startBtn">Начать</button>
   </div>
-
-  <div class="dots" id="dots"></div>
 
   <div class="cat" id="cat">🐱</div>
-  <div class="bubble" id="bubble">Привет! Выбери предмет и нажми «Начать урок».</div>
+  <div class="bubble" id="bubble">Привет! Выбери предмет, тему или нажми «Случайная тема».</div>
 
-  <div class="card" id="card">
+  <div class="card">
     <div class="meta" id="meta"></div>
-    <div class="q" id="question">Готов к уроку?</div>
+    <div class="q" id="question">—</div>
     <div id="controls"></div>
-  </div>
-
-  <div class="card hidden" id="summary">
-    <div class="sum-emoji" id="sumEmoji"></div>
-    <div class="sum-title" id="sumTitle"></div>
-    <div class="sum-stat" id="sumStat"></div>
-    <div class="sum-bar"><div class="sum-bar-fill" id="sumBar"></div></div>
-    <button class="primary" id="againBtn" style="margin-top:12px;">Ещё урок</button>
   </div>
 
   <div class="progress" id="progress"></div>
   <div class="progress" id="weak"></div>
+  <div class="progress" id="totalInfo"></div>
+</div>
 
 <script>
+/* ===================== НАСТРОЙКИ EMAILJS ===================== */
+const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";     // ← вписать свой
+const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";     // ← вписать свой
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";    // ← вписать свой
+const EMAILJS_READY = EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY";
+
+if (typeof emailjs !== "undefined" && EMAILJS_READY) {
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+}
+
 /* ===================== УТИЛИТЫ ===================== */
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>(s||"").toString().toLowerCase().trim()
   .replace(/ё/g,"е").replace(/[.,!?;:«»"']/g,"").replace(/\s+/g," ");
 const normWord=s=>(s||"").toString().toLowerCase().trim().replace(/[\s\-]/g,"");
 
-/* ===================== STATE ===================== */
-const KEY="edu-app-v3";
-let data=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{topics:{},srs:{}};}catch{return{topics:{},srs:{}};}})();
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+/* ===================== АККАУНТЫ ===================== */
+const USERS_KEY="edu-users";
+const CUR_KEY="edu-current-user";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function getCurrentUser(){ return localStorage.getItem(CUR_KEY) || ""; }
+function setCurrentUser(name){ localStorage.setItem(CUR_KEY, name); }
+
+/* Прогресс под ключом с email пользователя */
+let data = { topics:{}, srs:{} };
+
+function loadProgress(){
+  const u=getCurrentUser();
+  if(!u) return;
+  try {
+    data = JSON.parse(localStorage.getItem("edu-progress-"+u)) || {topics:{},srs:{}};
+  } catch { data={topics:{},srs:{}}; }
+}
+function save(){
+  const u=getCurrentUser();
+  if(!u) return;
+  localStorage.setItem("edu-progress-"+u, JSON.stringify(data));
+}
+
 const getDifficulty=id=>data.topics[id]?.difficulty??2;
 const setDifficulty=(id,d)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.difficulty=Math.max(1,Math.min(5,d));save();};
 const recordAnswer=(id,ok)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.stats.total=(t.stats.total||0)+1;t.stats.correct=(t.stats.correct||0)+(ok?1:0);save();};
 const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
 const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
 
-/* ===================== ГОЛОС (мужской по умолчанию) ===================== */
+/* ===================== АВТОРИЗАЦИЯ (email + код) ===================== */
+const authScreen = document.getElementById("authScreen");
+const appScreen = document.getElementById("appScreen");
+const emailStep = document.getElementById("emailStep");
+const codeStep = document.getElementById("codeStep");
+const loginEmail = document.getElementById("loginEmail");
+const sendCodeBtn = document.getElementById("sendCodeBtn");
+const codeInput = document.getElementById("codeInput");
+const verifyBtn = document.getElementById("verifyBtn");
+const resendBtn = document.getElementById("resendBtn");
+const changeEmailBtn = document.getElementById("changeEmailBtn");
+const authErr = document.getElementById("authErr");
+const codeEmail = document.getElementById("codeEmail");
+
+let pendingCode = null;
+let pendingEmail = null;
+let pendingExpiry = 0;
+
+function genCode() {
+  const arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return String(100000 + (arr[0] % 900000));
+}
+function showErr(t) { authErr.textContent = t || ""; }
+
+async function sendCode() {
+  const email = loginEmail.value.trim().toLowerCase();
+  showErr("");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr("Введите корректный email"); return; }
+
+  const code = genCode();
+  pendingCode = code;
+  pendingEmail = email;
+  pendingExpiry = Date.now() + 10 * 60 * 1000;
+
+  sendCodeBtn.disabled = true;
+  sendCodeBtn.textContent = "Отправляем...";
+
+  try {
+    if (!EMAILJS_READY || typeof emailjs === "undefined") {
+      alert("ТЕСТ-РЕЖИМ (EmailJS не настроен)\n\nКод: " + code);
+    } else {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: email,
+        message: "Ваш код подтверждения для входа в Учебник с котом: " + code + "\n\nКод действует 10 минут.",
+        code: code,
+      });
+    }
+    codeEmail.textContent = email;
+    emailStep.classList.add("hidden");
+    codeStep.classList.remove("hidden");
+    codeInput.value = "";
+    codeInput.focus();
+  } catch (e) {
+    console.error(e);
+    showErr("Ошибка отправки: " + (e?.text || e?.message || "проверьте настройки EmailJS"));
+  } finally {
+    sendCodeBtn.disabled = false;
+    sendCodeBtn.textContent = "Получить код";
+  }
+}
+
+function verifyCode() {
+  showErr("");
+  const code = codeInput.value.trim().replace(/\s/g, "");
+  if (!pendingCode) { showErr("Сначала запросите код"); return; }
+  if (Date.now() > pendingExpiry) { showErr("Код устарел. Запросите новый."); return; }
+  if (code.length !== 6 || !/^\d+$/.test(code)) { showErr("Код — 6 цифр"); return; }
+  if (code !== pendingCode) { showErr("Неверный код"); return; }
+
+  const users = getUsers();
+  if (!users[pendingEmail]) {
+    users[pendingEmail] = { created: Date.now(), email: pendingEmail };
+    saveUsers(users);
+  }
+  setCurrentUser(pendingEmail);
+  loadProgress();
+  showApp();
+
+  pendingCode = null; pendingEmail = null; pendingExpiry = 0;
+  codeInput.value = ""; loginEmail.value = "";
+  codeStep.classList.add("hidden");
+  emailStep.classList.remove("hidden");
+}
+
+sendCodeBtn.onclick = sendCode;
+verifyBtn.onclick = verifyCode;
+resendBtn.onclick = sendCode;
+changeEmailBtn.onclick = () => {
+  pendingCode = null; pendingEmail = null;
+  codeStep.classList.add("hidden");
+  emailStep.classList.remove("hidden");
+  showErr("");
+};
+
+loginEmail.addEventListener("keydown", e => { if (e.key === "Enter") sendCode(); });
+codeInput.addEventListener("keydown", e => { if (e.key === "Enter") verifyCode(); });
+codeInput.addEventListener("input", () => {
+  codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
+});
+
+document.getElementById("logoutBtn").onclick = () => {
+  setCurrentUser("");
+  appScreen.classList.add("hidden");
+  authScreen.classList.remove("hidden");
+  pendingCode = null; pendingEmail = null;
+  codeInput.value = "";
+  codeStep.classList.add("hidden");
+  emailStep.classList.remove("hidden");
+  showErr("");
+};
+
+function showApp() {
+  authScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
+  document.getElementById("curUser").textContent = getCurrentUser();
+  initVoices();
+  if (!currentSubject) {
+    document.querySelector('[data-subj="english"]')?.click();
+  }
+}
+
+/* ===================== ГОЛОС ===================== */
 let currentVoice=null;
 function initVoices(){
+  if(!("speechSynthesis"in window)) return;
   const voices=speechSynthesis.getVoices();
+  if(!voices.length) return;
   const sel=document.getElementById("voiceSel");
   sel.innerHTML="";
-  voices.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o);});
+  voices.forEach(v=>{
+    const o=document.createElement("option");
+    o.value=v.name; o.textContent=`${v.name} (${v.lang})`;
+    sel.appendChild(o);
+  });
   const ru=voices.filter(v=>/ru/i.test(v.lang));
-  const male=ru.find(v=>/dmitry|pavel|yuri|aleks|max|муж|male/i.test(v.name))
-          || ru.find(v=>!/female|жен|irina|milena|alena|svetlana|elena|tatiana|katya|amina/i.test(v.name))
-          || ru[0] || voices[0];
-  if(male){sel.value=male.name;currentVoice=male;}
+  const fem=ru.find(v=>/female|жен|irina|milena|alena|svetlana|elena|tatiana|katerina|amina|katya/i.test(v.name))
+        ||ru.find(v=>/google/i.test(v.name))
+        ||ru[0]||voices[0];
+  if(fem){sel.value=fem.name;currentVoice=fem;}
   sel.onchange=()=>{currentVoice=voices.find(v=>v.name===sel.value)||null;};
 }
-if("speechSynthesis"in window){speechSynthesis.onvoiceschanged=initVoices;initVoices();}
+if("speechSynthesis"in window){
+  speechSynthesis.onvoiceschanged=initVoices;
+  initVoices();
+}
 
 function say(text,lang){
   if(!("speechSynthesis"in window))return;
@@ -145,11 +312,10 @@ function say(text,lang){
   const u=new SpeechSynthesisUtterance(text);
   if(currentVoice)u.voice=currentVoice;
   u.lang=lang||currentVoice?.lang||"ru-RU";
-  u.rate=0.95; u.pitch=0.75;  // ниже — мужской тембр
-  const cat=document.getElementById("cat");
-  cat.classList.add("talking");
-  u.onend=()=>cat.classList.remove("talking");
-  u.onerror=()=>cat.classList.remove("talking");
+  u.rate=1.0; u.pitch=1.15;
+  document.getElementById("cat").classList.add("talking");
+  u.onend=()=>document.getElementById("cat").classList.remove("talking");
+  u.onerror=()=>document.getElementById("cat").classList.remove("talking");
   speechSynthesis.speak(u);
 }
 
@@ -157,9 +323,9 @@ function say(text,lang){
 const PHRASES={
   start:["Начнём!","Поехали!","Готов? Вперёд!","Я рядом."],
   correct:["Молодец!","Отлично!","Верно!","Так держать!","Точно!"],
-  wrong:["Ничего, идём дальше.","Не переживай.","Бывает. Разберёмся в конце.","Продолжаем."],
+  wrong:["Почти! Попробуем ещё.","Не переживай, разберёмся.","Ошибка — шаг к пониманию.","Давай подумаем вместе."],
   finish:["Ты справился!","Отличная работа!","Урок окончен."],
-  hint:["Правильный ответ:","Запомни:","Смотри:"]
+  hint:["Подсказка:","Смотри внимательнее:","Попробуй так:"]
 };
 let lastSpoke=0;
 const pick=t=>{const a=PHRASES[t]||[];return a[rand(0,a.length-1)];};
@@ -167,9 +333,7 @@ const setBubble=t=>document.getElementById("bubble").textContent=t;
 function react(type,opts={}){
   const now=Date.now();
   if(type==="correct"&&opts.fast&&now-lastSpoke<800)return;
-  const text=opts.text||pick(type);
-  lastSpoke=now; say(text); setBubble(text);
-  return text;
+  const text=opts.text||pick(type);lastSpoke=now;say(text);setBubble(text);return text;
 }
 
 /* ===================== ЧИСЛА ПРОПИСЬЮ ===================== */
@@ -190,7 +354,7 @@ function deNum(n){
   const th=Math.floor(n/1000),r=n%1000;const ts=th===1?"ein":DE_ONES[th];return ts+"tausend"+(r?deNum(r):"");
 }
 
-/* ===================== КАТАЛОГ (10 000+ тем) ===================== */
+/* ===================== КАТАЛОГ ===================== */
 const CATALOG=[];
 const addTopic=(subject,category,title,gen,opts={})=>CATALOG.push({id:subject+":"+CATALOG.length,subject,category,title,gen,...opts});
 
@@ -351,184 +515,85 @@ function fillTopics(){
   }
 }
 
-/* ===================== УРОК ===================== */
-let lesson=null;
-let lessonGen=0;
-const dotsEl=document.getElementById("dots");
-const cardEl=document.getElementById("card");
+/* ===================== ЗАПУСК ЗАДАНИЯ ===================== */
 const questionEl=document.getElementById("question");
-const controlsEl=document.getElementById("controls");
+const controls=document.getElementById("controls");
 const metaEl=document.getElementById("meta");
-const summaryEl=document.getElementById("summary");
-const bubbleEl=document.getElementById("bubble");
+const progressEl=document.getElementById("progress");
+const weakEl=document.getElementById("weak");
 
-function setupDots(count){
-  dotsEl.innerHTML="";
-  for(let i=0;i<count;i++){
-    const d=document.createElement("div"); d.className="dot"; dotsEl.appendChild(d);
-  }
-}
-function updateDots(){
-  [...dotsEl.children].forEach(d=>d.classList.remove("active"));
-  if(lesson && lesson.current<dotsEl.children.length){
-    dotsEl.children[lesson.current].classList.add("active");
-  }
-}
-function markDot(i,type){
-  const dots=dotsEl.children;
-  if(dots[i]){dots[i].classList.remove("active");dots[i].classList.add(type);}
-}
+function clearControls(){controls.innerHTML="";}
 
-async function startLesson(topic){
-  const gen=++lessonGen;
-  const count=rand(3,5);
-  lesson={
-    topic,
-    tasks:Array.from({length:count},()=>topic.gen()),
-    current:0,
-    correct:0,
-    failed:[],
-    total:count
-  };
-  summaryEl.classList.add("hidden");
-  cardEl.classList.remove("hidden");
-  setupDots(count);
+let currentTopic=null;
+let currentCtx=null;
 
+function startTopic(topic){
+  currentTopic=topic;
+  currentCtx={topicId:topic.id,consecutiveWrong:0,consecutiveCorrect:0};
   react("start");
-  await delay(700);
-  if(gen!==lessonGen)return;
+  metaEl.textContent=`${topic.subject} • ${topic.category} • ${topic.title}`;
+  const problem=topic.gen();
+  questionEl.textContent=problem.prompt;
+  clearControls();
 
-  /* Основной цикл */
-  for(let i=0;i<count;i++){
-    if(gen!==lessonGen)return;
-    lesson.current=i;
-    updateDots();
-    metaEl.textContent=`${topic.category} • Вопрос ${i+1} из ${count}`;
-    await delay(250);
-    if(gen!==lessonGen)return;
-
-    const ok=await doTask(lesson.tasks[i],topic,false);
-    if(ok){lesson.correct++;markDot(i,"correct");react("correct");}
-    else{lesson.failed.push(lesson.tasks[i]);markDot(i,"wrong");react("wrong");}
-    updateProgress(topic.subject);
-    await delay(1300);
+  if(problem.audio){
+    const btn=document.createElement("button");
+    btn.className="sec";btn.textContent="🔊 Озвучить";
+    btn.onclick=()=>say(problem.audio,problem.lang);
+    controls.appendChild(btn);
+    setTimeout(()=>say(problem.audio,problem.lang),600);
   }
 
-  /* Разбор ошибок */
-  if(lesson.failed.length>0 && gen===lessonGen){
-    setBubble(`Разберём ошибки (${lesson.failed.length}) 🔍`);
-    say("Давай разберём ошибки");
-    await delay(1800);
-    if(gen!==lessonGen)return;
-
-    setupDots(lesson.failed.length);
-    for(let i=0;i<lesson.failed.length;i++){
-      if(gen!==lessonGen)return;
-      lesson.current=i;
-      updateDots();
-      metaEl.textContent=`🔍 Разбор: ${i+1} из ${lesson.failed.length}`;
-      await delay(250);
-      if(gen!==lessonGen)return;
-
-      const task=topic.gen(); // свежий вариант
-      const ok=await doTask(task,topic,true);
-      markDot(i,ok?"correct":"wrong");
-      if(ok)react("correct"); else react("wrong");
-      await delay(1300);
-    }
-  }
-
-  if(gen===lessonGen) showSummary();
-}
-
-async function doTask(task,topic,isReview){
-  /* 1. Показать задание */
-  cardEl.classList.add("fade");
-  await delay(280);
-
-  questionEl.textContent=task.prompt;
-  controlsEl.innerHTML="";
-
-  if(task.audio){
-    const b=document.createElement("button");
-    b.className="primary sec"; b.textContent="🔊 Озвучить";
-    b.onclick=()=>say(task.audio,task.lang);
-    controlsEl.appendChild(b);
-  }
   const inp=document.createElement("input");
-  inp.id="answer"; inp.placeholder="Твой ответ"; inp.autocomplete="off";
-  controlsEl.appendChild(inp);
+  inp.id="answer";inp.placeholder="Твой ответ";
+  controls.appendChild(inp);
+
   const btn=document.createElement("button");
-  btn.id="submit"; btn.className="primary"; btn.textContent="Ответить";
-  controlsEl.appendChild(btn);
+  btn.id="submit";btn.textContent="Ответить";
+  controls.appendChild(btn);
 
-  cardEl.classList.remove("fade");
-  if(task.audio)setTimeout(()=>say(task.audio,task.lang),400);
-  setTimeout(()=>inp.focus(),300);
+  const step={
+    prompt:problem.prompt,
+    input(){return new Promise(resolve=>{btn.onclick=()=>resolve({answer:inp.value});});},
+    check(answer){
+      let ok;
+      const a=norm(answer),b=norm(problem.answer);
+      if(problem.lang||topic.subject==="english"||topic.subject==="german"){
+        ok=normWord(answer)===normWord(problem.answer);
+      }else{
+        ok=a===b;
+      }
+      return{correct:ok,explain:ok?null:(problem.explain||`Правильно: ${problem.answer}`)};
+    }
+  };
 
-  /* 2. Ждать ответа */
-  const ok=await new Promise(resolve=>{
-    const check=()=>{
-      const a=norm(inp.value), b=norm(task.answer);
-      const isLang=task.lang||topic.subject==="english"||topic.subject==="german";
-      const correct=isLang ? normWord(inp.value)===normWord(task.answer) : a===b;
-      recordAnswer(topic.id,correct);
-      inp.disabled=true; btn.disabled=true;
-      resolve(correct);
-    };
-    btn.onclick=check;
-    inp.onkeydown=e=>{if(e.key==="Enter")check();};
+  runStep(step,currentCtx).then(()=>{
+    updateProgress(topic.subject);
   });
-
-  /* 3. Обратная связь */
-  cardEl.classList.add(ok?"flash-ok":"flash-err");
-  if(!ok && task.explain){
-    const fb=document.createElement("div");
-    fb.className="feedback err"; fb.textContent=task.explain;
-    controlsEl.appendChild(fb);
-    react("hint",{text:task.explain});
-  }
-
-  await delay(1300);
-
-  cardEl.classList.remove("flash-ok","flash-err");
-  cardEl.classList.add("fade");
-  await delay(280);
-
-  return ok;
 }
 
-function showSummary(){
-  cardEl.classList.add("hidden");
-  summaryEl.classList.remove("hidden");
-
-  const pct=Math.round(lesson.correct/lesson.tasks.length*100);
-  document.getElementById("sumEmoji").textContent = pct>=80?'🎉':pct>=50?'👍':'💪';
-  document.getElementById("sumTitle").textContent =
-    pct>=80?'Отличная работа!':pct>=50?'Хороший результат!':'Не сдавайся!';
-  document.getElementById("sumStat").textContent =
-    `${lesson.correct} из ${lesson.tasks.length} правильно (${pct}%)`;
-
-  const bar=document.getElementById("sumBar");
-  bar.style.width="0%";
-  requestAnimationFrame(()=>{ setTimeout(()=>{ bar.style.width=pct+"%"; },100); });
-
-  react(pct>=80?"finish":"correct");
-
-  document.getElementById("againBtn").onclick=()=>{
-    summaryEl.classList.add("hidden");
-    startLesson(lesson.topic);
-  };
+async function runStep(step,ctx){
+  const t0=Date.now();
+  const result=await step.input();
+  const elapsed=Date.now()-t0;
+  const checked=step.check(result.answer);
+  const correct=checked.correct;
+  recordAnswer(ctx.topicId,correct);
+  if(correct)react("correct",{fast:elapsed<1200});
+  else{react("wrong");if(checked.explain)react("hint",{text:checked.explain});}
+  const d=getDifficulty(ctx.topicId);
+  if(!correct&&ctx.consecutiveWrong+1>=2){setDifficulty(ctx.topicId,d-1);ctx.consecutiveWrong=0;ctx.consecutiveCorrect=0;}
+  else if(correct&&ctx.consecutiveCorrect+1>=3){setDifficulty(ctx.topicId,d+1);ctx.consecutiveCorrect=0;ctx.consecutiveWrong=0;}
+  else{ctx.consecutiveWrong=correct?0:ctx.consecutiveWrong+1;ctx.consecutiveCorrect=correct?ctx.consecutiveCorrect+1:0;}
+  return correct;
 }
 
 function updateProgress(subject){
-  const s=getStats(lesson.topic.id);
+  const s=getStats(currentTopic.id);
   const pct=s.total?Math.round(s.correct/s.total*100):0;
-  document.getElementById("progress").textContent=
-    `Правильно: ${s.correct}/${s.total} (${pct}%)`;
+  progressEl.textContent=`Правильно: ${s.correct}/${s.total} (${pct}%)`;
   const weak=getWeakTopics();
-  document.getElementById("weak").textContent=
-    weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
+  weakEl.textContent=weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
 }
 
 /* ===================== КНОПКИ ===================== */
@@ -536,23 +601,34 @@ document.getElementById("randomBtn").onclick=()=>{
   if(!currentSubject){react("start");return;}
   const pool=CATALOG.filter(t=>t.subject===currentSubject);
   const t=pool[rand(0,pool.length-1)];
-  startLesson(t);
+  startTopic(t);
 };
 document.getElementById("startBtn").onclick=()=>{
   if(!currentSubject){react("start");return;}
   const id=topicSel.value;
   if(id==="__random__"){
     const pool=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
-    startLesson(pool[rand(0,pool.length-1)]);
+    startTopic(pool[rand(0,pool.length-1)]);
     return;
   }
   const t=CATALOG.find(x=>x.id===id);
-  if(t)startLesson(t);
+  if(t)startTopic(t);
 };
 
 /* ===================== СТАРТ ===================== */
-setBubble("Привет! Выбери предмет и нажми «Начать урок».");
+document.getElementById("totalInfo").textContent="Всего тем в каталоге: "+CATALOG.length.toLocaleString("ru");
+
+const savedUser = getCurrentUser();
+if (savedUser && getUsers()[savedUser]) {
+  loadProgress();
+  showApp();
+}
+
+setBubble("Привет! Выбери предмет, тему или нажми «Случайная тема».");
 if("speechSynthesis"in window)speechSynthesis.getVoices();
+  const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID  = "service_KokaLingo";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 </script>
 </body>
 </html>
