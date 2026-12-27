@@ -160,6 +160,9 @@ const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
 const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
 
 /* ===================== АВТОРИЗАЦИЯ (email + код) ===================== */
+const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
+const EMAILJS_SERVICE_ID  = "service_KokaLingo";
+const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
 const authScreen = document.getElementById("authScreen");
 const appScreen = document.getElementById("appScreen");
 const emailStep = document.getElementById("emailStep");
@@ -626,9 +629,6 @@ if (savedUser && getUsers()[savedUser]) {
 
 setBubble("Привет! Выбери предмет, тему или нажми «Случайная тема».");
 if("speechSynthesis"in window)speechSynthesis.getVoices();
-  const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
-const EMAILJS_SERVICE_ID  = "service_KokaLingo";
-const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
 </script>
 </body>
 </html>
