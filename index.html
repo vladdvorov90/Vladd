@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
 <title>KokaStudy AI — Учись. Играй. Развивайся.</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 :root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--orange:#ff8a24;--orange2:#ffad59;--text:#f7f4ef;--muted:#aaa39b;--green:#65c98b;--line:#333}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#38200f 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -12,30 +13,329 @@ header{position:sticky;top:0;z-index:5;background:#111e;border-bottom:1px solid 
 .top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:-.5px;font-size:19px}.brand span{color:var(--orange)}.stats{display:flex;gap:8px}.pill{background:var(--panel2);border:1px solid var(--line);border-radius:30px;padding:7px 10px;font-size:13px;font-weight:750}
 main{max-width:980px;margin:auto;padding:22px 16px 90px}.hero{background:linear-gradient(125deg,#332012,#1d1b19 65%);border:1px solid #593719;border-radius:24px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.05;margin:0 0 9px}.hero p{color:#d7c8ba;margin:0;max-width:510px}.mascot{font-size:64px;filter:drop-shadow(0 7px 12px #0008)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 13px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.course{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.2s}.course:hover{border-color:#a65b22;transform:translateY(-2px)}.course-top{display:flex;justify-content:space-between;align-items:center}.emoji{font-size:30px}.tag{font-size:11px;color:var(--orange2);background:#482a16;padding:5px 8px;border-radius:20px}.course h3{margin:12px 0 5px}.course p{margin:0;color:var(--muted);font-size:13px;min-height:36px}.progress{height:7px;background:#373737;border-radius:10px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffc078);width:0%}.course-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 button{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:13px;padding:12px 16px;background:var(--orange);color:#211307;transition:.15s}button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#303030;color:var(--text);border:1px solid #444}.small{padding:9px 12px;font-size:13px}.lesson-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px}.lesson-panel.active{display:block}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.question{font-size:23px;font-weight:850;margin:23px 0 7px}.subq{color:var(--muted);margin-bottom:18px}.answers{display:grid;gap:10px}.answer{background:#262626;color:var(--text);border:1px solid #444;text-align:left;border-radius:14px;padding:14px}.answer.selected{border-color:var(--orange);background:#392514}.answer.correct{border-color:var(--green);background:#173526}.answer.wrong{border-color:#e16b62;background:#3b211f}.feedback{min-height:25px;margin:14px 0;color:var(--muted);font-weight:650}.lesson-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}.path{display:flex;gap:8px;flex-wrap:wrap}.path span{background:#282828;border:1px solid #3c3c3c;padding:8px 11px;border-radius:12px;font-size:12px}.note{border:1px solid #45403a;background:#211f1c;color:#c9c0b6;padding:13px;border-radius:14px;font-size:13px;line-height:1.5;margin-top:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f7f4ef;color:#18120c;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:10}
+ .account-btn{white-space:nowrap}
+.account-area{display:flex;align-items:center;gap:8px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.auth-card{width:min(100%,430px);background:#1b1b1b;border:1px solid #593719;border-radius:22px;padding:22px;box-shadow:0 20px 70px #000a}
+.auth-card h2{margin:0 0 7px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.auth-card label{display:block;font-size:13px;margin:13px 0 6px;color:#ddd}
+.auth-card input{width:100%;padding:13px;border-radius:11px;border:1px solid #484848;background:#111;color:white;font:inherit;outline:none}
+.auth-card input:focus{border-color:var(--orange)}
+.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}
+.auth-message{min-height:22px;color:var(--orange2);font-size:13px;margin-top:12px}
 footer{max-width:980px;margin:auto;padding:0 16px 28px;color:#817a73;font-size:12px;text-align:center}
 @media(max-width:520px){.hero{padding:18px}.mascot{font-size:48px}.stats .pill{font-size:11px;padding:6px 8px}.lesson-panel{padding:15px}.question{font-size:20px}}
+
+/* ===== Плавные анимации KokaStudy AI ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes softPop {
+  0%   { opacity: 0; transform: scale(.96); }
+  70%  { opacity: 1; transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes floatMascot {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-9px) rotate(2deg); }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255,138,36,0); }
+  50%      { box-shadow: 0 0 24px rgba(255,138,36,.16); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+header { animation: fadeUp .55s ease both; }
+.hero {
+  animation: softPop .65s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay: .08s;
+}
+.mascot { animation: floatMascot 3.8s ease-in-out infinite; }
+.section-head { animation: fadeUp .55s ease both; }
+.course {
+  opacity: 0;
+  animation: fadeUp .55s ease forwards;
+  transition: transform .25s ease, border-color .25s ease,
+              box-shadow .25s ease, background .25s ease;
+}
+.course:nth-child(1) { animation-delay: .08s; }
+.course:nth-child(2) { animation-delay: .15s; }
+.course:nth-child(3) { animation-delay: .22s; }
+.course:nth-child(4) { animation-delay: .29s; }
+.course:nth-child(5) { animation-delay: .36s; }
+.course:nth-child(6) { animation-delay: .43s; }
+.course:hover {
+  border-color: #a65b22;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #0005;
+}
+.progress span { transition: width .65s cubic-bezier(.2,.75,.25,1); }
+button {
+  transition: transform .18s ease, filter .18s ease,
+              box-shadow .18s ease, background .18s ease;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #0004;
+}
+button:active:not(:disabled) { transform: scale(.97); }
+.lesson-panel.active { animation: fadeUp .38s ease both; }
+.answer { transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.answer:hover { transform: translateX(3px); }
+.answer.selected { animation: softPop .2s ease both; }
+.auth-card { animation: modalIn .28s ease both; }
+.modal-backdrop.show { animation: fadeUp .2s ease both; }
+.toast { animation: toastIn .25s ease both; }
+.hero { animation: glowPulse 5s ease-in-out infinite; }
+
+/* Доступность: отключаем движение, если пользователь это предпочитает. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ===== KokaStudy: игровой учебный маршрут ===== */
+:root{--bg:#100d0a;--panel:#1e1813;--panel2:#2b2119;--orange:#ff8a24;--orange2:#ffc078;--text:#fff8ef;--muted:#b6a99c;--line:#493323;--green:#70d59a}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#60300e 0,transparent 48%),#100d0a;padding-bottom:92px}
+.app-header{position:sticky;top:0;z-index:10;background:#140f0bea;border-bottom:1px solid #3a291d;backdrop-filter:blur(16px);padding:10px 15px}
+.topbar{max-width:680px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-mark{display:flex;align-items:center;gap:8px;font-weight:950;font-size:17px;line-height:1}
+.brand-mark>span:last-child{display:flex;flex-direction:column;gap:4px}
+.brand-accent{color:var(--orange)}
+.brand-mark small{font-size:8px;letter-spacing:2px;color:#b99a7c}
+.brand-cup{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#352012;font-size:22px}
+.top-stats{display:flex;align-items:center;gap:7px}
+.stat-chip{display:flex;align-items:center;gap:5px;background:#281c13;border:1px solid #4b301d;padding:7px 10px;border-radius:15px;font-size:13px}
+.profile-button{width:37px;height:37px;padding:0;border-radius:50%;background:#392313;color:#fff;font-size:19px;border:1px solid #805020}
+.app-main{max-width:680px;margin:auto;padding:18px 15px 30px}
+.welcome-line{display:flex;justify-content:space-between;align-items:center;margin:5px 3px 17px;animation:fadeUp .5s ease both}
+.eyebrow,.module-kicker{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#e9a35f}
+.welcome-line h1{font-size:24px;line-height:1.1;margin:7px 0 5px;letter-spacing:-.7px}
+.welcome-line p{margin:0;color:var(--muted);font-size:12px}
+.mini-mascot{font-size:43px;filter:drop-shadow(0 5px 10px #0008);animation:floatMascot 3.5s ease-in-out infinite}
+.module-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:132px;padding:19px;border-radius:23px;background:linear-gradient(115deg,#9e4c12,#e8791d 60%,#ff9c3c);border:1px solid #ffb36c;box-shadow:0 7px 0 #71350f,0 15px 30px #0004;animation:softPop .55s ease both}
+.module-banner:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff25;border-radius:50%;right:-40px;top:-70px;box-shadow:0 0 0 18px #ffffff0c,0 0 0 38px #ffffff09}
+.banner-copy{position:relative;z-index:1}
+.module-kicker{color:#ffe0bd}
+.module-banner h2{font-size:25px;margin:9px 0 5px;line-height:1.05}
+.module-banner p{font-size:12px;color:#fff0e2;margin:0;max-width:240px}
+.banner-icon{position:relative;z-index:1;display:grid;place-items:center;width:75px;height:75px;border-radius:23px;background:#ffffff20;border:1px solid #ffffff40;font-size:40px;transform:rotate(5deg)}
+.course-picker{margin-top:28px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}
+.section-title h2{font-size:18px;margin:0 0 3px}
+.section-title p{font-size:11px;color:var(--muted);margin:0}
+.tiny-count,.path-level{font-size:9px;letter-spacing:1px;color:#e6a56c;font-weight:900;background:#332115;padding:7px 9px;border-radius:9px}
+.course-strip{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 11px;scrollbar-width:none}
+.course-strip::-webkit-scrollbar{display:none}
+.course{flex:0 0 116px;min-height:107px;padding:12px 10px;background:#201811;border:1px solid #493323;border-radius:17px;cursor:pointer;opacity:1;animation:fadeUp .4s ease both}
+.course.active-course{background:linear-gradient(145deg,#69330f,#3a2112);border:2px solid #ff9b43;box-shadow:0 5px 18px #f80a}
+.course .emoji{font-size:25px}
+.course h3{font-size:11px;line-height:1.25;margin:8px 0 4px}
+.course p,.course .tag,.course .progress,.course .course-foot{display:none}
+.path-section{margin-top:23px}
+.learning-path{position:relative;min-height:580px;padding:16px 0 24px;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 20% 12%,#ffb24c18 0 3px,transparent 4px),radial-gradient(circle at 82% 29%,#ffb24c20 0 4px,transparent 5px),radial-gradient(circle at 28% 56%,#ffb24c18 0 3px,transparent 4px),linear-gradient(180deg,#1c1712,#15110e)}
+.path-line{position:absolute;left:50%;top:32px;bottom:35px;width:5px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#68452d 0 13px,transparent 13px 22px);opacity:.65}
+.path-node-wrap{position:relative;display:flex;width:100%;height:112px;align-items:center}
+.path-node-wrap:nth-child(odd){justify-content:flex-start;padding-left:17%}
+.path-node-wrap:nth-child(even){justify-content:flex-end;padding-right:17%}
+.path-node{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;border:0;background:linear-gradient(145deg,#ffbd70,#f07819);color:#3b1c08;box-shadow:0 7px 0 #98430d,0 10px 18px #0006;display:grid;place-items:center;font-size:27px;transition:transform .2s,filter .2s}
+.path-node.locked{background:linear-gradient(145deg,#51483f,#332c26);color:#96897d;box-shadow:0 7px 0 #211b16;border:1px solid #66594c}
+.path-node.done{background:linear-gradient(145deg,#91e4a8,#39a968);color:#103b20;box-shadow:0 7px 0 #21663d}
+.path-node.current{animation:glowPulse 2s infinite,softPop .4s ease both;outline:5px solid #ff9c3c28}
+.path-node:active{transform:scale(.94)}
+.node-caption{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:850;color:#e8d8c7}
+.path-node-wrap:nth-child(odd) .node-caption{left:50%}
+.daily-card{display:flex;gap:13px;align-items:center;margin-top:18px;padding:15px;border-radius:18px;background:#24180f;border:1px solid #55351d}
+.daily-icon{font-size:28px}
+.daily-card b{font-size:13px}
+.daily-card p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+.bottom-nav{position:fixed;z-index:12;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#17110df2;border-top:1px solid #493323;backdrop-filter:blur(16px)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:#9c8977;padding:6px 13px;border-radius:13px;min-width:62px}
+.nav-item span{font-size:22px;line-height:1.1}
+.nav-item small{font-size:9px;font-weight:750}
+.nav-item.active{background:#4a2a15;color:#ffad59;box-shadow:inset 0 0 0 1px #8a4b21}
+.lesson-panel{scroll-margin-top:80px;background:#211811;border:1px solid #65401f}
+.lesson-panel.active{animation:fadeUp .35s ease both}
+.lesson-panel .answer{background:#2c2118;border-color:#59402d}
+.lesson-panel .answer.selected{background:#4a2b14;border-color:#ff9b43}
+.lesson-panel .answer.correct{background:#173526;border-color:#70d59a}
+.lesson-panel .answer.wrong{background:#3b211f;border-color:#e16b62}
+.lesson-panel .progress{background:#493323}
+.lesson-panel .progress span{background:linear-gradient(90deg,#ff8a24,#ffd08e)}
+.note{background:#211811;border-color:#493323;color:#b9a99a}
+@media(min-width:600px){.app-main{padding-top:25px}.learning-path{min-height:700px}.path-node-wrap{height:130px}.path-node{width:84px;height:84px}.course{flex-basis:128px}}
+@media(max-width:380px){.welcome-line h1{font-size:21px}.module-banner{padding:15px}.module-banner h2{font-size:22px}.path-node-wrap:nth-child(odd){padding-left:13%}.path-node-wrap:nth-child(even){padding-right:13%}}
+
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">☕ Koka<span>Study</span> AI</div><div class="stats"><div class="pill">⭐ <b id="xp">0</b> XP</div><div class="pill">🔥 <b id="streak">0</b></div></div></div></header>
-<main>
-<section class="hero"><div><h1>Учись. Играй.<br><span style="color:var(--orange)">Развивайся.</span></h1><p>Небольшие уроки каждый день — большие знания со временем. Выбери направление и начни!</p></div><div class="mascot" aria-label="Кофейный робот">🤖</div></section>
-<div class="section-head"><div><h2>Твои направления</h2><div class="muted">Выбери курс для первого занятия</div></div><div class="muted">6 курсов</div></div>
-<section class="grid" id="courses"></section>
-<section class="lesson-panel" id="lesson">
- <div class="lesson-top"><div><div class="muted" id="lessonCourse">Урок</div><b id="stepLabel">Задание 1 из 3</b></div><button class="secondary small" onclick="closeLesson()">✕ Закрыть</button></div>
- <div class="progress"><span id="lessonProgress"></span></div>
- <div class="question" id="question"></div><div class="subq" id="subq"></div>
- <div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
- <div class="lesson-actions"><span class="muted" id="lessonHint">Выбери один ответ</span><button id="nextBtn" disabled onclick="nextQuestion()">Проверить</button></div>
-</section>
-<div class="section-head"><div><h2>Твой учебный путь</h2><div class="muted">Прогресс сохраняется на этом устройстве</div></div></div>
-<div class="path"><span>🌱 Начало пути</span><span>📘 Первые знания</span><span>🏅 Уверенный ученик</span><span>🚀 Мастер</span></div>
-<div class="note">Это первая демонстрационная версия KokaStudy AI. В ней уже работают курсы, задания, проверка ответов и сохранение XP. Пока это не подключённая нейросеть: объяснения и вопросы подготовлены заранее. Новые уроки и ИИ-репетитора добавим на следующих этапах.</div>
+<header class="app-header">
+ <div class="topbar">
+  <div class="brand-mark"><span class="brand-cup">☕</span><span>Koka<span class="brand-accent">Study</span><small>INTERNATIONAL</small></span></div>
+  <div class="top-stats">
+   <div class="stat-chip"><span>⭐</span><b id="xp">0</b></div>
+   <div class="stat-chip"><span>🔥</span><b id="streak">0</b></div>
+   <button class="profile-button" id="accountButton" onclick="openAccount()">👤</button>
+  </div>
+ </div>
+</header>
+<main class="app-main">
+ <section class="welcome-line">
+  <div><div class="eyebrow">ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ</div><h1>Привет, исследователь!</h1><p>Каждый урок — новый уровень знаний.</p></div>
+  <div class="mini-mascot">🤖</div>
+ </section>
+ <section class="module-banner">
+  <div class="banner-copy"><span class="module-kicker">ТВОЙ МАРШРУТ · 1 КЛАСС</span><h2 id="activeCourseName">Математика</h2><p id="activeCourseDesc">Начни с первого урока и собирай XP!</p></div>
+  <div class="banner-icon" id="activeCourseIcon">➗</div>
+ </section>
+ <section class="course-picker">
+  <div class="section-title"><div><h2>Предметы</h2><p>Выбери направление</p></div><span class="tiny-count">6 курсов</span></div>
+  <div class="course-strip" id="courses"></div>
+ </section>
+ <section class="path-section">
+  <div class="section-title"><div><h2>Твой путь</h2><p>Проходи уроки по порядку</p></div><span class="path-level">УРОВЕНЬ 1</span></div>
+  <div class="learning-path" id="learningPath"></div>
+ </section>
+ <section class="lesson-panel" id="lesson">
+  <div class="lesson-top"><div><div class="muted" id="lessonCourse">Урок</div><b id="stepLabel">Задание 1 из 3</b></div><button class="secondary small" onclick="closeLesson()">✕ Закрыть</button></div>
+  <div class="progress"><span id="lessonProgress"></span></div>
+  <div class="question" id="question"></div><div class="subq" id="subq"></div>
+  <div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="lesson-actions"><span class="muted" id="lessonHint">Выбери один ответ</span><button id="nextBtn" disabled onclick="nextQuestion()">Проверить</button></div>
+ </section>
+ <section class="daily-card"><div class="daily-icon">🔥</div><div><b>Маленький шаг каждый день</b><p>Занимайся регулярно, чтобы поддерживать серию занятий.</p></div></section>
+ <div class="note">KokaStudy AI — учебная демоверсия. Сейчас доступны демонстрационные задания. Новые темы, классы и полноценная система прогресса будут добавляться постепенно.</div>
 </main>
-<footer>KokaStudy AI · Учебный прототип · Версия 0.1</footer>
+<nav class="bottom-nav">
+ <button class="nav-item active" onclick="goToSection('courses')"><span>⌂</span><small>Главная</small></button>
+ <button class="nav-item" onclick="goToSection('learningPath')"><span>🗺️</span><small>Путь</small></button>
+ <button class="nav-item" onclick="showAchievements()"><span>🏆</span><small>Награды</small></button>
+ <button class="nav-item" onclick="openAccount()"><span>👤</span><small>Профиль</small></button>
+</nav>
+<footer>KokaStudy AI · Учебный прототип · Версия 0.4</footer>
 <div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+ <div class="auth-card">
+  <h2 id="accountTitle">Аккаунт KokaStudy AI</h2>
+  <p id="authIntro">Укажи имя и почту. Мы отправим код подтверждения на электронную почту.</p>
+  <div id="signupFields">
+   <label for="accountName">Имя</label><input id="accountName" maxlength="40" autocomplete="name" placeholder="Как тебя называть?">
+   <label for="accountEmail">Электронная почта</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
+  </div>
+  <div id="codeFields" style="display:none">
+   <label for="verificationCode">Код из письма</label><input id="verificationCode" inputmode="numeric" maxlength="6" placeholder="6 цифр">
+  </div>
+  <div class="auth-message" id="authMessage" aria-live="polite"></div>
+  <div class="auth-actions">
+   <button class="secondary" onclick="closeAccount()">Закрыть</button>
+   <button id="authAction" onclick="handleAccount()">Отправить код</button>
+  </div>
+  <p style="font-size:11px;margin-bottom:0">Демо-версия: профиль сохранится только в этом браузере на этом устройстве. Не используй здесь важный пароль — пароль мы не запрашиваем.</p>
+ </div>
+</div>
 <script>
+// EmailJS settings supplied by the project owner.
+const EMAILJS_PUBLIC_KEY = "w1RJ6HZFqkFdmFcWX";
+const EMAILJS_SERVICE_ID = "service_KokaLingo";
+const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
+if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+let pendingEmail = "";
+let pendingName = "";
+let pendingCode = "";
+let accountStage = "details";
+let currentAccount = JSON.parse(localStorage.getItem("ks_account") || "null");
+
+function openAccount(){
+ const modal=document.getElementById("accountModal");
+ modal.classList.add("show");
+ document.getElementById("authMessage").textContent="";
+ if(currentAccount){
+  document.getElementById("accountTitle").textContent="Твой аккаунт";
+  document.getElementById("authIntro").textContent="Сейчас на этом устройстве сохранён такой профиль:";
+  document.getElementById("signupFields").style.display="block";
+  document.getElementById("accountName").value=currentAccount.name||"";
+  document.getElementById("accountEmail").value=currentAccount.email||"";
+  document.getElementById("accountName").disabled=true;
+  document.getElementById("accountEmail").disabled=true;
+  document.getElementById("codeFields").style.display="none";
+  document.getElementById("authAction").textContent="Выйти из аккаунта";
+  accountStage="signed";
+ } else {
+  document.getElementById("accountTitle").textContent="Создать аккаунт";
+  document.getElementById("authIntro").textContent="Укажи имя и почту. Мы отправим код подтверждения на электронную почту.";
+  document.getElementById("signupFields").style.display="block";
+  document.getElementById("accountName").disabled=false;
+  document.getElementById("accountEmail").disabled=false;
+  document.getElementById("codeFields").style.display="none";
+  document.getElementById("authAction").textContent="Отправить код";
+  accountStage="details";
+ }
+}
+function closeAccount(){document.getElementById("accountModal").classList.remove("show");}
+async function handleAccount(){
+ const msg=document.getElementById("authMessage");
+ const btn=document.getElementById("authAction");
+ if(accountStage==="signed"){
+  localStorage.removeItem("ks_account");currentAccount=null;updateAccountButton();closeAccount();return;
+ }
+ if(accountStage==="details"){
+  pendingName=document.getElementById("accountName").value.trim();
+  pendingEmail=document.getElementById("accountEmail").value.trim();
+  if(!pendingName || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(pendingEmail)){
+   msg.textContent="Введи имя и корректный адрес электронной почты.";return;
+  }
+  if(!window.emailjs){msg.textContent="Не удалось загрузить EmailJS. Проверь подключение к интернету.";return;}
+  pendingCode=String(Math.floor(100000+Math.random()*900000));
+  btn.disabled=true;btn.textContent="Отправляем...";
+  try{
+   await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
+    to_email:pendingEmail,
+    email:pendingEmail,
+    user_name:pendingName,
+    verification_code:pendingCode,
+    app_name:"KokaStudy AI"
+   });
+   accountStage="code";
+   document.getElementById("signupFields").style.display="none";
+   document.getElementById("codeFields").style.display="block";
+   document.getElementById("authIntro").textContent="Письмо отправлено на "+pendingEmail+". Введи код из письма.";
+   document.getElementById("authAction").textContent="Подтвердить почту";
+   msg.textContent="Письмо отправлено. Проверь входящие и папку «Спам».";
+  }catch(e){
+   msg.textContent="Не удалось отправить письмо. Проверь настройки EmailJS и шаблон.";
+  }finally{btn.disabled=false;}
+ }else if(accountStage==="code"){
+  const entered=document.getElementById("verificationCode").value.trim();
+  if(entered!==pendingCode){msg.textContent="Код не совпадает. Проверь письмо и попробуй ещё раз.";return;}
+  currentAccount={name:pendingName,email:pendingEmail,verified:true};
+  localStorage.setItem("ks_account",JSON.stringify(currentAccount));
+  updateAccountButton();msg.textContent="Почта подтверждена! Аккаунт создан.";
+  btn.textContent="Готово";accountStage="complete";btn.onclick=closeAccount;
+ }else if(accountStage==="complete"){closeAccount();}
+}
+function updateAccountButton(){
+ const b=document.getElementById("accountButton");
+ b.textContent=currentAccount?(currentAccount.name.split(" ")[0]||"Аккаунт"):"Войти";
+}
+document.getElementById("accountModal").addEventListener("click",e=>{if(e.target.id==="accountModal")closeAccount();});
+
 const courses=[
  {id:'en',icon:'🇬🇧',name:'Английский язык',desc:'Слова, простые фразы и грамматика.',level:'Начальный',questions:[
   {q:'Как переводится слово “apple”?',sub:'Выбери правильный перевод.',a:['Яблоко','Апельсин','Банан'],ok:0,why:'Apple — это яблоко.'},
@@ -65,12 +365,35 @@ const courses=[
 let state={xp:Number(localStorage.getItem('ks_xp')||0),streak:Number(localStorage.getItem('ks_streak')||0),done:JSON.parse(localStorage.getItem('ks_done')||'{}')};
 let active=null,index=0,chosen=null,checked=false;
 function save(){localStorage.setItem('ks_xp',state.xp);localStorage.setItem('ks_streak',state.streak);localStorage.setItem('ks_done',JSON.stringify(state.done));}
-function render(){document.getElementById('xp').textContent=state.xp;document.getElementById('streak').textContent=state.streak;document.getElementById('courses').innerHTML=courses.map(c=>{let n=state.done[c.id]||0,p=Math.round(n/3*100);return `<article class="course"><div class="course-top"><span class="emoji">${c.icon}</span><span class="tag">${c.level}</span></div><h3>${c.name}</h3><p>${c.desc}</p><div class="progress"><span style="width:${p}%"></span></div><div class="course-foot"><span>${n}/3 заданий пройдено</span><button class="small" onclick="startLesson('${c.id}')">${n>=3?'Повторить':'Начать'}</button></div></article>`}).join('');}
+let selectedCourseId='math';
+function render(){
+ document.getElementById('xp').textContent=state.xp;
+ document.getElementById('streak').textContent=state.streak;
+ document.getElementById('courses').innerHTML=courses.map(c=>`<article class="course ${c.id===selectedCourseId?'active-course':''}" onclick="selectCourse('${c.id}')"><div class="emoji">${c.icon}</div><h3>${c.name}</h3></article>`).join('');
+ const selected=courses.find(c=>c.id===selectedCourseId)||courses[0];
+ document.getElementById('activeCourseName').textContent=selected.name;
+ document.getElementById('activeCourseDesc').textContent=selected.desc;
+ document.getElementById('activeCourseIcon').textContent=selected.icon;
+ const done=state.done[selected.id]||0;
+ const nodes=[['📘','Знакомство с темой'],['✏️','Тренировка'],['⭐','Проверка знаний'],['🏆','Награда']];
+ document.getElementById('learningPath').innerHTML='<div class="path-line"></div>'+nodes.map((n,i)=>{
+  const isDone=done>=3 && i<4;
+  const isCurrent=i===0 || (i===1 && done>0) || (i===2 && done>1);
+  const cls=isDone?'done':(isCurrent?'current':'locked');
+  const glyph=isDone?'✓':(isCurrent?n[0]:'🔒');
+  const label=isDone?'Пройдено':n[1];
+  return `<div class="path-node-wrap"><button class="path-node ${cls}" onclick="startLesson('${selected.id}')" aria-label="${label}">${glyph}<span class="node-caption">${label}</span></button></div>`;
+ }).join('');
+}
+function selectCourse(id){selectedCourseId=id;render();document.querySelector('.module-banner').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function goToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nav-item').forEach((b,i)=>b.classList.toggle('active',(id==='courses'&&i===0)||(id==='learningPath'&&i===1)));}
+function showAchievements(){alert('🏆 Твои награды скоро появятся здесь! Продолжай проходить уроки и зарабатывать XP.');}
 function startLesson(id){active=courses.find(c=>c.id===id);index=0;chosen=null;checked=false;document.getElementById('lesson').classList.add('active');document.getElementById('lessonCourse').textContent=active.icon+' '+active.name;showQuestion();document.getElementById('lesson').scrollIntoView({behavior:'smooth',block:'start'});}
 function showQuestion(){let q=active.questions[index];chosen=null;checked=false;document.getElementById('stepLabel').textContent=`Задание ${index+1} из ${active.questions.length}`;document.getElementById('lessonProgress').style.width=(index/active.questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('subq').textContent=q.sub;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent='Проверить';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');}
 function choose(i){if(checked)return;chosen=i;document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('nextBtn').disabled=false;}
 function nextQuestion(){let q=active.questions[index];if(!checked){checked=true;let buttons=[...document.querySelectorAll('.answer')];buttons[q.ok].classList.add('correct');if(chosen===q.ok){state.xp+=10;document.getElementById('feedback').textContent='✨ Верно! '+q.why;}else{buttons[chosen].classList.add('wrong');document.getElementById('feedback').textContent='Почти! '+q.why;}save();render();document.getElementById('nextBtn').textContent=index===2?'Завершить урок':'Дальше';return;}if(index<2){index++;showQuestion();}else{state.done[active.id]=3;state.streak=Math.max(1,state.streak);save();render();document.getElementById('lessonProgress').style.width='100%';document.getElementById('question').textContent='Урок завершён! 🎉';document.getElementById('subq').textContent='Ты сделал ещё один шаг в обучении.';document.getElementById('answers').innerHTML='<div class="note">Награда за правильные ответы уже добавлена к твоему опыту. Можешь выбрать другой курс или повторить этот урок.</div>';document.getElementById('feedback').textContent='';document.getElementById('nextBtn').textContent='Выбрать другой курс';document.getElementById('nextBtn').onclick=closeLesson;document.getElementById('nextBtn').disabled=false;}}
 function closeLesson(){document.getElementById('lesson').classList.remove('active');document.getElementById('nextBtn').onclick=nextQuestion;render();document.getElementById('courses').scrollIntoView({behavior:'smooth',block:'start'});}
+updateAccountButton();
 render();
 </script>
 </body></html>
