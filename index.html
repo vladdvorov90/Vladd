@@ -3,58 +3,76 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Учебник с котом — 10 000+ тем</title>
+<title>Учебник с котом — уроки</title>
 <style>
-  :root{--bg:#f6f8ff;--card:#fff;--accent:#7c3aed;--ok:#2f9e44;--err:#e03131;}
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-       background:var(--bg);color:#1c2333;padding:14px;max-width:760px;margin:0 auto;}
-  h1{font-size:18px;text-align:center;margin:6px 0;}
-  .cat{font-size:64px;text-align:center;transition:transform .2s;}
-  .cat.talking{animation:b .5s infinite alternate;}
-  @keyframes b{from{transform:scale(1)}to{transform:scale(1.12)}}
-  .bubble{background:var(--card);border-radius:14px;padding:10px 14px;
-          box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;min-height:40px;font-size:15px;}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
-  .row>*{flex:1;min-width:120px;}
-  select,input{padding:10px;border-radius:10px;border:1px solid #d1d5db;font-size:14px;width:100%;}
-  button{padding:10px 14px;border:none;border-radius:10px;background:var(--accent);
-         color:#fff;font-size:14px;cursor:pointer;}
-  button.sec{background:#eef1ff;color:#1c2333;}
-  button:disabled{opacity:.5;}
-  .card{background:var(--card);border-radius:14px;padding:14px;
-        box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;}
-  .q{font-size:20px;text-align:center;margin:10px 0;min-height:28px;}
-  .meta{font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px;}
-  .rule{background:#ffe066;border-radius:4px;padding:0 2px;}
-  .ok{color:var(--ok);font-weight:600;}
-  .err{color:var(--err);font-weight:600;}
-  .progress{font-size:12px;color:#666;text-align:center;margin-top:6px;}
+  :root { --bg:#f6f8ff; --card:#fff; --accent:#7c3aed; --ok:#2f9e44; --err:#e03131; }
+  * { box-sizing:border-box; transition-timing-function:cubic-bezier(.4,0,.2,1); }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+         background:var(--bg); color:#1c2333; padding:14px; max-width:760px; margin:0 auto; }
+  h1 { font-size:18px; text-align:center; margin:6px 0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .row > * { flex:1; min-width:120px; }
+  .subjects { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; }
+  .subjects button { padding:9px 12px; border:none; border-radius:10px; background:#e7ecff;
+                     color:#1c2333; font-size:13px; cursor:pointer;
+                     transition:transform .15s, background .2s; }
+  .subjects button:active { transform:scale(.95); }
+  .subjects button.active { background:var(--accent); color:#fff; }
+  select, input { padding:10px; border-radius:10px; border:1px solid #d1d5db;
+                  font-size:14px; width:100%; }
+  button.primary { padding:11px 14px; border:none; border-radius:10px; background:var(--accent);
+                   color:#fff; font-size:14px; cursor:pointer;
+                   transition:transform .15s, background .2s; }
+  button.primary:active { transform:scale(.96); }
+  button.primary:disabled { opacity:.5; }
+  button.sec { background:#eef1ff; color:#1c2333; }
+  .dots { display:flex; gap:6px; justify-content:center; margin:10px 0; min-height:14px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#d9dee8;
+         transition:all .35s; }
+  .dot.active { background:var(--accent); transform:scale(1.5); box-shadow:0 0 0 4px rgba(124,58,237,.18); }
+  .dot.correct { background:var(--ok); transform:scale(1.15); }
+  .dot.wrong { background:var(--err); transform:scale(1.15); }
+  .cat { font-size:64px; text-align:center; transition:transform .3s;
+         animation:idle 2s infinite alternate; }
+  @keyframes idle { from { transform:rotate(-1.5deg); } to { transform:rotate(1.5deg); } }
+  .cat.talking { animation:bounce .4s infinite alternate; }
+  @keyframes bounce { from { transform:scale(1) rotate(-3deg); }
+                      to { transform:scale(1.1) rotate(3deg); } }
+  .bubble { background:var(--card); border-radius:14px; padding:10px 14px;
+            box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:10px;
+            min-height:40px; font-size:15px; transition:all .3s; }
+  .card { background:var(--card); border-radius:14px; padding:14px;
+          box-shadow:0 4px 14px rgba(0,0,0,.07); margin-bottom:10px;
+          transition:opacity .3s, transform .3s, background .3s; }
+  .card.fade { opacity:.2; transform:translateY(8px); }
+  .card.flash-ok { background:#d3f9d8; }
+  .card.flash-err { background:#ffe3e3; }
+  .card.hidden { display:none; }
+  .meta { font-size:12px; color:#6b7280; text-align:center; margin-bottom:6px; }
+  .q { font-size:20px; text-align:center; margin:10px 0; min-height:28px;
+       transition:opacity .3s; }
+  .feedback { padding:8px 12px; border-radius:8px; margin-top:8px; font-size:14px; }
+  .feedback.err { background:#fff5f5; color:var(--err); }
+  .progress { font-size:12px; color:#666; text-align:center; margin-top:6px; }
+  #summary { text-align:center; padding:24px 14px; }
+  #summary:not(.hidden) { animation:sumIn .5s ease; }
+  @keyframes sumIn { from { opacity:0; transform:translateY(20px) scale(.95); }
+                     to { opacity:1; transform:translateY(0) scale(1); } }
+  .sum-emoji { font-size:64px; margin-bottom:8px; animation:pop .6s ease; }
+  @keyframes pop { 0% { transform:scale(0); } 60% { transform:scale(1.2); } 100% { transform:scale(1); } }
+  .sum-title { font-size:22px; font-weight:600; margin-bottom:8px; }
+  .sum-stat { font-size:16px; color:#666; margin-bottom:12px; }
+  .sum-bar { height:12px; background:#e5e7eb; border-radius:6px; overflow:hidden; margin:12px 0; }
+  .sum-bar-fill { height:100%; width:0; background:linear-gradient(90deg,var(--accent),#a78bfa);
+                  border-radius:6px; transition:width 1.2s ease; }
 </style>
 </head>
 <body>
   <h1>🐱 Учебник с котом</h1>
 
-  <div class="row">
-    <select id="voiceSel" title="Голос кота"></select>
-  </div>
+  <div class="row"><select id="voiceSel" title="Голос кота"></select></div>
 
-  <div class="row">
-    <button class="sec" data-subj="english">English</button>
-    <button class="sec" data-subj="german">Deutsch</button>
-    <button class="sec" data-subj="russian">Русский</button>
-    <button class="sec" data-subj="math">Математика</button>
-    <button class="sec" data-subj="math_inst">Высшая мат.</button>
-  </div>
-  <div class="row">
-    <button class="sec" data-subj="physics">Физика</button>
-    <button class="sec" data-subj="chemistry">Химия</button>
-    <button class="sec" data-subj="biology">Биология</button>
-    <button class="sec" data-subj="history">История</button>
-    <button class="sec" data-subj="philosophy">Философия</button>
-    <button class="sec" data-subj="economics">Экономика</button>
-    <button class="sec" data-subj="programming">Программирование</button>
-  </div>
+  <div class="subjects" id="subjects"></div>
 
   <div class="row">
     <select id="catSel"></select>
@@ -62,31 +80,41 @@
   </div>
   <div class="row">
     <button id="randomBtn" class="sec">🎲 Случайная тема</button>
-    <button id="startBtn">Начать</button>
+    <button id="startBtn" class="primary">Начать урок</button>
   </div>
 
-  <div class="cat" id="cat">🐱</div>
-  <div class="bubble" id="bubble">Привет! Выбери предмет, тему или нажми «Случайная тема».</div>
+  <div class="dots" id="dots"></div>
 
-  <div class="card">
+  <div class="cat" id="cat">🐱</div>
+  <div class="bubble" id="bubble">Привет! Выбери предмет и нажми «Начать урок».</div>
+
+  <div class="card" id="card">
     <div class="meta" id="meta"></div>
-    <div class="q" id="question">—</div>
+    <div class="q" id="question">Готов к уроку?</div>
     <div id="controls"></div>
+  </div>
+
+  <div class="card hidden" id="summary">
+    <div class="sum-emoji" id="sumEmoji"></div>
+    <div class="sum-title" id="sumTitle"></div>
+    <div class="sum-stat" id="sumStat"></div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="sumBar"></div></div>
+    <button class="primary" id="againBtn" style="margin-top:12px;">Ещё урок</button>
   </div>
 
   <div class="progress" id="progress"></div>
   <div class="progress" id="weak"></div>
-  <div class="progress" id="totalInfo"></div>
 
 <script>
 /* ===================== УТИЛИТЫ ===================== */
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>(s||"").toString().toLowerCase().trim()
   .replace(/ё/g,"е").replace(/[.,!?;:«»"']/g,"").replace(/\s+/g," ");
 const normWord=s=>(s||"").toString().toLowerCase().trim().replace(/[\s\-]/g,"");
 
 /* ===================== STATE ===================== */
-const KEY="edu-app-v2";
+const KEY="edu-app-v3";
 let data=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{topics:{},srs:{}};}catch{return{topics:{},srs:{}};}})();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const getDifficulty=id=>data.topics[id]?.difficulty??2;
@@ -95,7 +123,7 @@ const recordAnswer=(id,ok)=>{const t=data.topics[id]||(data.topics[id]={stats:{}
 const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
 const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
 
-/* ===================== ГОЛОС ===================== */
+/* ===================== ГОЛОС (мужской по умолчанию) ===================== */
 let currentVoice=null;
 function initVoices(){
   const voices=speechSynthesis.getVoices();
@@ -103,9 +131,10 @@ function initVoices(){
   sel.innerHTML="";
   voices.forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o);});
   const ru=voices.filter(v=>/ru/i.test(v.lang));
-  const fem=ru.find(v=>/female|жен|irina|milena|alena|svetlana|elena|tatiana|katerina|amina|katya/i.test(v.name))
-        ||ru.find(v=>/google/i.test(v.name))||ru[0]||voices[0];
-  if(fem){sel.value=fem.name;currentVoice=fem;}
+  const male=ru.find(v=>/dmitry|pavel|yuri|aleks|max|муж|male/i.test(v.name))
+          || ru.find(v=>!/female|жен|irina|milena|alena|svetlana|elena|tatiana|katya|amina/i.test(v.name))
+          || ru[0] || voices[0];
+  if(male){sel.value=male.name;currentVoice=male;}
   sel.onchange=()=>{currentVoice=voices.find(v=>v.name===sel.value)||null;};
 }
 if("speechSynthesis"in window){speechSynthesis.onvoiceschanged=initVoices;initVoices();}
@@ -116,20 +145,21 @@ function say(text,lang){
   const u=new SpeechSynthesisUtterance(text);
   if(currentVoice)u.voice=currentVoice;
   u.lang=lang||currentVoice?.lang||"ru-RU";
-  u.rate=1.0;u.pitch=1.15;
-  document.getElementById("cat").classList.add("talking");
-  u.onend=()=>document.getElementById("cat").classList.remove("talking");
-  u.onerror=()=>document.getElementById("cat").classList.remove("talking");
+  u.rate=0.95; u.pitch=0.75;  // ниже — мужской тембр
+  const cat=document.getElementById("cat");
+  cat.classList.add("talking");
+  u.onend=()=>cat.classList.remove("talking");
+  u.onerror=()=>cat.classList.remove("talking");
   speechSynthesis.speak(u);
 }
 
-/* ===================== КОТ (реплики) ===================== */
+/* ===================== КОТ ===================== */
 const PHRASES={
   start:["Начнём!","Поехали!","Готов? Вперёд!","Я рядом."],
   correct:["Молодец!","Отлично!","Верно!","Так держать!","Точно!"],
-  wrong:["Почти! Попробуем ещё.","Не переживай, разберёмся.","Ошибка — шаг к пониманию.","Давай подумаем вместе."],
+  wrong:["Ничего, идём дальше.","Не переживай.","Бывает. Разберёмся в конце.","Продолжаем."],
   finish:["Ты справился!","Отличная работа!","Урок окончен."],
-  hint:["Подсказка:","Смотри внимательнее:","Попробуй так:"]
+  hint:["Правильный ответ:","Запомни:","Смотри:"]
 };
 let lastSpoke=0;
 const pick=t=>{const a=PHRASES[t]||[];return a[rand(0,a.length-1)];};
@@ -137,7 +167,9 @@ const setBubble=t=>document.getElementById("bubble").textContent=t;
 function react(type,opts={}){
   const now=Date.now();
   if(type==="correct"&&opts.fast&&now-lastSpoke<800)return;
-  const text=opts.text||pick(type);lastSpoke=now;say(text);setBubble(text);return text;
+  const text=opts.text||pick(type);
+  lastSpoke=now; say(text); setBubble(text);
+  return text;
 }
 
 /* ===================== ЧИСЛА ПРОПИСЬЮ ===================== */
@@ -158,11 +190,10 @@ function deNum(n){
   const th=Math.floor(n/1000),r=n%1000;const ts=th===1?"ein":DE_ONES[th];return ts+"tausend"+(r?deNum(r):"");
 }
 
-/* ===================== КАТАЛОГ ===================== */
+/* ===================== КАТАЛОГ (10 000+ тем) ===================== */
 const CATALOG=[];
 const addTopic=(subject,category,title,gen,opts={})=>CATALOG.push({id:subject+":"+CATALOG.length,subject,category,title,gen,...opts});
 
-/* --- Языки: числа и слова --- */
 function numTask(n,word,lang,task){
   const L=lang==="en"?"английски":"немецки";const langCode=lang==="en"?"en-US":"de-DE";
   if(task==="fwd")return{prompt:`Как по-${L} число ${n}?`,answer:word,explain:`${n} = ${word}`};
@@ -185,20 +216,20 @@ function vocabTask(w,t,lang,task){
 for(const[w,t]of EN_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("english","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"en",task));
 for(const[w,t]of DE_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("german","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"de",task));
 
-/* --- Математика (школьная) --- */
+/* --- Математика --- */
 const addSub=(maxA,maxB,op)=>()=>{let a=rand(1,maxA),b=rand(1,maxB);if(op==="-"){if(a<b)[a,b]=[b,a];}const ans=op==="+"?a+b:a-b;return{prompt:`${a} ${op} ${b} = ?`,answer:String(ans),explain:`${a} ${op} ${b} = ${ans}`};};
 const mulGen=(maxA,maxB)=>()=>{const a=rand(2,maxA),b=rand(2,maxB);return{prompt:`${a} × ${b} = ?`,answer:String(a*b),explain:`${a} × ${b} = ${a*b}`};};
 const divGen=(maxB)=>()=>{const b=rand(2,maxB),ans=rand(2,9),a=b*ans;return{prompt:`${a} ÷ ${b} = ?`,answer:String(ans),explain:`${b} × ${ans} = ${a}`};};
 const sqGen=()=>{const n=rand(1,15);return{prompt:`${n}² = ?`,answer:String(n*n),explain:`${n} × ${n} = ${n*n}`};};
 const cubeGen=()=>{const n=rand(1,10);return{prompt:`${n}³ = ?`,answer:String(n*n*n),explain:`${n}×${n}×${n} = ${n*n*n}`};};
 const sqrtGen=()=>{const n=rand(2,15);return{prompt:`√${n*n} = ?`,answer:String(n),explain:`${n}² = ${n*n}`};};
-const fracAddGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);if(a+b>=d){a=1;b=1;}const num=a+b;const gcd=(x,y)=>y?gcd(y,x%y):x;const g=gcd(num,d);return{prompt:`${a}/${d} + ${b}/${d} = ? (несократимая)`,answer:`${num/g}/${d/g}`,explain:`${a+b}/${d} = ${num/g}/${d/g}`};};
-const fracCompareGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);while(a===b)b=rand(1,d-1);return{prompt:`Что больше: ${a}/${d} или ${b}/${d}? (напиши > или <)`,answer:a>b?">":"<",explain:`${a}/${d} ${a>b?">":"<"} ${b}/${d}`};};
+const fracAddGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);if(a+b>=d){a=1;b=1;}const num=a+b;const gcd=(x,y)=>y?gcd(y,x%y):x;const g=gcd(num,d);return{prompt:`${a}/${d} + ${b}/${d} = ?`,answer:`${num/g}/${d/g}`,explain:`${a+b}/${d} = ${num/g}/${d/g}`};};
+const fracCompareGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);while(a===b)b=rand(1,d-1);return{prompt:`Что больше: ${a}/${d} или ${b}/${d}? (> или <)`,answer:a>b?">":"<",explain:`${a}/${d} ${a>b?">":"<"} ${b}/${d}`};};
 const decAddGen=()=>{const a=rand(1,99)/10,b=rand(1,99)/10;return{prompt:`${a} + ${b} = ?`,answer:String(Math.round((a+b)*10)/10),explain:`${a} + ${b} = ${Math.round((a+b)*10)/10}`};};
 const pctGen=()=>{const p=[5,10,20,25,50][rand(0,4)],n=rand(10,200);const ans=Math.round(n*p/100);return{prompt:`${p}% от ${n} = ?`,answer:String(ans),explain:`${n} × ${p}/100 = ${ans}`};};
-const eqLinGen=()=>{const a=rand(2,9),x=rand(1,12),b=rand(1,20);return{prompt:`${a}x + ${b} = ${a*x+b}. Найди x.`,answer:String(x),explain:`${a}x = ${a*x+b-b}; x = ${x}`};};
-const eqMulGen=()=>{const a=rand(2,9),x=rand(1,12);return{prompt:`${a}x = ${a*x}. Найди x.`,answer:String(x),explain:`x = ${a*x} / ${a} = ${x}`};};
-const rectAreaGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Площадь прямоугольника ${a}×${b} = ?`,answer:String(a*b),explain:`S = ${a} × ${b} = ${a*b}`};};
+const eqLinGen=()=>{const a=rand(2,9),x=rand(1,12),b=rand(1,20);return{prompt:`${a}x + ${b} = ${a*x+b}. Найди x.`,answer:String(x),explain:`${a}x = ${a*x}; x = ${x}`};};
+const eqMulGen=()=>{const a=rand(2,9),x=rand(1,12);return{prompt:`${a}x = ${a*x}. Найди x.`,answer:String(x),explain:`x = ${a*x}/${a} = ${x}`};};
+const rectAreaGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Площадь прямоугольника ${a}×${b} = ?`,answer:String(a*b),explain:`S = ${a}×${b} = ${a*b}`};};
 const rectPerGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Периметр прямоугольника ${a}×${b} = ?`,answer:String(2*(a+b)),explain:`P = 2(${a}+${b}) = ${2*(a+b)}`};};
 const triAreaGen=()=>{const a=rand(2,20),h=rand(2,20);const ans=a*h/2;return{prompt:`Площадь треугольника: основание ${a}, высота ${h} = ?`,answer:String(ans),explain:`S = ${a}×${h}/2 = ${ans}`};};
 const pythGen=()=>{const tri=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25]];const[a,b,c]=tri[rand(0,tri.length-1)];return{prompt:`Катеты ${a} и ${b}. Гипотенуза = ?`,answer:String(c),explain:`c = √(${a}²+${b}²) = ${c}`};};
@@ -261,279 +292,45 @@ for(const[c,t,g]of MATH_INST)addTopic("math_inst",c,t,g);
 
 /* --- Институт: Q/A банки --- */
 const QA={
-  physics:[
-    ["Формула второго закона Ньютона","F=ma"],
-    ["Единица силы в СИ","ньютон"],
-    ["Формула кинетической энергии","E=mv²/2"],
-    ["Формула потенциальной энергии","E=mgh"],
-    ["Формула импульса","p=mv"],
-    ["Формула давления","p=F/S"],
-    ["Формула плотности","ρ=m/V"],
-    ["Формула работы","A=Fs"],
-    ["Формула мощности","N=A/t"],
-    ["Закон Ома","I=U/R"],
-    ["Формула мощности тока","P=UI"],
-    ["Количество теплоты при нагреве","Q=cmΔT"],
-    ["Скорость волны","v=λf"],
-    ["Период колебаний","T=1/f"],
-    ["Формула линзы (тонкая)","1/F=1/d+1/f"],
-    ["Закон всемирного тяготения","F=Gm₁m₂/r²"],
-    ["Формула центростремительного ускорения","a=v²/r"],
-    ["Ускорение свободного падения (≈)","9.8 м/с²"],
-    ["Единица энергии в СИ","джоуль"],
-    ["Единица мощности в СИ","ватт"]
-  ],
-  chemistry:[
-    ["Формула количества вещества","n=m/M"],
-    ["Число Авогадро","6.02×10²³"],
-    ["Молярный объём газа при н.у.","22.4 л/моль"],
-    ["Формула концентрации","C=n/V"],
-    ["Формула массовой доли","w=m(в-ва)/m(р-ра)"],
-    ["pH нейтральной среды","7"],
-    ["Формула воды","H₂O"],
-    ["Формула поваренной соли","NaCl"],
-    ["Формула углекислого газа","CO₂"],
-    ["Формула серной кислоты","H₂SO₄"],
-    ["Формула аммиака","NH₃"],
-    ["Формула метана","CH₄"],
-    ["Валентность кислорода (обычно)","2"],
-    ["Валентность водорода","1"],
-    ["Атомный номер углерода","6"],
-    ["Атомный номер кислорода","8"],
-    ["Атомный номер железа","26"],
-    ["Символ натрия","Na"],
-    ["Символ калия","K"],
-    ["Символ кальция","Ca"]
-  ],
-  biology:[
-    ["Основная единица жизни","клетка"],
-    ["Молекула наследственности","ДНК"],
-    ["Органоид — «энергостанция» клетки","митохондрия"],
-    ["Процесс синтеза органики на свету","фотосинтез"],
-    ["Газ, поглощаемый при фотосинтезе","CO₂"],
-    ["Газ, выделяемый при фотосинтезе","O₂"],
-    ["Число хромосом у человека","46"],
-    ["Основной пигмент крови","гемоглобин"],
-    ["Орган, качающий кровь","сердце"],
-    ["Орган дыхания у человека","лёгкие"],
-    ["Орган фильтрации крови","почки"],
-    ["Клетки для иммунитета","лейкоциты"],
-    ["Клетки для переноса кислорода","эритроциты"],
-    ["Наука о наследственности","генетика"],
-    ["Основной источник энергии клетки","АТФ"],
-    ["Органоид синтеза белка","рибосома"],
-    ["Органоид с ДНК (кроме ядра)","митохондрия"],
-    ["Тип деления половых клеток","мейоз"],
-    ["Тип деления соматических клеток","митоз"],
-    ["Группа крови «универсальный донор»","I (0)"]
-  ],
-  history:[
-    ["Год начала Второй мировой войны","1939"],
-    ["Год окончания Второй мировой войны","1945"],
-    ["Год Великой Октябрьской революции","1917"],
-    ["Год падения Берлинской стены","1989"],
-    ["Год открытия Америки Колумбом","1492"],
-    ["Год начала Первой мировой войны","1914"],
-    ["Год окончания Первой мировой войны","1918"],
-    ["Год распада СССР","1991"],
-    ["Год основания Санкт-Петербурга","1703"],
-    ["Год Полтавской битвы","1709"],
-    ["Год Бородинского сражения","1812"],
-    ["Год отмены крепостного права в России","1861"],
-    ["Год Куликовской битвы","1380"],
-    ["Год взятия Константинополя турками","1453"],
-    ["Год Французской революции","1789"],
-    ["Год Великой депрессии (начало)","1929"],
-    ["Год первого полёта человека в космос","1961"],
-    ["Год высадки на Луну","1969"],
-    ["Год изобретения печатного станка Гутенбергом","1440"],
-    ["Год подписания Декларации независимости США","1776"]
-  ],
-  philosophy:[
-    ["Автор «Государства»","Платон"],
-    ["Автор «Никомаховой этики»","Аристотель"],
-    ["Автор «Критики чистого разума»","Кант"],
-    ["Автор «Так говорил Заратустра»","Ницше"],
-    ["Автор «Левиафана»","Гоббс"],
-    ["Автор «Об общественном договоре»","Руссо"],
-    ["Автор «Бытие и время»","Хайдеггер"],
-    ["Автор «Капитала»","Маркс"],
-    ["Автор «Республики» (диалог)","Платон"],
-    ["Понятие «бытие» изучает","онтология"],
-    ["Наука о познании","гносеология"],
-    ["Наука о морали","этика"],
-    ["Наука о красоте","эстетика"],
-    ["Автор «Я мыслю, следовательно, существую»","Декарт"],
-    ["Автор «Опыт о человеческом разумении»","Локк"]
-  ],
-  economics:[
-    ["Закон спроса: при росте цены спрос","падает"],
-    ["Закон предложения: при росте цены предложение","растёт"],
-    ["Формула прибыли","π=TR−TC"],
-    ["Формула выручки","TR=P×Q"],
-    ["ВВП расшифровывается","валовый внутренний продукт"],
-    ["Инфляция — это","рост общего уровня цен"],
-    ["Формула эластичности спроса по цене","(ΔQ/Q)/(ΔP/P)"],
-    ["Центральный банк отвечает за","денежно-кредитную политику"],
-    ["Основной налог на доходы физлиц в РФ","НДФЛ"],
-    ["Ставка НДФЛ в РФ (базовая)","13%"],
-    ["Формула средних издержек","AC=TC/Q"],
-    ["Формула предельных издержек","MC=ΔTC/ΔQ"],
-    ["Рыночная структура с одним продавцом","монополия"],
-    ["Рыночная структура со многими продавцами","конкуренция"],
-    ["Функция денег «мера стоимости» — это","измерение ценности"]
-  ],
-  programming:[
-    ["Сложность бинарного поиска","O(log n)"],
-    ["Сложность пузырьковой сортировки","O(n²)"],
-    ["Сложность быстрой сортировки (средняя)","O(n log n)"],
-    ["Структура данных LIFO","стек"],
-    ["Структура данных FIFO","очередь"],
-    ["Структура данных «ключ-значение»","хеш-таблица"],
-    ["Что делает return","возвращает значение из функции"],
-    ["Цикл с условием входа","while"],
-    ["Цикл с известным числом итераций","for"],
-    ["Рекурсия — это","вызов функцией самой себя"],
-    ["Тип данных для целых чисел в JS","number"],
-    ["Тип данных для строк в JS","string"],
-    ["Оператор строгого равенства в JS","==="],
-    ["Что выведет: console.log(2+2)","4"],
-    ["Что выведет: typeof []","object"],
-    ["HTTP-метод для получения данных","GET"],
-    ["HTTP-метод для отправки данных","POST"],
-    ["Код состояния «OK»","200"],
-    ["Код состояния «Not Found»","404"],
-    ["Код состояния «Internal Server Error»","500"]
-  ],
-  english_grammar:[
-    ["Present Simple: he ___ (go) to school","goes"],
-    ["Past Simple: I ___ (see) him yesterday","saw"],
-    ["Future Simple: I ___ (call) you","will call"],
-    ["Present Continuous: She ___ (read) now","is reading"],
-    ["Present Perfect: They ___ (finish) the task","have finished"],
-    ["Past Perfect: He ___ (leave) before I came","had left"],
-    ["Conditional I: If it rains, I ___ stay home","will"],
-    ["Conditional II: If I were you, I ___ go","would"],
-    ["Passive: The book ___ (write) in 1990","was written"],
-    ["Article: ___ sun rises in the east","The"],
-    ["Article: I have ___ cat","a"],
-    ["Article: She is ___ doctor","a"],
-    ["Plural of child","children"],
-    ["Plural of mouse","mice"],
-    ["Comparative of good","better"],
-    ["Superlative of bad","worst"],
-    ["Preposition: depend ___","on"],
-    ["Preposition: interested ___","in"],
-    ["Preposition: good ___ math","at"],
-    ["Modal: You ___ smoke here (запрет)","mustn't"],
-    ["Modal: She ___ swim very well (умеет)","can"],
-    ["Question: ___ you like tea?","Do"],
-    ["Question: Where ___ he live?","does"],
-    ["Tag: You are tired, ___?","aren't you"],
-    ["Tag: She doesn't know, ___?","does she"]
-  ],
-  german_grammar:[
-    ["Артикль: ___ Mann (муж.)","der"],
-    ["Артикль: ___ Frau (жен.)","die"],
-    ["Артикль: ___ Kind (ср.)","das"],
-    ["Винительный падеж: ich sehe ___ Mann","den"],
-    ["Дательный падеж: ich gebe ___ Frau das Buch","der"],
-    ["Родительный падеж: das Buch ___ Mannes","des"],
-    ["Множественное число: das Kind → ___","die Kinder"],
-    ["Множественное число: der Tisch → ___","die Tische"],
-    ["Спряжение: ich ___ (gehen)","gehe"],
-    ["Спряжение: du ___ (gehen)","gehst"],
-    ["Спряжение: er ___ (gehen)","geht"],
-    ["Спряжение: wir ___ (gehen)","gehen"],
-    ["Perfekt: ich ___ gegangen","bin"],
-    ["Perfekt: ich ___ gemacht","habe"],
-    ["Präteritum: ich ___ (sein)","war"],
-    ["Präteritum: ich ___ (haben)","hatte"],
-    ["Модальный: ich ___ (können) schwimmen","kann"],
-    ["Модальный: du ___ (müssen) gehen","musst"],
-    ["Отрицание: ich habe ___ Zeit","keine"],
-    ["Предлог: ich fahre ___ Berlin","nach"],
-    ["Предлог: ich wohne ___ Berlin","in"],
-    ["Предлог: ich komme ___ Russland","aus"],
-    ["Порядок слов: Gestern ___ ich ins Kino","ging"],
-    ["Придаточное: ..., weil ich müde ___","bin"],
-    ["Вопрос: ___ heißt du?","Wie"]
-  ],
-  russian:[
-    ["Найди подлежащее: «Мама мыла раму»","мама"],
-    ["Найди сказуемое: «Кот пьёт молоко»","пьёт"],
-    ["Найди подлежащее: «Дети играют во дворе»","дети"],
-    ["Найди сказуемое: «Я читаю книгу»","читаю"],
-    ["Найди дополнение: «Мама мыла раму»","раму"],
-    ["Найди обстоятельство: «Дети играют во дворе»","во дворе"],
-    ["Вставь букву: ж_знь","и"],
-    ["Вставь букву: ч_до","у"],
-    ["Вставь букву: щ_ка","у"],
-    ["Вставь букву: ч_ща","а"],
-    ["Вставь букву: ш_на","и"],
-    ["Вставь букву: ж_раф","и"],
-    ["Как пишется: (жи/шы)","жи"],
-    ["Как пишется: (ча/чя)","ча"],
-    ["Как пишется: (щу/щю)","щу"],
-    ["Корень в слове «лесник»","лес"],
-    ["Приставка в слове «пришёл»","при"],
-    ["Суффикс в слове «домик»","ик"],
-    ["Окончание в слове «книга»","а"],
-    ["Сколько звуков в слове «ёж»","3"],
-    ["Сколько букв в слове «ёж»","2"],
-    ["Сколько слогов в слове «молоко»","3"],
-    ["Ударение в слове «звонит» на","и"],
-    ["Ударение в слове «торты» на","о"],
-    ["Ударение в слове «красивее» на","и"]
-  ]
+  physics:[["Формула второго закона Ньютона","F=ma"],["Единица силы в СИ","ньютон"],["Формула кинетической энергии","E=mv²/2"],["Формула потенциальной энергии","E=mgh"],["Формула импульса","p=mv"],["Формула давления","p=F/S"],["Формула плотности","ρ=m/V"],["Формула работы","A=Fs"],["Формула мощности","N=A/t"],["Закон Ома","I=U/R"],["Формула мощности тока","P=UI"],["Количество теплоты при нагреве","Q=cmΔT"],["Скорость волны","v=λf"],["Период колебаний","T=1/f"],["Формула тонкой линзы","1/F=1/d+1/f"],["Закон всемирного тяготения","F=Gm₁m₂/r²"],["Центростремительное ускорение","a=v²/r"],["Ускорение свободного падения","9.8 м/с²"],["Единица энергии в СИ","джоуль"],["Единица мощности в СИ","ватт"]],
+  chemistry:[["Формула количества вещества","n=m/M"],["Число Авогадро","6.02×10²³"],["Молярный объём газа при н.у.","22.4 л/моль"],["Формула концентрации","C=n/V"],["Формула массовой доли","w=m(в-ва)/m(р-ра)"],["pH нейтральной среды","7"],["Формула воды","H₂O"],["Формула поваренной соли","NaCl"],["Формула углекислого газа","CO₂"],["Формула серной кислоты","H₂SO₄"],["Формула аммиака","NH₃"],["Формула метана","CH₄"],["Валентность кислорода","2"],["Валентность водорода","1"],["Атомный номер углерода","6"],["Атомный номер кислорода","8"],["Атомный номер железа","26"],["Символ натрия","Na"],["Символ калия","K"],["Символ кальция","Ca"]],
+  biology:[["Основная единица жизни","клетка"],["Молекула наследственности","ДНК"],["Органоид «энергостанция»","митохондрия"],["Процесс синтеза органики на свету","фотосинтез"],["Газ, поглощаемый при фотосинтезе","CO₂"],["Газ, выделяемый при фотосинтезе","O₂"],["Число хромосом у человека","46"],["Основной пигмент крови","гемоглобин"],["Орган, качающий кровь","сердце"],["Орган дыхания у человека","лёгкие"],["Орган фильтрации крови","почки"],["Клетки для иммунитета","лейкоциты"],["Клетки для переноса кислорода","эритроциты"],["Наука о наследственности","генетика"],["Основной источник энергии клетки","АТФ"],["Органоид синтеза белка","рибосома"],["Тип деления половых клеток","мейоз"],["Тип деления соматических клеток","митоз"],["Группа крови «универсальный донор»","I (0)"],["Что изучает ботаника","растения"]],
+  history:[["Год начала Второй мировой войны","1939"],["Год окончания Второй мировой войны","1945"],["Год Октябрьской революции","1917"],["Год падения Берлинской стены","1989"],["Год открытия Америки Колумбом","1492"],["Год начала Первой мировой","1914"],["Год окончания Первой мировой","1918"],["Год распада СССР","1991"],["Год основания Санкт-Петербурга","1703"],["Год Полтавской битвы","1709"],["Год Бородинского сражения","1812"],["Год отмены крепостного права","1861"],["Год Куликовской битвы","1380"],["Год взятия Константинополя","1453"],["Год Французской революции","1789"],["Год начала Великой депрессии","1929"],["Год первого полёта в космос","1961"],["Год высадки на Луну","1969"],["Год изобретения печатного станка","1440"],["Год Декларации независимости США","1776"]],
+  philosophy:[["Автор «Государства»","Платон"],["Автор «Никомаховой этики»","Аристотель"],["Автор «Критики чистого разума»","Кант"],["Автор «Так говорил Заратустра»","Ницше"],["Автор «Левиафана»","Гоббс"],["Автор «Об общественном договоре»","Руссо"],["Автор «Бытие и время»","Хайдеггер"],["Автор «Капитала»","Маркс"],["Понятие «бытие» изучает","онтология"],["Наука о познании","гносеология"],["Наука о морали","этика"],["Наука о красоте","эстетика"],["Автор «Я мыслю, следовательно, существую»","Декарт"],["Автор «Опыт о человеческом разумении»","Локк"],["Автор «Республики»","Платон"]],
+  economics:[["Закон спроса: при росте цены спрос","падает"],["Закон предложения: при росте цены предложение","растёт"],["Формула прибыли","π=TR−TC"],["Формула выручки","TR=P×Q"],["ВВП расшифровывается","валовый внутренний продукт"],["Инфляция — это","рост общего уровня цен"],["Формула эластичности спроса","(ΔQ/Q)/(ΔP/P)"],["Центральный банк отвечает за","денежно-кредитную политику"],["Основной налог на доходы физлиц в РФ","НДФЛ"],["Ставка НДФЛ в РФ (базовая)","13%"],["Формула средних издержек","AC=TC/Q"],["Формула предельных издержек","MC=ΔTC/ΔQ"],["Рыночная структура с одним продавцом","монополия"],["Рыночная структура со многими продавцами","конкуренция"],["Функция денег «мера стоимости»","измерение ценности"]],
+  programming:[["Сложность бинарного поиска","O(log n)"],["Сложность пузырьковой сортировки","O(n²)"],["Сложность быстрой сортировки","O(n log n)"],["Структура данных LIFO","стек"],["Структура данных FIFO","очередь"],["Структура данных «ключ-значение»","хеш-таблица"],["Что делает return","возвращает значение из функции"],["Цикл с условием входа","while"],["Цикл с известным числом итераций","for"],["Рекурсия — это","вызов функцией самой себя"],["Тип данных для целых чисел в JS","number"],["Тип данных для строк в JS","string"],["Оператор строгого равенства в JS","==="],["Что выведет: console.log(2+2)","4"],["Что выведет: typeof []","object"],["HTTP-метод для получения данных","GET"],["HTTP-метод для отправки данных","POST"],["Код состояния «OK»","200"],["Код состояния «Not Found»","404"],["Код состояния «Internal Server Error»","500"]],
+  english_grammar:[["Present Simple: he ___ (go) to school","goes"],["Past Simple: I ___ (see) him yesterday","saw"],["Future Simple: I ___ (call) you","will call"],["Present Continuous: She ___ (read) now","is reading"],["Present Perfect: They ___ (finish) the task","have finished"],["Past Perfect: He ___ (leave) before I came","had left"],["Conditional I: If it rains, I ___ stay home","will"],["Conditional II: If I were you, I ___ go","would"],["Passive: The book ___ (write) in 1990","was written"],["Article: ___ sun rises in the east","The"],["Article: I have ___ cat","a"],["Article: She is ___ doctor","a"],["Plural of child","children"],["Plural of mouse","mice"],["Comparative of good","better"],["Superlative of bad","worst"],["Preposition: depend ___","on"],["Preposition: interested ___","in"],["Preposition: good ___ math","at"],["Modal: You ___ smoke here (запрет)","mustn't"],["Modal: She ___ swim very well (умеет)","can"],["Question: ___ you like tea?","Do"],["Question: Where ___ he live?","does"],["Tag: You are tired, ___?","aren't you"],["Tag: She doesn't know, ___?","does she"]],
+  german_grammar:[["Артикль: ___ Mann (муж.)","der"],["Артикль: ___ Frau (жен.)","die"],["Артикль: ___ Kind (ср.)","das"],["Винительный: ich sehe ___ Mann","den"],["Дательный: ich gebe ___ Frau das Buch","der"],["Родительный: das Buch ___ Mannes","des"],["Множественное: das Kind → ___","die Kinder"],["Множественное: der Tisch → ___","die Tische"],["Спряжение: ich ___ (gehen)","gehe"],["Спряжение: du ___ (gehen)","gehst"],["Спряжение: er ___ (gehen)","geht"],["Спряжение: wir ___ (gehen)","gehen"],["Perfekt: ich ___ gegangen","bin"],["Perfekt: ich ___ gemacht","habe"],["Präteritum: ich ___ (sein)","war"],["Präteritum: ich ___ (haben)","hatte"],["Модальный: ich ___ (können) schwimmen","kann"],["Модальный: du ___ (müssen) gehen","musst"],["Отрицание: ich habe ___ Zeit","keine"],["Предлог: ich fahre ___ Berlin","nach"],["Предлог: ich wohne ___ Berlin","in"],["Предлог: ich komme ___ Russland","aus"],["Порядок: Gestern ___ ich ins Kino","ging"],["Придаточное: ..., weil ich müde ___","bin"],["Вопрос: ___ heißt du?","Wie"]],
+  russian:[["Подлежащее: «Мама мыла раму»","мама"],["Сказуемое: «Кот пьёт молоко»","пьёт"],["Подлежащее: «Дети играют во дворе»","дети"],["Сказуемое: «Я читаю книгу»","читаю"],["Дополнение: «Мама мыла раму»","раму"],["Обстоятельство: «Дети играют во дворе»","во дворе"],["Вставь букву: ж_знь","и"],["Вставь букву: ч_до","у"],["Вставь букву: щ_ка","у"],["Вставь букву: ч_ща","а"],["Вставь букву: ш_на","и"],["Вставь букву: ж_раф","и"],["Как пишется: (жи/шы)","жи"],["Как пишется: (ча/чя)","ча"],["Как пишется: (щу/щю)","щу"],["Корень в слове «лесник»","лес"],["Приставка в слове «пришёл»","при"],["Суффикс в слове «домик»","ик"],["Окончание в слове «книга»","а"],["Сколько звуков в слове «ёж»","3"],["Сколько букв в слове «ёж»","2"],["Сколько слогов в слове «молоко»","3"],["Ударение в слове «звонит» на","и"],["Ударение в слове «торты» на","о"],["Ударение в слове «красивее» на","и"]]
 };
 for(const[subj,items]of Object.entries(QA)){
   for(const[q,a]of items)addTopic(subj,"Теория",q,()=>({prompt:q,answer:a,explain:`Ответ: ${a}`}));
 }
 
-/* ===================== ДВИЖОК ===================== */
-async function runStep(step,ctx){
-  const t0=Date.now();
-  const result=await step.input();
-  const elapsed=Date.now()-t0;
-  const checked=step.check(result.answer);
-  const correct=checked.correct;
-  recordAnswer(ctx.topicId,correct);
-  if(correct)react("correct",{fast:elapsed<1200});
-  else{react("wrong");if(checked.explain)react("hint",{text:checked.explain});}
-  const d=getDifficulty(ctx.topicId);
-  if(!correct&&ctx.consecutiveWrong+1>=2){setDifficulty(ctx.topicId,d-1);ctx.consecutiveWrong=0;ctx.consecutiveCorrect=0;}
-  else if(correct&&ctx.consecutiveCorrect+1>=3){setDifficulty(ctx.topicId,d+1);ctx.consecutiveCorrect=0;ctx.consecutiveWrong=0;}
-  else{ctx.consecutiveWrong=correct?0:ctx.consecutiveWrong+1;ctx.consecutiveCorrect=correct?ctx.consecutiveCorrect+1:0;}
-  return correct;
-}
-const makeCtx=topicId=>({topicId,consecutiveWrong:0,consecutiveCorrect:0});
-
-/* ===================== UI ===================== */
-const catSel=document.getElementById("catSel");
-const topicSel=document.getElementById("topicSel");
-const questionEl=document.getElementById("question");
-const controls=document.getElementById("controls");
-const metaEl=document.getElementById("meta");
-const progressEl=document.getElementById("progress");
-const weakEl=document.getElementById("weak");
-const totalInfo=document.getElementById("totalInfo");
-const bubbleEl=document.getElementById("bubble");
-
-document.getElementById("totalInfo").textContent="Всего тем в каталоге: "+CATALOG.length.toLocaleString("ru");
-
-let currentSubject=null;
-let currentTopic=null;
-let currentCtx=null;
-
-document.querySelectorAll("[data-subj]").forEach(b=>{
+/* ===================== ПРЕДМЕТЫ ===================== */
+const SUBJECTS=[
+  {id:'english',name:'English'},{id:'german',name:'Deutsch'},{id:'russian',name:'Русский'},
+  {id:'math',name:'Математика'},{id:'math_inst',name:'Высшая мат.'},{id:'physics',name:'Физика'},
+  {id:'chemistry',name:'Химия'},{id:'biology',name:'Биология'},{id:'history',name:'История'},
+  {id:'philosophy',name:'Философия'},{id:'economics',name:'Экономика'},{id:'programming',name:'Программирование'}
+];
+const subjBox=document.getElementById("subjects");
+SUBJECTS.forEach(s=>{
+  const b=document.createElement("button");
+  b.dataset.subj=s.id; b.textContent=s.name;
   b.onclick=()=>{
-    document.querySelectorAll("[data-subj]").forEach(x=>x.classList.remove("active"));
+    subjBox.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
-    currentSubject=b.dataset.subj;
+    currentSubject=s.id;
     fillCategories();
   };
+  subjBox.appendChild(b);
 });
+
+/* ===================== КАТЕГОРИИ/ТЕМЫ ===================== */
+const catSel=document.getElementById("catSel");
+const topicSel=document.getElementById("topicSel");
+let currentSubject=null;
 
 function fillCategories(){
   const cats=[...new Set(CATALOG.filter(t=>t.subject===currentSubject).map(t=>t.category))];
@@ -549,89 +346,213 @@ function fillTopics(){
   const cap=list.length>400?list.slice(0,400):list;
   cap.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.title;topicSel.appendChild(o);});
   if(list.length>400){
-    const o=document.createElement("option");o.value="__random__";o.textContent=`🎲 Случайная из ${list.length}`;topicSel.appendChild(o);
+    const o=document.createElement("option");o.value="__random__";o.textContent=`🎲 Случайная из ${list.length}`;
+    topicSel.appendChild(o);
   }
 }
 
+/* ===================== УРОК ===================== */
+let lesson=null;
+let lessonGen=0;
+const dotsEl=document.getElementById("dots");
+const cardEl=document.getElementById("card");
+const questionEl=document.getElementById("question");
+const controlsEl=document.getElementById("controls");
+const metaEl=document.getElementById("meta");
+const summaryEl=document.getElementById("summary");
+const bubbleEl=document.getElementById("bubble");
+
+function setupDots(count){
+  dotsEl.innerHTML="";
+  for(let i=0;i<count;i++){
+    const d=document.createElement("div"); d.className="dot"; dotsEl.appendChild(d);
+  }
+}
+function updateDots(){
+  [...dotsEl.children].forEach(d=>d.classList.remove("active"));
+  if(lesson && lesson.current<dotsEl.children.length){
+    dotsEl.children[lesson.current].classList.add("active");
+  }
+}
+function markDot(i,type){
+  const dots=dotsEl.children;
+  if(dots[i]){dots[i].classList.remove("active");dots[i].classList.add(type);}
+}
+
+async function startLesson(topic){
+  const gen=++lessonGen;
+  const count=rand(3,5);
+  lesson={
+    topic,
+    tasks:Array.from({length:count},()=>topic.gen()),
+    current:0,
+    correct:0,
+    failed:[],
+    total:count
+  };
+  summaryEl.classList.add("hidden");
+  cardEl.classList.remove("hidden");
+  setupDots(count);
+
+  react("start");
+  await delay(700);
+  if(gen!==lessonGen)return;
+
+  /* Основной цикл */
+  for(let i=0;i<count;i++){
+    if(gen!==lessonGen)return;
+    lesson.current=i;
+    updateDots();
+    metaEl.textContent=`${topic.category} • Вопрос ${i+1} из ${count}`;
+    await delay(250);
+    if(gen!==lessonGen)return;
+
+    const ok=await doTask(lesson.tasks[i],topic,false);
+    if(ok){lesson.correct++;markDot(i,"correct");react("correct");}
+    else{lesson.failed.push(lesson.tasks[i]);markDot(i,"wrong");react("wrong");}
+    updateProgress(topic.subject);
+    await delay(1300);
+  }
+
+  /* Разбор ошибок */
+  if(lesson.failed.length>0 && gen===lessonGen){
+    setBubble(`Разберём ошибки (${lesson.failed.length}) 🔍`);
+    say("Давай разберём ошибки");
+    await delay(1800);
+    if(gen!==lessonGen)return;
+
+    setupDots(lesson.failed.length);
+    for(let i=0;i<lesson.failed.length;i++){
+      if(gen!==lessonGen)return;
+      lesson.current=i;
+      updateDots();
+      metaEl.textContent=`🔍 Разбор: ${i+1} из ${lesson.failed.length}`;
+      await delay(250);
+      if(gen!==lessonGen)return;
+
+      const task=topic.gen(); // свежий вариант
+      const ok=await doTask(task,topic,true);
+      markDot(i,ok?"correct":"wrong");
+      if(ok)react("correct"); else react("wrong");
+      await delay(1300);
+    }
+  }
+
+  if(gen===lessonGen) showSummary();
+}
+
+async function doTask(task,topic,isReview){
+  /* 1. Показать задание */
+  cardEl.classList.add("fade");
+  await delay(280);
+
+  questionEl.textContent=task.prompt;
+  controlsEl.innerHTML="";
+
+  if(task.audio){
+    const b=document.createElement("button");
+    b.className="primary sec"; b.textContent="🔊 Озвучить";
+    b.onclick=()=>say(task.audio,task.lang);
+    controlsEl.appendChild(b);
+  }
+  const inp=document.createElement("input");
+  inp.id="answer"; inp.placeholder="Твой ответ"; inp.autocomplete="off";
+  controlsEl.appendChild(inp);
+  const btn=document.createElement("button");
+  btn.id="submit"; btn.className="primary"; btn.textContent="Ответить";
+  controlsEl.appendChild(btn);
+
+  cardEl.classList.remove("fade");
+  if(task.audio)setTimeout(()=>say(task.audio,task.lang),400);
+  setTimeout(()=>inp.focus(),300);
+
+  /* 2. Ждать ответа */
+  const ok=await new Promise(resolve=>{
+    const check=()=>{
+      const a=norm(inp.value), b=norm(task.answer);
+      const isLang=task.lang||topic.subject==="english"||topic.subject==="german";
+      const correct=isLang ? normWord(inp.value)===normWord(task.answer) : a===b;
+      recordAnswer(topic.id,correct);
+      inp.disabled=true; btn.disabled=true;
+      resolve(correct);
+    };
+    btn.onclick=check;
+    inp.onkeydown=e=>{if(e.key==="Enter")check();};
+  });
+
+  /* 3. Обратная связь */
+  cardEl.classList.add(ok?"flash-ok":"flash-err");
+  if(!ok && task.explain){
+    const fb=document.createElement("div");
+    fb.className="feedback err"; fb.textContent=task.explain;
+    controlsEl.appendChild(fb);
+    react("hint",{text:task.explain});
+  }
+
+  await delay(1300);
+
+  cardEl.classList.remove("flash-ok","flash-err");
+  cardEl.classList.add("fade");
+  await delay(280);
+
+  return ok;
+}
+
+function showSummary(){
+  cardEl.classList.add("hidden");
+  summaryEl.classList.remove("hidden");
+
+  const pct=Math.round(lesson.correct/lesson.tasks.length*100);
+  document.getElementById("sumEmoji").textContent = pct>=80?'🎉':pct>=50?'👍':'💪';
+  document.getElementById("sumTitle").textContent =
+    pct>=80?'Отличная работа!':pct>=50?'Хороший результат!':'Не сдавайся!';
+  document.getElementById("sumStat").textContent =
+    `${lesson.correct} из ${lesson.tasks.length} правильно (${pct}%)`;
+
+  const bar=document.getElementById("sumBar");
+  bar.style.width="0%";
+  requestAnimationFrame(()=>{ setTimeout(()=>{ bar.style.width=pct+"%"; },100); });
+
+  react(pct>=80?"finish":"correct");
+
+  document.getElementById("againBtn").onclick=()=>{
+    summaryEl.classList.add("hidden");
+    startLesson(lesson.topic);
+  };
+}
+
+function updateProgress(subject){
+  const s=getStats(lesson.topic.id);
+  const pct=s.total?Math.round(s.correct/s.total*100):0;
+  document.getElementById("progress").textContent=
+    `Правильно: ${s.correct}/${s.total} (${pct}%)`;
+  const weak=getWeakTopics();
+  document.getElementById("weak").textContent=
+    weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
+}
+
+/* ===================== КНОПКИ ===================== */
 document.getElementById("randomBtn").onclick=()=>{
   if(!currentSubject){react("start");return;}
   const pool=CATALOG.filter(t=>t.subject===currentSubject);
   const t=pool[rand(0,pool.length-1)];
-  startTopic(t);
+  startLesson(t);
 };
-
 document.getElementById("startBtn").onclick=()=>{
   if(!currentSubject){react("start");return;}
   const id=topicSel.value;
   if(id==="__random__"){
     const pool=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
-    startTopic(pool[rand(0,pool.length-1)]);
+    startLesson(pool[rand(0,pool.length-1)]);
     return;
   }
   const t=CATALOG.find(x=>x.id===id);
-  if(t)startTopic(t);
+  if(t)startLesson(t);
 };
 
-function clearControls(){controls.innerHTML="";}
-
-function startTopic(topic){
-  currentTopic=topic;
-  currentCtx=makeCtx(topic.id);
-  react("start");
-  metaEl.textContent=`${topic.subject} • ${topic.category} • ${topic.title}`;
-  const problem=topic.gen();
-
-  questionEl.textContent=problem.prompt;
-
-  clearControls();
-
-  if(problem.audio){
-    const btn=document.createElement("button");
-    btn.className="sec";btn.textContent="🔊 Озвучить";
-    btn.onclick=()=>say(problem.audio,problem.lang);
-    controls.appendChild(btn);
-    setTimeout(()=>say(problem.audio,problem.lang),600);
-  }
-
-  const inp=document.createElement("input");
-  inp.id="answer";inp.placeholder="Твой ответ";
-  controls.appendChild(inp);
-
-  const btn=document.createElement("button");
-  btn.id="submit";btn.textContent="Ответить";
-  controls.appendChild(btn);
-
-  const step={
-    prompt:problem.prompt,
-    input(){return new Promise(resolve=>{btn.onclick=()=>resolve({answer:inp.value});});},
-    check(answer){
-      let ok;
-      const a=norm(answer),b=norm(problem.answer);
-      if(problem.lang||topic.subject==="english"||topic.subject==="german"){
-        ok=normWord(answer)===normWord(problem.answer);
-      }else{
-        ok=a===b;
-      }
-      return{correct:ok,explain:ok?null:(problem.explain||`Правильно: ${problem.answer}`)};
-    }
-  };
-
-  runStep(step,currentCtx).then(()=>{
-    updateProgress(topic.subject);
-  });
-}
-
-function updateProgress(subject){
-  const s=getStats(currentTopic.id);
-  const pct=s.total?Math.round(s.correct/s.total*100):0;
-  progressEl.textContent=`Правильно: ${s.correct}/${s.total} (${pct}%)`;
-  const weak=getWeakTopics();
-  weakEl.textContent=weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
-}
-
 /* ===================== СТАРТ ===================== */
-setBubble("Привет! Выбери предмет, затем категорию и тему — или нажми «Случайная тема».");
-if("speechSynthesis"in window){speechSynthesis.getVoices();}
+setBubble("Привет! Выбери предмет и нажми «Начать урок».");
+if("speechSynthesis"in window)speechSynthesis.getVoices();
 </script>
 </body>
 </html>
