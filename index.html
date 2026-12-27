@@ -3,482 +3,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#100d0a">
 <title>KokaStudy AI — Учись. Играй. Развивайся.</title>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--orange:#ff8a24;--orange2:#ffad59;--text:#f7f4ef;--muted:#aaa39b;--green:#65c98b;--line:#333}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#38200f 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#111e;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px}
-.top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:-.5px;font-size:19px}.brand span{color:var(--orange)}.stats{display:flex;gap:8px}.pill{background:var(--panel2);border:1px solid var(--line);border-radius:30px;padding:7px 10px;font-size:13px;font-weight:750}
-main{max-width:980px;margin:auto;padding:22px 16px 90px}.hero{background:linear-gradient(125deg,#332012,#1d1b19 65%);border:1px solid #593719;border-radius:24px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.05;margin:0 0 9px}.hero p{color:#d7c8ba;margin:0;max-width:510px}.mascot{font-size:64px;filter:drop-shadow(0 7px 12px #0008)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 13px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.course{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.2s}.course:hover{border-color:#a65b22;transform:translateY(-2px)}.course-top{display:flex;justify-content:space-between;align-items:center}.emoji{font-size:30px}.tag{font-size:11px;color:var(--orange2);background:#482a16;padding:5px 8px;border-radius:20px}.course h3{margin:12px 0 5px}.course p{margin:0;color:var(--muted);font-size:13px;min-height:36px}.progress{height:7px;background:#373737;border-radius:10px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffc078);width:0%}.course-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
-button{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:13px;padding:12px 16px;background:var(--orange);color:#211307;transition:.15s}button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#303030;color:var(--text);border:1px solid #444}.small{padding:9px 12px;font-size:13px}.lesson-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px}.lesson-panel.active{display:block}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.question{font-size:23px;font-weight:850;margin:23px 0 7px}.subq{color:var(--muted);margin-bottom:18px}.answers{display:grid;gap:10px}.answer{background:#262626;color:var(--text);border:1px solid #444;text-align:left;border-radius:14px;padding:14px}.answer.selected{border-color:var(--orange);background:#392514}.answer.correct{border-color:var(--green);background:#173526}.answer.wrong{border-color:#e16b62;background:#3b211f}.feedback{min-height:25px;margin:14px 0;color:var(--muted);font-weight:650}.lesson-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}.path{display:flex;gap:8px;flex-wrap:wrap}.path span{background:#282828;border:1px solid #3c3c3c;padding:8px 11px;border-radius:12px;font-size:12px}.note{border:1px solid #45403a;background:#211f1c;color:#c9c0b6;padding:13px;border-radius:14px;font-size:13px;line-height:1.5;margin-top:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f7f4ef;color:#18120c;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:10}
- .account-btn{white-space:nowrap}
-.account-area{display:flex;align-items:center;gap:8px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.show{display:flex}
-.auth-card{width:min(100%,430px);background:#1b1b1b;border:1px solid #593719;border-radius:22px;padding:22px;box-shadow:0 20px 70px #000a}
-.auth-card h2{margin:0 0 7px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}
-.auth-card label{display:block;font-size:13px;margin:13px 0 6px;color:#ddd}
-.auth-card input{width:100%;padding:13px;border-radius:11px;border:1px solid #484848;background:#111;color:white;font:inherit;outline:none}
-.auth-card input:focus{border-color:var(--orange)}
-.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1}
-.auth-message{min-height:22px;color:var(--orange2);font-size:13px;margin-top:12px}
-footer{max-width:980px;margin:auto;padding:0 16px 28px;color:#817a73;font-size:12px;text-align:center}
-@media(max-width:520px){.hero{padding:18px}.mascot{font-size:48px}.stats .pill{font-size:11px;padding:6px 8px}.lesson-panel{padding:15px}.question{font-size:20px}}
+:root{--bg:#100d0a;--panel:#1e1813;--panel2:#2b2119;--orange:#ff8a24;--orange2:#ffc078;--text:#fff8ef;--muted:#b6a99c;--line:#493323;--green:#70d59a;--red:#f07870}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#60300e 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+button,input,select{font:inherit}button{border:0;cursor:pointer;font-weight:800;border-radius:13px;padding:11px 15px;background:var(--orange);color:#211307;transition:.18s}button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 6px 16px #0004}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#303030;color:var(--text);border:1px solid #514438}.small{padding:8px 11px;font-size:12px}
+header{position:sticky;top:0;z-index:10;background:#140f0bea;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:10px 15px}.topbar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:9px;font-weight:950;font-size:18px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#352012;font-size:22px}.brand small{display:block;color:#b99a7c;font-size:8px;letter-spacing:2px}.accent{color:var(--orange)}.stats{display:flex;align-items:center;gap:7px}.chip{background:#281c13;border:1px solid #4b301d;padding:7px 10px;border-radius:15px;font-size:12px;white-space:nowrap}.profile{width:38px;height:38px;padding:0;border-radius:50%;background:#392313;color:white;border:1px solid #805020}
+main{max-width:760px;margin:auto;padding:19px 15px 30px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:4px 3px 17px}.eyebrow,.kicker{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#e9a35f}.welcome h1{font-size:25px;line-height:1.1;margin:7px 0 5px}.welcome p{margin:0;color:var(--muted);font-size:12px}.prof-cat{width:88px;height:88px;display:grid;place-items:center;position:relative;animation:float 3.6s ease-in-out infinite}.cat-face{font-size:63px;filter:drop-shadow(0 7px 12px #0008)}.cat-cap{position:absolute;top:-2px;left:29px;font-size:30px;transform:rotate(-8deg);filter:drop-shadow(0 3px 2px #0008)}
+.banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:135px;padding:19px;border-radius:23px;background:linear-gradient(115deg,#9e4c12,#e8791d 60%,#ff9c3c);border:1px solid #ffb36c;box-shadow:0 7px 0 #71350f,0 15px 30px #0004}.banner h2{font-size:25px;margin:9px 0 5px;line-height:1.05}.banner p{font-size:12px;color:#fff0e2;margin:0;max-width:270px}.banner-icon{display:grid;place-items:center;width:75px;height:75px;border-radius:23px;background:#ffffff20;border:1px solid #ffffff40;font-size:40px;transform:rotate(5deg)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 2px 12px}.section-head h2{font-size:18px;margin:0 0 3px}.section-head p{font-size:11px;color:var(--muted);margin:0}.muted{color:var(--muted);font-size:12px}.tiny{font-size:10px;color:#e6a56c;font-weight:900;letter-spacing:1px;background:#332115;padding:7px 9px;border-radius:9px}
+select,.field{width:100%;padding:12px;border-radius:12px;border:1px solid #59402d;background:#17120e;color:var(--text);outline:none}select:focus,.field:focus{border-color:var(--orange)}
+.class-row{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 10px;scrollbar-width:none}.class-btn{flex:0 0 auto;background:#241a13;color:#cdbba9;border:1px solid #493323;padding:9px 13px;border-radius:12px;font-size:12px}.class-btn.active{background:#6b3513;color:#fff;border-color:#ff9b43}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subject{min-height:100px;text-align:left;background:#201811;color:var(--text);border:1px solid #493323;border-radius:17px;padding:13px;display:flex;flex-direction:column;gap:5px}.subject.active{background:linear-gradient(145deg,#69330f,#3a2112);border:2px solid #ff9b43;box-shadow:0 5px 18px #f80a}.subject .icon{font-size:25px}.subject b{font-size:12px}.subject small{font-size:10px;color:var(--muted);font-weight:500}
+.panel{background:#211811;border:1px solid #493323;border-radius:20px;padding:16px;margin-top:18px}.topic-list{display:grid;gap:9px}.topic{display:flex;align-items:center;gap:11px;background:#2a2018;border:1px solid #493323;border-radius:14px;padding:12px;text-align:left;color:var(--text)}.topic .topic-icon{width:36px;height:36px;display:grid;place-items:center;background:#49301c;border-radius:11px;font-size:18px}.topic .topic-info{flex:1}.topic b{display:block;font-size:12px}.topic small{color:var(--muted);font-size:10px}.topic .arrow{color:var(--orange2)}
+.path{position:relative;min-height:280px;padding:12px 0;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#1c1712,#15110e)}.path-line{position:absolute;left:50%;top:25px;bottom:25px;width:5px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#68452d 0 13px,transparent 13px 22px)}.node-wrap{position:relative;display:flex;width:100%;height:95px;align-items:center}.node-wrap:nth-child(odd){justify-content:flex-start;padding-left:17%}.node-wrap:nth-child(even){justify-content:flex-end;padding-right:17%}.node{position:relative;z-index:1;width:65px;height:65px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#ffbd70,#f07819);color:#3b1c08;box-shadow:0 6px 0 #98430d}.node.done{background:linear-gradient(145deg,#91e4a8,#39a968);color:#103b20;box-shadow:0 6px 0 #21663d}.node.locked{background:#41382f;color:#9d8c7c;box-shadow:0 6px 0 #211b16}.node-label{position:absolute;top:69px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;color:#e8d8c7}
+.lesson{display:none;scroll-margin-top:80px}.lesson.active{display:block;animation:fade .35s ease}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:8px;background:#493323;border-radius:10px;overflow:hidden;margin:15px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffd08e);transition:width .4s}.lesson h2{font-size:22px;margin:15px 0 8px}.explain{background:#302116;border:1px solid #664321;padding:14px;border-radius:15px;line-height:1.6;font-size:13px;color:#f0dfcd}.example{margin-top:10px;padding:12px;background:#17120e;border-radius:12px;color:#ffd09a;font-size:12px}.answers{display:grid;gap:9px;margin-top:15px}.answer{background:#2c2118;color:var(--text);border:1px solid #59402d;text-align:left;border-radius:13px;padding:13px}.answer.selected{background:#4a2b14;border-color:#ff9b43}.answer.correct{background:#173526;border-color:var(--green)}.answer.wrong{background:#3b211f;border-color:var(--red)}.feedback{min-height:25px;margin:13px 0;color:var(--orange2);font-size:13px;font-weight:700}.actions{display:flex;justify-content:space-between;gap:9px;align-items:center}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.flashcard{min-height:115px;background:#2b2017;border:1px solid #593719;border-radius:15px;padding:14px;text-align:center;display:grid;place-items:center;color:var(--text)}.flashcard b{font-size:14px}.flashcard small{font-size:10px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{background:#2b2017;border:1px solid #493323;border-radius:15px;padding:14px}.stat-card strong{display:block;font-size:22px;color:var(--orange2)}.stat-card small{color:var(--muted)}
+.achievement{display:flex;gap:10px;align-items:center;background:#2b2017;border:1px solid #493323;border-radius:14px;padding:12px;margin:8px 0}.achievement span{font-size:26px}.achievement small{display:block;color:var(--muted);font-size:10px}
+.daily{display:flex;gap:12px;align-items:center;margin-top:17px;padding:14px;border-radius:17px;background:#24180f;border:1px solid #55351d}.daily .fire{font-size:28px}
+.bottom-nav{position:fixed;z-index:12;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#17110df2;border-top:1px solid #493323;backdrop-filter:blur(16px)}.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:#9c8977;padding:6px 11px;border-radius:13px;min-width:58px}.nav-item span{font-size:21px}.nav-item small{font-size:9px}.nav-item.active{background:#4a2a15;color:#ffad59}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-card{width:min(100%,440px);max-height:90vh;overflow:auto;background:#1b1b1b;border:1px solid #593719;border-radius:22px;padding:21px;box-shadow:0 20px 70px #000a;animation:pop .25s ease}.modal-card h2{margin:0 0 7px}.modal-card p{color:var(--muted);font-size:12px;line-height:1.5}.modal-card label{display:block;font-size:12px;margin:12px 0 6px}.modal-actions{display:flex;gap:8px;margin-top:14px}.modal-actions button{flex:1}.message{min-height:20px;color:var(--orange2);font-size:12px;margin-top:10px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#f7f4ef;color:#18120c;padding:11px 16px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:40;font-size:12px}
+footer{text-align:center;color:#817a73;font-size:10px;padding:10px 15px 25px}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(min-width:600px){main{padding-top:25px}.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.node-wrap{height:110px}.node{width:72px;height:72px}}
+@media(max-width:380px){.welcome h1{font-size:21px}.stats{gap:4px}.chip{padding:6px 7px;font-size:10px}.banner{padding:15px}.banner h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* ===== Плавные анимации KokaStudy AI ===== */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes softPop {
-  0%   { opacity: 0; transform: scale(.96); }
-  70%  { opacity: 1; transform: scale(1.015); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes floatMascot {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50%      { transform: translateY(-9px) rotate(2deg); }
-}
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(255,138,36,0); }
-  50%      { box-shadow: 0 0 24px rgba(255,138,36,.16); }
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes toastIn {
-  from { opacity: 0; transform: translate(-50%, 12px); }
-  to   { opacity: 1; transform: translate(-50%, 0); }
-}
-
-header { animation: fadeUp .55s ease both; }
-.hero {
-  animation: softPop .65s cubic-bezier(.2,.75,.25,1) both;
-  animation-delay: .08s;
-}
-.mascot { animation: floatMascot 3.8s ease-in-out infinite; }
-.section-head { animation: fadeUp .55s ease both; }
-.course {
-  opacity: 0;
-  animation: fadeUp .55s ease forwards;
-  transition: transform .25s ease, border-color .25s ease,
-              box-shadow .25s ease, background .25s ease;
-}
-.course:nth-child(1) { animation-delay: .08s; }
-.course:nth-child(2) { animation-delay: .15s; }
-.course:nth-child(3) { animation-delay: .22s; }
-.course:nth-child(4) { animation-delay: .29s; }
-.course:nth-child(5) { animation-delay: .36s; }
-.course:nth-child(6) { animation-delay: .43s; }
-.course:hover {
-  border-color: #a65b22;
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px #0005;
-}
-.progress span { transition: width .65s cubic-bezier(.2,.75,.25,1); }
-button {
-  transition: transform .18s ease, filter .18s ease,
-              box-shadow .18s ease, background .18s ease;
-}
-button:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px #0004;
-}
-button:active:not(:disabled) { transform: scale(.97); }
-.lesson-panel.active { animation: fadeUp .38s ease both; }
-.answer { transition: border-color .2s ease, background .2s ease, transform .2s ease; }
-.answer:hover { transform: translateX(3px); }
-.answer.selected { animation: softPop .2s ease both; }
-.auth-card { animation: modalIn .28s ease both; }
-.modal-backdrop.show { animation: fadeUp .2s ease both; }
-.toast { animation: toastIn .25s ease both; }
-.hero { animation: glowPulse 5s ease-in-out infinite; }
-
-/* Доступность: отключаем движение, если пользователь это предпочитает. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-
-/* ===== KokaStudy: игровой учебный маршрут ===== */
-:root{--bg:#100d0a;--panel:#1e1813;--panel2:#2b2119;--orange:#ff8a24;--orange2:#ffc078;--text:#fff8ef;--muted:#b6a99c;--line:#493323;--green:#70d59a}
-html{scroll-behavior:smooth}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#60300e 0,transparent 48%),#100d0a;padding-bottom:92px}
-.app-header{position:sticky;top:0;z-index:10;background:#140f0bea;border-bottom:1px solid #3a291d;backdrop-filter:blur(16px);padding:10px 15px}
-.topbar{max-width:680px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand-mark{display:flex;align-items:center;gap:8px;font-weight:950;font-size:17px;line-height:1}
-.brand-mark>span:last-child{display:flex;flex-direction:column;gap:4px}
-.brand-accent{color:var(--orange)}
-.brand-mark small{font-size:8px;letter-spacing:2px;color:#b99a7c}
-.brand-cup{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#352012;font-size:22px}
-.top-stats{display:flex;align-items:center;gap:7px}
-.stat-chip{display:flex;align-items:center;gap:5px;background:#281c13;border:1px solid #4b301d;padding:7px 10px;border-radius:15px;font-size:13px}
-.profile-button{width:37px;height:37px;padding:0;border-radius:50%;background:#392313;color:#fff;font-size:19px;border:1px solid #805020}
-.app-main{max-width:680px;margin:auto;padding:18px 15px 30px}
-.welcome-line{display:flex;justify-content:space-between;align-items:center;margin:5px 3px 17px;animation:fadeUp .5s ease both}
-.eyebrow,.module-kicker{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#e9a35f}
-.welcome-line h1{font-size:24px;line-height:1.1;margin:7px 0 5px;letter-spacing:-.7px}
-.welcome-line p{margin:0;color:var(--muted);font-size:12px}
-.mini-mascot{font-size:43px;filter:drop-shadow(0 5px 10px #0008);animation:floatMascot 3.5s ease-in-out infinite}
-.module-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:132px;padding:19px;border-radius:23px;background:linear-gradient(115deg,#9e4c12,#e8791d 60%,#ff9c3c);border:1px solid #ffb36c;box-shadow:0 7px 0 #71350f,0 15px 30px #0004;animation:softPop .55s ease both}
-.module-banner:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff25;border-radius:50%;right:-40px;top:-70px;box-shadow:0 0 0 18px #ffffff0c,0 0 0 38px #ffffff09}
-.banner-copy{position:relative;z-index:1}
-.module-kicker{color:#ffe0bd}
-.module-banner h2{font-size:25px;margin:9px 0 5px;line-height:1.05}
-.module-banner p{font-size:12px;color:#fff0e2;margin:0;max-width:240px}
-.banner-icon{position:relative;z-index:1;display:grid;place-items:center;width:75px;height:75px;border-radius:23px;background:#ffffff20;border:1px solid #ffffff40;font-size:40px;transform:rotate(5deg)}
-.course-picker{margin-top:28px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}
-.section-title h2{font-size:18px;margin:0 0 3px}
-.section-title p{font-size:11px;color:var(--muted);margin:0}
-.tiny-count,.path-level{font-size:9px;letter-spacing:1px;color:#e6a56c;font-weight:900;background:#332115;padding:7px 9px;border-radius:9px}
-.course-strip{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 11px;scrollbar-width:none}
-.course-strip::-webkit-scrollbar{display:none}
-.course{flex:0 0 116px;min-height:107px;padding:12px 10px;background:#201811;border:1px solid #493323;border-radius:17px;cursor:pointer;opacity:1;animation:fadeUp .4s ease both}
-.course.active-course{background:linear-gradient(145deg,#69330f,#3a2112);border:2px solid #ff9b43;box-shadow:0 5px 18px #f80a}
-.course .emoji{font-size:25px}
-.course h3{font-size:11px;line-height:1.25;margin:8px 0 4px}
-.course p,.course .tag,.course .progress,.course .course-foot{display:none}
-.path-section{margin-top:23px}
-.learning-path{position:relative;min-height:580px;padding:16px 0 24px;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 20% 12%,#ffb24c18 0 3px,transparent 4px),radial-gradient(circle at 82% 29%,#ffb24c20 0 4px,transparent 5px),radial-gradient(circle at 28% 56%,#ffb24c18 0 3px,transparent 4px),linear-gradient(180deg,#1c1712,#15110e)}
-.path-line{position:absolute;left:50%;top:32px;bottom:35px;width:5px;transform:translateX(-50%);border-radius:8px;background:repeating-linear-gradient(to bottom,#68452d 0 13px,transparent 13px 22px);opacity:.65}
-.path-node-wrap{position:relative;display:flex;width:100%;height:112px;align-items:center}
-.path-node-wrap:nth-child(odd){justify-content:flex-start;padding-left:17%}
-.path-node-wrap:nth-child(even){justify-content:flex-end;padding-right:17%}
-.path-node{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;border:0;background:linear-gradient(145deg,#ffbd70,#f07819);color:#3b1c08;box-shadow:0 7px 0 #98430d,0 10px 18px #0006;display:grid;place-items:center;font-size:27px;transition:transform .2s,filter .2s}
-.path-node.locked{background:linear-gradient(145deg,#51483f,#332c26);color:#96897d;box-shadow:0 7px 0 #211b16;border:1px solid #66594c}
-.path-node.done{background:linear-gradient(145deg,#91e4a8,#39a968);color:#103b20;box-shadow:0 7px 0 #21663d}
-.path-node.current{animation:glowPulse 2s infinite,softPop .4s ease both;outline:5px solid #ff9c3c28}
-.path-node:active{transform:scale(.94)}
-.node-caption{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:850;color:#e8d8c7}
-.path-node-wrap:nth-child(odd) .node-caption{left:50%}
-.daily-card{display:flex;gap:13px;align-items:center;margin-top:18px;padding:15px;border-radius:18px;background:#24180f;border:1px solid #55351d}
-.daily-icon{font-size:28px}
-.daily-card b{font-size:13px}
-.daily-card p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.4}
-.bottom-nav{position:fixed;z-index:12;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#17110df2;border-top:1px solid #493323;backdrop-filter:blur(16px)}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:#9c8977;padding:6px 13px;border-radius:13px;min-width:62px}
-.nav-item span{font-size:22px;line-height:1.1}
-.nav-item small{font-size:9px;font-weight:750}
-.nav-item.active{background:#4a2a15;color:#ffad59;box-shadow:inset 0 0 0 1px #8a4b21}
-.lesson-panel{scroll-margin-top:80px;background:#211811;border:1px solid #65401f}
-.lesson-panel.active{animation:fadeUp .35s ease both}
-.lesson-panel .answer{background:#2c2118;border-color:#59402d}
-.lesson-panel .answer.selected{background:#4a2b14;border-color:#ff9b43}
-.lesson-panel .answer.correct{background:#173526;border-color:#70d59a}
-.lesson-panel .answer.wrong{background:#3b211f;border-color:#e16b62}
-.lesson-panel .progress{background:#493323}
-.lesson-panel .progress span{background:linear-gradient(90deg,#ff8a24,#ffd08e)}
-.note{background:#211811;border-color:#493323;color:#b9a99a}
-@media(min-width:600px){.app-main{padding-top:25px}.learning-path{min-height:700px}.path-node-wrap{height:130px}.path-node{width:84px;height:84px}.course{flex-basis:128px}}
-@media(max-width:380px){.welcome-line h1{font-size:21px}.module-banner{padding:15px}.module-banner h2{font-size:22px}.path-node-wrap:nth-child(odd){padding-left:13%}.path-node-wrap:nth-child(even){padding-right:13%}}
+/* World knowledge library */
+.world-search{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}.world-search input{width:100%;padding:13px 14px;border-radius:13px;border:1px solid #59402d;background:#17120e;color:var(--text);outline:none}.world-search input:focus{border-color:var(--orange)}.world-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.world-cat{min-height:104px;text-align:left;background:linear-gradient(145deg,#292017,#1b1510);border:1px solid #493323;color:var(--text);padding:13px;border-radius:16px;display:flex;flex-direction:column;gap:5px}.world-cat.active{border:2px solid var(--orange);background:linear-gradient(145deg,#63320f,#302014)}.world-cat .icon{font-size:23px}.world-cat b{font-size:12px}.world-cat small{font-size:10px;color:var(--muted);font-weight:500}.world-results{display:grid;gap:8px;margin-top:12px}.world-result{display:flex;gap:11px;align-items:center;text-align:left;background:#2a2018;border:1px solid #493323;border-radius:14px;padding:12px;color:var(--text)}.world-result .topic-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#49301c;border-radius:11px;font-size:18px}.world-result .topic-info{flex:1}.world-result b{display:block;font-size:12px}.world-result small{color:var(--muted);font-size:10px}.world-result .arrow{color:var(--orange2)}.world-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 2px;color:var(--muted);font-size:10px}.world-modal{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:15px}.world-modal.show{display:flex}.world-modal-card{width:min(100%,520px);max-height:88vh;overflow:auto;background:#1d1712;border:1px solid #71451f;border-radius:22px;padding:20px;box-shadow:0 20px 70px #000b}.world-modal-card h2{margin:8px 0;font-size:22px}.world-modal-card p{font-size:13px;line-height:1.65;color:#e8d8c7}.world-example{padding:12px;background:#302116;border:1px solid #664321;border-radius:13px;color:#ffd09a;font-size:12px;line-height:1.5;margin:12px 0}.world-modal-actions{display:flex;gap:9px;margin-top:16px}.world-modal-actions button{flex:1}.world-tag{display:inline-block;background:#392516;color:#ffbd7a;padding:6px 9px;border-radius:9px;font-size:10px;font-weight:800}
+@media(min-width:620px){.world-cats{grid-template-columns:repeat(3,minmax(0,1fr))}.world-search{grid-template-columns:1fr 190px}}
 
 </style>
 </head>
 <body>
-<header class="app-header">
+<header>
  <div class="topbar">
-  <div class="brand-mark"><span class="brand-cup">☕</span><span>Koka<span class="brand-accent">Study</span><small>INTERNATIONAL</small></span></div>
-  <div class="top-stats">
-   <div class="stat-chip"><span>⭐</span><b id="xp">0</b></div>
-   <div class="stat-chip"><span>🔥</span><b id="streak">0</b></div>
-   <button class="profile-button" id="accountButton" onclick="openAccount()">👤</button>
-  </div>
+  <div class="brand"><span class="brand-mark">☕</span><span>Koka<span class="accent">Study</span><small>INTERNATIONAL</small></span></div>
+  <div class="stats"><div class="chip">⭐ <b id="xp">0</b> XP</div><div class="chip">🔥 <b id="streak">0</b></div><button class="profile" onclick="openAccount()" aria-label="Профиль">👤</button></div>
  </div>
 </header>
-<main class="app-main">
- <section class="welcome-line">
-  <div><div class="eyebrow">ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ</div><h1>Привет, исследователь!</h1><p>Каждый урок — новый уровень знаний.</p></div>
-  <div class="mini-mascot">🤖</div>
+<main>
+ <section class="welcome">
+  <div><div class="eyebrow">ТВОЯ УЧЕБНАЯ ВСЕЛЕННАЯ</div><h1 id="greeting">Привет, исследователь!</h1><p>Профессор Котока поможет тебе учиться каждый день.</p></div>
+  <div class="prof-cat" aria-label="Профессор Котока"><span class="cat-face">🐱</span><span class="cat-cap">🎓</span></div>
  </section>
- <section class="module-banner">
-  <div class="banner-copy"><span class="module-kicker">ТВОЙ МАРШРУТ · 1 КЛАСС</span><h2 id="activeCourseName">Математика</h2><p id="activeCourseDesc">Начни с первого урока и собирай XP!</p></div>
-  <div class="banner-icon" id="activeCourseIcon">➗</div>
+ <section class="banner"><div><div class="kicker">ТВОЙ УЧЕБНЫЙ МАРШРУТ</div><h2 id="bannerTitle">Математика · 1 класс</h2><p id="bannerDesc">Изучай темы, проходи задания и собирай знания!</p></div><div class="banner-icon" id="bannerIcon">➗</div></section>
+
+
+ <section id="worldLibrary">
+  <div class="section-head"><div><h2>🌌 Вселенная знаний</h2><p>Исследуй науки, навыки и культуры всего мира</p></div><span class="tiny">БИБЛИОТЕКА</span></div>
+  <div class="panel">
+   <div class="world-search"><input id="worldSearch" type="search" placeholder="🔎 Найти тему: космос, музыка, история…" oninput="renderWorldLibrary()"><select id="worldCategory" onchange="renderWorldLibrary()"><option value="all">Все направления</option></select></div>
+   <div class="world-meta"><span id="worldCount">Загружаем библиотеку…</span><span id="worldProgress">0 изучено</span></div>
+   <div class="world-cats" id="worldCategories"></div>
+   <div class="section-head"><div><h2 id="worldResultsTitle">Популярные темы</h2><p>Открывай карточки, чтобы изучать новое</p></div></div>
+   <div class="world-results" id="worldResults"></div>
+  </div>
  </section>
- <section class="course-picker">
-  <div class="section-title"><div><h2>Предметы</h2><p>Выбери направление</p></div><span class="tiny-count">6 курсов</span></div>
-  <div class="course-strip" id="courses"></div>
+
+ <div class="section-head"><div><h2>Выбери класс</h2><p>От начальной школы до старших классов</p></div><span class="tiny">1–12</span></div>
+ <div class="class-row" id="classRow"></div>
+
+ <div class="section-head"><div><h2>Предметы</h2><p>Выбери направление обучения</p></div><span class="tiny" id="subjectCount">14 ПРЕДМЕТОВ</span></div>
+ <div class="subjects" id="subjects"></div>
+
+ <div class="section-head"><div><h2>Учебные темы</h2><p id="topicSubtitle">Выбери тему и начни урок</p></div><span class="tiny" id="topicCount">0 ТЕМ</span></div>
+ <section class="panel"><div class="topic-list" id="topicList"></div></section>
+
+ <div class="section-head"><div><h2>Твой учебный путь</h2><p>Каждый пройденный урок приближает к цели</p></div><span class="tiny">УРОВЕНЬ <b id="level">1</b></span></div>
+ <section class="path" id="learningPath"></section>
+
+ <section class="lesson panel" id="lessonPanel">
+  <div class="lesson-top"><div><div class="muted" id="lessonMeta">Урок</div><b id="stepLabel">Задание 1 из 1</b></div><button class="secondary small" onclick="closeLesson()">Закрыть ✕</button></div>
+  <div class="bar"><span id="lessonProgress"></span></div>
+  <h2 id="lessonTitle"></h2>
+  <div class="explain" id="lessonExplain"></div>
+  <div class="example" id="lessonExample"></div>
+  <div class="question" id="question" style="font-weight:850;margin-top:18px"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><span class="muted" id="lessonHint">Выбери ответ</span><button id="lessonAction" onclick="checkAnswer()" disabled>Проверить</button></div>
  </section>
- <section class="path-section">
-  <div class="section-title"><div><h2>Твой путь</h2><p>Проходи уроки по порядку</p></div><span class="path-level">УРОВЕНЬ 1</span></div>
-  <div class="learning-path" id="learningPath"></div>
+
+ <section id="flashcardsSection">
+  <div class="section-head"><div><h2>Карточки знаний</h2><p>Повторяй важные понятия</p></div><span class="tiny">ПОВТОРЕНИЕ</span></div>
+  <div class="cards-grid" id="flashcards"></div>
  </section>
- <section class="lesson-panel" id="lesson">
-  <div class="lesson-top"><div><div class="muted" id="lessonCourse">Урок</div><b id="stepLabel">Задание 1 из 3</b></div><button class="secondary small" onclick="closeLesson()">✕ Закрыть</button></div>
-  <div class="progress"><span id="lessonProgress"></span></div>
-  <div class="question" id="question"></div><div class="subq" id="subq"></div>
-  <div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="lesson-actions"><span class="muted" id="lessonHint">Выбери один ответ</span><button id="nextBtn" disabled onclick="nextQuestion()">Проверить</button></div>
+ <section id="examSection">
+  <div class="section-head"><div><h2>Экзаменационная тренировка</h2><p>Небольшая проверка знаний без оценок</p></div><span class="tiny">ПРАКТИКА</span></div>
+  <section class="panel"><p class="muted">Пройди короткий набор вопросов по выбранному предмету. После завершения увидишь результат и объяснения.</p><button onclick="startExam()">Начать тренировку</button><div id="examResult" class="feedback"></div></section>
  </section>
- <section class="daily-card"><div class="daily-icon">🔥</div><div><b>Маленький шаг каждый день</b><p>Занимайся регулярно, чтобы поддерживать серию занятий.</p></div></section>
- <div class="note">KokaStudy AI — учебная демоверсия. Сейчас доступны демонстрационные задания. Новые темы, классы и полноценная система прогресса будут добавляться постепенно.</div>
+ <section id="progressSection">
+  <div class="section-head"><div><h2>Твоя статистика</h2><p>Смотри, как растут твои знания</p></div><span class="tiny">ПРОГРЕСС</span></div>
+  <div class="stats-grid"><div class="stat-card"><strong id="statXP">0</strong><small>Всего XP</small></div><div class="stat-card"><strong id="statLessons">0</strong><small>Пройдено уроков</small></div><div class="stat-card"><strong id="statTopics">0</strong><small>Открыто тем</small></div><div class="stat-card"><strong id="statStreak">0</strong><small>Дней серии</small></div></div>
+ </section>
+ <section id="achievementsSection">
+  <div class="section-head"><div><h2>Награды</h2><p>Достижения за учебные успехи</p></div><span class="tiny">🏆</span></div>
+  <div id="achievements"></div>
+ </section>
+ <section id="profileSection">
+  <div class="section-head"><div><h2>Профиль ученика</h2><p>Твои настройки и учебный результат</p></div><span class="tiny">АККАУНТ</span></div>
+  <section class="panel"><div id="profileInfo" class="muted">Ты пока не вошёл в аккаунт.</div><div class="modal-actions"><button onclick="openAccount()">Открыть аккаунт</button><button class="secondary" onclick="resetProgress()">Сбросить прогресс</button></div></section>
+ </section>
+ <div class="daily"><div class="fire">🔥</div><div><b>Маленький шаг каждый день</b><p class="muted">Профессор Котока советует заниматься понемногу, но регулярно.</p></div></div>
 </main>
 <nav class="bottom-nav">
- <button class="nav-item active" onclick="goToSection('courses')"><span>⌂</span><small>Главная</small></button>
- <button class="nav-item" onclick="goToSection('learningPath')"><span>🗺️</span><small>Путь</small></button>
- <button class="nav-item" onclick="showAchievements()"><span>🏆</span><small>Награды</small></button>
- <button class="nav-item" onclick="openAccount()"><span>👤</span><small>Профиль</small></button>
+ <button class="nav-item active" onclick="navigate('top')"><span>⌂</span><small>Главная</small></button>
+ <button class="nav-item" onclick="navigate('topicList')"><span>🗺️</span><small>Уроки</small></button>
+ <button class="nav-item" onclick="navigate('achievementsSection')"><span>🏆</span><small>Награды</small></button>
+ <button class="nav-item" onclick="navigate('profileSection')"><span>👤</span><small>Профиль</small></button>
 </nav>
-<footer>KokaStudy AI · Учебный прототип · Версия 0.4</footer>
+<footer>KokaStudy AI · Учебный прототип · Версия 1.0</footer>
 <div class="toast" id="toast"></div>
-<div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
- <div class="auth-card">
-  <h2 id="accountTitle">Аккаунт KokaStudy AI</h2>
-  <p id="authIntro">Введи почту Gmail или другой адрес. Мы отправим одноразовый код на почту.</p>
-  <div class="auth-actions" style="margin-top:10px">
-   <button class="secondary" id="modeLogin" onclick="setAuthMode('login')">Войти</button>
-   <button class="secondary" id="modeRegister" onclick="setAuthMode('register')">Регистрация</button>
-  </div>
-  <div id="signupFields">
-   <label for="accountName">Имя</label><input id="accountName" maxlength="40" autocomplete="name" placeholder="Как тебя называть?">
-   <label for="accountEmail">Электронная почта</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
-  </div>
-  <div id="codeFields" style="display:none">
-   <label for="verificationCode">Код из письма</label><input id="verificationCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 цифр">
-  </div>
-  <div class="auth-message" id="authMessage" aria-live="polite"></div>
-  <div class="auth-actions">
-   <button class="secondary" onclick="closeAccount()">Закрыть</button>
-   <button id="authAction" onclick="handleAccount()">Отправить код</button>
-  </div>
-  <p style="font-size:11px;margin-bottom:0">Демо-версия: профиль хранится только на этом устройстве. Для настоящего безопасного входа с разных устройств понадобится серверная авторизация.</p>
+
+<div class="world-modal" id="worldTopicModal" role="dialog" aria-modal="true" aria-labelledby="worldTopicTitle">
+ <div class="world-modal-card"><div class="world-tag" id="worldTopicCategory">НАПРАВЛЕНИЕ</div><h2 id="worldTopicTitle"></h2><p id="worldTopicText"></p><div class="world-example" id="worldTopicExample"></div><p id="worldTopicFact"></p><div class="world-modal-actions"><button class="secondary" onclick="closeWorldTopic()">Закрыть</button><button id="worldMarkButton" onclick="markWorldTopic()">✓ Отметить изученным</button></div></div>
+</div>
+
+
+<div class="modal" id="accountModal" role="dialog" aria-modal="true">
+ <div class="modal-card">
+  <h2 id="accountTitle">Аккаунт KokaStudy AI</h2><p id="authIntro">Введи почту. Мы отправим одноразовый код.</p>
+  <div class="modal-actions"><button class="secondary" id="modeLogin" onclick="setAuthMode('login')">Войти</button><button class="secondary" id="modeRegister" onclick="setAuthMode('register')">Регистрация</button></div>
+  <div id="detailsFields"><label for="accountName">Имя</label><input class="field" id="accountName" maxlength="40" placeholder="Как тебя называть?"><label for="accountEmail">Электронная почта</label><input class="field" id="accountEmail" type="email" autocomplete="email" placeholder="name@gmail.com"></div>
+  <div id="codeFields" style="display:none"><label for="verificationCode">Код из письма</label><input class="field" id="verificationCode" inputmode="numeric" maxlength="6" placeholder="6 цифр"></div>
+  <div class="message" id="authMessage" aria-live="polite"></div>
+  <div class="modal-actions"><button class="secondary" onclick="closeAccount()">Закрыть</button><button id="authAction" onclick="handleAccount()">Отправить код</button></div>
+  <p style="font-size:10px">Демонстрационная версия: профиль хранится в этом браузере. Код проверяется на устройстве, поэтому это не полноценная серверная авторизация. Никому не пересылай коды подтверждения.</p>
  </div>
 </div>
+
 <script>
-// EmailJS settings supplied by the project owner.
-const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
-const EMAILJS_SERVICE_ID  = "service_KokaLingo";
-const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
+// EmailJS: public key is intended for browser use. Never put private server secrets here.
+const EMAILJS_PUBLIC_KEY="w1RJ6HZFqkFdmFcWX";
+const EMAILJS_SERVICE_ID="service_KokaLingo";
+const EMAILJS_TEMPLATE_ID="template_0vo4srn";
+if(window.emailjs){emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});}
 
-if (window.emailjs) {
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-}
 
-let pendingEmail = "";
-let pendingName = "";
-let pendingCode = "";
-let codeExpiresAt = 0;
-let accountStage = "details";
-let authMode = "login";
-let currentAccount = JSON.parse(localStorage.getItem("ks_account") || "null");
-
-function setAuthMode(mode) {
-  authMode = mode;
-  accountStage = "details";
-  document.getElementById("signupFields").style.display = "block";
-  document.getElementById("codeFields").style.display = "none";
-  document.getElementById("accountName").style.display = mode === "register" ? "block" : "none";
-  document.querySelector('label[for="accountName"]').style.display = mode === "register" ? "block" : "none";
-  document.getElementById("accountName").disabled = false;
-  document.getElementById("accountEmail").disabled = false;
-  document.getElementById("accountEmail").value = currentAccount?.email || "";
-  document.getElementById("accountName").value = "";
-  document.getElementById("authTitle");
-  document.getElementById("accountTitle").textContent = mode === "login" ? "Вход в KokaStudy AI" : "Создать аккаунт";
-  document.getElementById("authIntro").textContent = mode === "login"
-    ? "Введи почту Gmail или другой адрес. Мы отправим код для входа."
-    : "Укажи имя и почту. Мы отправим код для подтверждения.";
-  document.getElementById("authAction").textContent = "Отправить код";
-  document.getElementById("authMessage").textContent = "";
-  document.getElementById("modeLogin").style.borderColor = mode === "login" ? "var(--orange)" : "";
-  document.getElementById("modeRegister").style.borderColor = mode === "register" ? "var(--orange)" : "";
-}
-
-function openAccount() {
-  document.getElementById("accountModal").classList.add("show");
-  document.getElementById("authMessage").textContent = "";
-  if (currentAccount) {
-    document.getElementById("accountTitle").textContent = "Твой аккаунт";
-    document.getElementById("authIntro").textContent = "Вход выполнен для " + currentAccount.email;
-    document.getElementById("signupFields").style.display = "block";
-    document.getElementById("accountName").value = currentAccount.name || "";
-    document.getElementById("accountEmail").value = currentAccount.email || "";
-    document.getElementById("accountName").style.display = "block";
-    document.querySelector('label[for="accountName"]').style.display = "block";
-    document.getElementById("accountName").disabled = true;
-    document.getElementById("accountEmail").disabled = true;
-    document.getElementById("codeFields").style.display = "none";
-    document.getElementById("modeLogin").style.display = "none";
-    document.getElementById("modeRegister").style.display = "none";
-    document.getElementById("authAction").textContent = "Выйти из аккаунта";
-    accountStage = "signed";
-  } else {
-    document.getElementById("modeLogin").style.display = "";
-    document.getElementById("modeRegister").style.display = "";
-    setAuthMode("login");
-  }
-}
-
-function closeAccount() {
-  document.getElementById("accountModal").classList.remove("show");
-}
-
-async function handleAccount() {
-  const msg = document.getElementById("authMessage");
-  const btn = document.getElementById("authAction");
-
-  if (accountStage === "signed") {
-    localStorage.removeItem("ks_account");
-    currentAccount = null;
-    updateAccountButton();
-    closeAccount();
-    return;
-  }
-
-  if (accountStage === "details") {
-    pendingEmail = document.getElementById("accountEmail").value.trim().toLowerCase();
-    pendingName = document.getElementById("accountName").value.trim();
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pendingEmail)) {
-      msg.textContent = "Введи корректный адрес электронной почты.";
-      return;
-    }
-    if (authMode === "register" && !pendingName) {
-      msg.textContent = "Введи имя для нового аккаунта.";
-      return;
-    }
-    if (!window.emailjs) {
-      msg.textContent = "EmailJS не загрузился. Проверь интернет-соединение.";
-      return;
-    }
-
-    pendingCode = String(Math.floor(100000 + Math.random() * 900000));
-    codeExpiresAt = Date.now() + 10 * 60 * 1000;
-    btn.disabled = true;
-    btn.textContent = "Отправляем...";
-    try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email: pendingEmail,
-        email: pendingEmail,
-        user_name: pendingName || "Ученик",
-        verification_code: pendingCode,
-        app_name: "KokaStudy AI"
-      });
-      accountStage = "code";
-      document.getElementById("signupFields").style.display = "none";
-      document.getElementById("codeFields").style.display = "block";
-      document.getElementById("authIntro").textContent = "Код отправлен на " + pendingEmail + ". Проверь Gmail, включая папку «Спам». Код действует 10 минут.";
-      btn.textContent = "Подтвердить код";
-      msg.textContent = "Письмо отправлено. Не сообщай этот код никому.";
-    } catch (error) {
-      msg.textContent = "Не удалось отправить письмо. Проверь настройки шаблона EmailJS.";
-      console.error("EmailJS error:", error);
-    } finally {
-      btn.disabled = false;
-    }
-    return;
-  }
-
-  if (accountStage === "code") {
-    if (Date.now() > codeExpiresAt) {
-      msg.textContent = "Срок действия кода истёк. Запроси новый код.";
-      accountStage = "details";
-      document.getElementById("signupFields").style.display = "block";
-      document.getElementById("codeFields").style.display = "none";
-      btn.textContent = "Отправить код";
-      return;
-    }
-    const entered = document.getElementById("verificationCode").value.trim();
-    if (entered !== pendingCode) {
-      msg.textContent = "Неверный код. Проверь письмо и попробуй снова.";
-      return;
-    }
-
-    // Локальный демонстрационный профиль. Для реальной защиты проверка должна быть на сервере.
-    if (authMode === "login" && currentAccount && currentAccount.email !== pendingEmail) {
-      msg.textContent = "Этот адрес не совпадает с локальным профилем. В демоверсии доступен только профиль на этом устройстве.";
-      return;
-    }
-    currentAccount = {
-      name: pendingName || (currentAccount?.email === pendingEmail ? currentAccount.name : pendingEmail.split("@")[0]),
-      email: pendingEmail,
-      verified: true
-    };
-    localStorage.setItem("ks_account", JSON.stringify(currentAccount));
-    updateAccountButton();
-    msg.textContent = "Почта подтверждена! Добро пожаловать.";
-    btn.textContent = "Готово";
-    accountStage = "complete";
-    btn.onclick = closeAccount;
-    return;
-  }
-
-  if (accountStage === "complete") closeAccount();
-}
-
-function updateAccountButton() {
-  const b = document.getElementById("accountButton");
-  b.textContent = "👤";
-}
-document.getElementById("accountModal").addEventListener("click",e=>{if(e.target.id==="accountModal")closeAccount();});
-
-const courses=[
- {id:'en',icon:'🇬🇧',name:'Английский язык',desc:'Слова, простые фразы и грамматика.',level:'Начальный',questions:[
-  {q:'Как переводится слово “apple”?',sub:'Выбери правильный перевод.',a:['Яблоко','Апельсин','Банан'],ok:0,why:'Apple — это яблоко.'},
-  {q:'Выбери правильное приветствие:',sub:'Как сказать «Доброе утро»?',a:['Good night','Good morning','Goodbye'],ok:1,why:'Good morning означает «Доброе утро».'},
-  {q:'Как будет «спасибо» по-английски?',sub:'Одно из самых полезных слов.',a:['Please','Sorry','Thank you'],ok:2,why:'Thank you — «спасибо».'}]},
- {id:'math',icon:'➗',name:'Математика',desc:'Счёт, примеры и логические задачи.',level:'Начальный',questions:[
-  {q:'Сколько будет 8 × 7?',sub:'Вспомни таблицу умножения.',a:['54','56','64'],ok:1,why:'8 × 7 = 56.'},
-  {q:'Чему равна четверть от 20?',sub:'Раздели число на четыре равные части.',a:['4','5','10'],ok:1,why:'20 ÷ 4 = 5.'},
-  {q:'Реши: 15 + 19 = ?',sub:'Сложи десятки и единицы.',a:['32','33','34'],ok:2,why:'15 + 19 = 34.'}]},
- {id:'ru',icon:'🇷🇺',name:'Русский язык',desc:'Орфография, части речи и пунктуация.',level:'Начальный',questions:[
-  {q:'Как правильно пишется?',sub:'Выбери нормативный вариант.',a:['Калидор','Коридор','Каридор'],ok:1,why:'Правильно: коридор.'},
-  {q:'Какая часть речи обозначает действие?',sub:'Например: бежать, читать, думать.',a:['Существительное','Глагол','Прилагательное'],ok:1,why:'Глагол обозначает действие или состояние.'},
-  {q:'Сколько гласных букв в русском алфавите?',sub:'Посчитай буквы, обозначающие гласные звуки.',a:['6','10','12'],ok:1,why:'Гласных букв десять: а, е, ё, и, о, у, ы, э, ю, я.'}]},
- {id:'world',icon:'🌍',name:'История и география',desc:'Страны, события и устройство мира.',level:'Начальный',questions:[
-  {q:'Какая планета известна как Красная планета?',sub:'Её поверхность богата оксидами железа.',a:['Венера','Марс','Юпитер'],ok:1,why:'Марс называют Красной планетой.'},
-  {q:'Какой океан самый большой?',sub:'Он занимает огромную часть Тихоокеанского региона.',a:['Атлантический','Индийский','Тихий'],ok:2,why:'Тихий океан — крупнейший на Земле.'},
-  {q:'На каком континенте находится Египет?',sub:'Большая часть страны расположена на этом материке.',a:['Африка','Европа','Южная Америка'],ok:0,why:'Египет находится в Северной Африке.'}]},
- {id:'code',icon:'💻',name:'Программирование',desc:'Алгоритмы, логика и основы кода.',level:'Начальный',questions:[
-  {q:'Что такое алгоритм?',sub:'Подумай о последовательности действий.',a:['Набор случайных символов','Пошаговый план решения задачи','Только компьютерная игра'],ok:1,why:'Алгоритм — это конечная последовательность понятных шагов для задачи.'},
-  {q:'Для чего используют HTML?',sub:'Вспомни, из чего состоит веб-страница.',a:['Для структуры веб-страниц','Для монтажа видео','Для очистки памяти'],ok:0,why:'HTML задаёт структуру и содержание веб-страницы.'},
-  {q:'Что обычно хранит переменная?',sub:'Она помогает работать с данными.',a:['Только картинку','Значение или данные','Только звук'],ok:1,why:'Переменная — именованное место для хранения значения.'}]},
- {id:'science',icon:'🧪',name:'Наука и окружающий мир',desc:'Природа, физика и интересные факты.',level:'Начальный',questions:[
-  {q:'Какой газ необходим человеку для дыхания?',sub:'Он содержится в воздухе.',a:['Кислород','Гелий','Водород'],ok:0,why:'Для клеточного дыхания человеку необходим кислород.'},
-  {q:'При какой температуре вода замерзает при обычном давлении?',sub:'Вспомни шкалу Цельсия.',a:['0 °C','10 °C','100 °C'],ok:0,why:'При обычном атмосферном давлении вода замерзает примерно при 0 °C.'},
-  {q:'Как называется процесс, при котором растения используют свет для создания питательных веществ?',sub:'Этот процесс помогает поддерживать жизнь на Земле.',a:['Испарение','Фотосинтез','Конденсация'],ok:1,why:'Это фотосинтез.'}]}
+// Curated starter library. This is a growing catalogue, not a claim that every topic is already written.
+const WORLD_CATEGORIES=[
+ {id:'space',icon:'🚀',name:'Космос и астрономия',desc:'Планеты, звёзды и Вселенная',topics:[['Солнечная система','Солнечная система — это Солнце и все небесные тела, которые связаны с ним гравитацией: планеты, их спутники, астероиды и кометы.','Планеты движутся вокруг Солнца по орбитам.','Порядок планет от Солнца: Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран и Нептун.'],['Как рождаются звёзды','Звёзды формируются из огромных облаков газа и пыли. Под действием гравитации вещество сжимается, нагревается, и в ядре будущей звезды могут начаться термоядерные реакции.','Солнце — ближайшая к Земле звезда.','Звёзды излучают свет и тепло благодаря процессам в своих недрах.'],['Чёрные дыры','Чёрная дыра — область пространства, где гравитация настолько сильна, что пересечь границу невозврата и выйти обратно не может даже свет.','Учёные изучают чёрные дыры по влиянию на окружающее вещество и свет.','Чёрная дыра не является космическим пылесосом: далеко от неё объекты могут обращаться по орбитам.']]},
+ {id:'nature',icon:'🌿',name:'Природа и экология',desc:'Экосистемы, климат и биоразнообразие',topics:[['Как работают экосистемы','Экосистема — это сообщество организмов и неживая среда, которые взаимодействуют. Энергия проходит через пищевые связи, а вещества участвуют в природных циклах.','В лесу деревья, грибы, насекомые, птицы, почва и вода образуют связанную систему.','Изменение одного элемента экосистемы может повлиять на многие другие.'],['Круговорот воды','Вода испаряется, конденсируется в облаках, выпадает осадками и возвращается в реки, озёра, океаны и подземные воды.','После дождя вода может попасть в ручей, затем в реку и океан.','Солнечная энергия и сила тяжести помогают поддерживать круговорот воды.'],['Биоразнообразие','Биоразнообразие — разнообразие генов, видов и экосистем. Оно помогает природе сохранять устойчивость и обеспечивает людей пищей, материалами и другими ресурсами.','Коралловые рифы отличаются большим разнообразием морских организмов.','Охрана мест обитания — один из важных способов сохранять биоразнообразие.']]},
+ {id:'human',icon:'🧠',name:'Человек и мозг',desc:'Анатомия, память и познание',topics:[['Как работает память','Память включает процессы кодирования, хранения и извлечения информации. Разные системы памяти помогают удерживать впечатления, факты и навыки.','Повторение материала с перерывами помогает лучше его запоминать.','Сон играет важную роль в обработке и закреплении воспоминаний.'],['Нервная система','Нервная система получает сигналы, обрабатывает информацию и координирует работу организма. Она включает головной мозг, спинной мозг и нервы.','Отдёргивание руки от горячего предмета может происходить благодаря быстрому рефлексу.','Нейроны передают сигналы с помощью электрических и химических процессов.'],['Пять чувств и восприятие','Зрение, слух, обоняние, вкус и осязание помогают получать сведения об окружающем мире. Мозг объединяет сигналы органов чувств и формирует восприятие.','Чтобы определить знакомую мелодию, мозг анализирует звуковой рисунок.','Восприятие зависит не только от органов чувств, но и от внимания и прошлого опыта.']]},
+ {id:'medicine',icon:'🩺',name:'Медицина и здоровье',desc:'Организм, профилактика и наука',topics:[['Иммунная система','Иммунная система помогает распознавать и контролировать многие болезнетворные микроорганизмы. В ней участвуют клетки, ткани и органы.','Кожа и слизистые оболочки служат важными барьерами первой линии защиты.','Вакцинация обучает иммунную систему распознавать определённые возбудители.'],['Как работает сердце','Сердце — мышечный орган, который перекачивает кровь по сосудам. Кровообращение доставляет тканям кислород и питательные вещества.','При физической активности сердцу обычно требуется перекачивать больше крови.','Кровь движется по большому и малому кругам кровообращения.'],['Микробы вокруг нас','Микроорганизмы — бактерии, археи, микроскопические грибы и другие формы жизни. Многие из них полезны, некоторые могут вызывать заболевания.','Микроорганизмы участвуют в пищеварении и разложении органических веществ.','Не все бактерии вредны: микробные сообщества важны для экосистем и человека.']]},
+ {id:'physics',icon:'⚛️',name:'Физика',desc:'Материя, энергия и движение',topics:[['Законы движения','Механика изучает движение тел и причины его изменения. Законы Ньютона связывают движение с силами и массой.','Когда автобус резко тормозит, пассажиры по инерции продолжают движение вперёд.','Сила измеряется в ньютонах.'],['Электричество','Электрические явления связаны с зарядом и его взаимодействием. Электрический ток — упорядоченное движение электрических зарядов.','В простой цепи батарейка, провода и лампа образуют путь для тока.','Напряжение, ток и сопротивление связаны законом Ома для участка цепи.'],['Свет и цвет','Свет — электромагнитное излучение. Цвет предмета зависит от спектра света, который он отражает или пропускает, и от особенностей зрения.','Листья кажутся зелёными, потому что отражают больше зелёного света, чем многих других цветов.','Белый свет можно разложить на спектр с помощью призмы.']]},
+ {id:'chemistry',icon:'🧪',name:'Химия',desc:'Атомы, вещества и реакции',topics:[['Строение атома','Атом состоит из ядра, содержащего протоны и нейтроны, и электронов вокруг ядра. Число протонов определяет химический элемент.','У атома углерода шесть протонов.','Атомы могут соединяться и образовывать молекулы.'],['Периодическая таблица','Периодическая таблица упорядочивает химические элементы по атомному номеру и показывает повторяющиеся свойства.','Натрий и калий находятся в одной группе и имеют сходные химические свойства.','Атомный номер равен числу протонов в ядре.'],['Химические реакции','В химической реакции одни вещества превращаются в другие. Атомы сохраняются, но меняют связи и расположение.','При ржавлении железо реагирует с кислородом и влагой.','В закрытой системе общая масса реагентов и продуктов сохраняется.']]},
+ {id:'math',icon:'📐',name:'Математика',desc:'Числа, логика и структуры',topics:[['Простые числа','Простое число — натуральное число больше единицы, которое делится без остатка только на единицу и само себя.','Числа 2, 3, 5 и 7 — простые.','Число 2 — единственное чётное простое число.'],['Геометрия вокруг нас','Геометрия изучает формы, размеры, взаимное расположение и свойства фигур и пространств.','Архитекторы используют геометрию при проектировании зданий.','Периметр — длина границы фигуры, а площадь измеряет размер её поверхности.'],['Вероятность','Вероятность описывает, насколько возможно наступление события. В классической модели равновозможных исходов её вычисляют как отношение числа подходящих исходов к общему числу исходов.','У честной монеты вероятность выпадения орла равна одной второй.','Вероятность события находится от 0 до 1.']]},
+ {id:'computing',icon:'💻',name:'Компьютеры и программирование',desc:'Код, алгоритмы и данные',topics:[['Что такое алгоритм','Алгоритм — конечная последовательность понятных шагов для решения задачи. Он может быть записан словами, схемой или программным кодом.','Рецепт приготовления блюда похож на алгоритм: шаги выполняются в определённом порядке.','Хороший алгоритм должен быть однозначным и приводить к результату.'],['Как работает интернет','Интернет — глобальная сеть взаимосвязанных сетей. Устройства обмениваются данными по согласованным правилам — протоколам.','Когда открывается сайт, браузер отправляет запрос серверу и получает ответ.','DNS помогает находить IP-адреса по доменным именам.'],['Искусственный интеллект','ИИ — область вычислительной техники, создающая системы для задач, связанных с распознаванием образов, языком, прогнозированием и принятием решений.','Модель распознавания изображений учится находить закономерности в примерах.','Результаты ИИ нужно проверять: модель может ошибаться.']]},
+ {id:'engineering',icon:'🛠️',name:'Инженерия и изобретения',desc:'Механизмы, конструкции и дизайн',topics:[['Как проектируют мосты','Инженеры учитывают нагрузки, материалы, геометрию, ветер, температуру и свойства основания. Конструкция должна быть прочной и безопасной.','Арочная форма помогает распределять нагрузку по опорам.','Проектирование включает расчёты, испытания и проверки.'],['Роботы и датчики','Робот — программируемая система, которая может воспринимать среду, обрабатывать данные и выполнять действия. Датчики помогают получать информацию.','Датчик расстояния может помочь роботу заметить препятствие.','Не каждый автоматический механизм является роботом.'],['Возобновляемая энергия','Возобновляемые источники энергии пополняются естественными процессами. К ним относят солнечную, ветровую, гидроэнергию и геотермальную энергию.','Солнечные панели преобразуют часть энергии света в электричество.','У каждого источника энергии есть преимущества и ограничения.']]},
+ {id:'history',icon:'🏛️',name:'История и цивилизации',desc:'Древний мир до современности',topics:[['Первые города','Первые города возникали там, где сельское хозяйство позволяло производить излишки пищи, а люди могли заниматься ремёслами, торговлей и управлением.','Месопотамия — один из регионов раннего городского развития.','Города меняли социальную организацию и обмен знаниями.'],['Шёлковый путь','Шёлковый путь — сеть сухопутных и морских торговых маршрутов, связывавших регионы Азии, Африки и Европы.','По этим маршрутам перемещались товары, технологии, идеи и религии.','Это была не одна дорога, а меняющаяся сеть маршрутов.'],['Промышленная революция','Промышленная революция — период глубоких изменений производства, транспорта и общества благодаря механизации и новым источникам энергии.','Паровые машины помогли развитию фабрик и железных дорог.','Промышленные изменения повлияли на города, труд и повседневную жизнь.']]},
+ {id:'geography',icon:'🌍',name:'География и страны',desc:'Континенты, население и карты',topics:[['Тектоника плит','Литосфера разделена на крупные и малые плиты, которые медленно перемещаются. Их взаимодействие связано с землетрясениями, вулканизмом и образованием гор.','Гималаи формируются в зоне столкновения Индийской и Евразийской плит.','Движение плит обычно измеряется сантиметрами в год.'],['Климат и погода','Погода описывает краткосрочное состояние атмосферы, а климат — типичные условия и их изменчивость за длительный период.','Один холодный день не означает, что климат региона изменился.','На климат влияют широта, высота, океаны, рельеф и атмосферная циркуляция.'],['Население мира','География населения изучает численность, размещение, миграции, возрастную структуру и изменения населения.','Люди распределены по планете неравномерно: на это влияют климат, работа, история и инфраструктура.','Демографические показатели помогают планировать школы, транспорт и медицину.']]},
+ {id:'languages',icon:'🗣️',name:'Языки и лингвистика',desc:'Речь, грамматика и письменность',topics:[['Как устроен язык','Язык — система знаков и правил, с помощью которых люди создают и понимают сообщения. В нём есть звуки, слова, грамматика и значения.','Порядок слов может менять смысл предложения.','Языки постоянно меняются под влиянием общения и культуры.'],['Языковые семьи','Языковая семья объединяет языки, происходящие от общего предка. Родство устанавливают по систематическим сходствам в словах и грамматике.','Русский и английский относятся к индоевропейской семье, но к разным ветвям.','Похожее звучание отдельных слов само по себе не доказывает родство языков.'],['Системы письма','Письменность передаёт язык с помощью визуальных знаков. Разные системы могут обозначать звуки, слоги или целые морфемы.','Алфавит использует буквы для записи звуков речи.','Письменность развивалась независимо в разных регионах мира.']]},
+ {id:'literature',icon:'📚',name:'Литература и чтение',desc:'Жанры, сюжеты и анализ текстов',topics:[['Как устроен сюжет','Сюжет — организация событий произведения. Часто в нём выделяют завязку, развитие действия, кульминацию и развязку.','В детективе подсказки постепенно помогают читателю понять загадку.','Не каждое произведение использует классическую структуру сюжета.'],['Метафора и сравнение','Метафора переносит значение по сходству, а сравнение прямо сопоставляет предметы или явления.','«Море огней» — метафорический образ, а «яркий, как солнце» — сравнение.','Средства выразительности помогают создавать образы и настроение.'],['Мифы и легенды','Мифы и легенды — традиционные рассказы, через которые сообщества объясняли мир, передавали ценности и сохраняли память.','Мифы разных народов рассказывают о происхождении мира и природных явлений.','Мифологические сюжеты важно изучать в их культурном контексте.']]},
+ {id:'art',icon:'🎨',name:'Искусство и дизайн',desc:'Живопись, композиция и визуальный язык',topics:[['Цветовой круг','Цветовой круг показывает отношения между цветами. Он помогает подбирать гармоничные сочетания и понимать контраст.','Дополнительные цвета расположены напротив друг друга на цветовом круге.','Восприятие цвета зависит от освещения и соседних оттенков.'],['Перспектива в рисунке','Линейная перспектива помогает передать глубину на плоской поверхности: параллельные линии в изображении могут сходиться к точке схода.','Рельсы на картине кажутся сходящимися вдали.','Размер и положение объектов помогают создавать ощущение пространства.'],['История фотографии','Фотография фиксирует изображение с помощью света. Её развитие связано с химическими процессами, оптикой и цифровыми сенсорами.','Выдержка определяет, как долго свет попадает на сенсор или фотоматериал.','Композиция влияет на то, как зритель воспринимает фотографию.']]},
+ {id:'music',icon:'🎼',name:'Музыка и звук',desc:'Ритм, мелодия и акустика',topics:[['Что такое ритм','Ритм — организация звуков и пауз во времени. Он создаёт движение и структуру музыкального произведения.','Хлопки в равномерном темпе помогают почувствовать пульс музыки.','Темп показывает скорость музыкального движения.'],['Как мы слышим звук','Звук возникает из колебаний и распространяется в среде в виде механических волн. Ухо преобразует колебания в сигналы для мозга.','Гитарная струна колеблется и создаёт звук.','В вакууме звук не распространяется, потому что нет среды для передачи колебаний.'],['Музыкальные инструменты','Инструменты создают звук разными способами: колебанием струн, воздушного столба, мембраны или электронных сигналов.','Скрипка относится к струнным смычковым инструментам.','Тембр помогает различать инструменты даже при одинаковой ноте.']]},
+ {id:'economics',icon:'📈',name:'Экономика и финансы',desc:'Рынки, ресурсы и планирование',topics:[['Что такое спрос и предложение','Спрос описывает готовность покупателей приобретать товар, а предложение — готовность продавцов его продавать. Их взаимодействие влияет на рыночную цену.','Если товара мало, а желающих купить много, цена может вырасти.','На цену также влияют издержки, конкуренция и ожидания.'],['Бюджет и планирование','Бюджет — план доходов и расходов за определённый период. Он помогает понимать, на что направляются ресурсы.','Семейный бюджет может учитывать регулярные расходы и накопления.','Планирование не гарантирует отсутствие неожиданных расходов, но помогает подготовиться.'],['Что такое инфляция','Инфляция — устойчивый рост общего уровня цен, из-за которого покупательная способность денег снижается.','Если цены в среднем выросли, на ту же сумму можно купить меньше товаров.','Для измерения инфляции используют индексы цен и корзины товаров и услуг.']]},
+ {id:'law',icon:'⚖️',name:'Право и общество',desc:'Законы, институты и гражданство',topics:[['Зачем нужны законы','Законы устанавливают общие правила, определяют права и обязанности и помогают разрешать споры в обществе.','Правила дорожного движения помогают координировать поведение участников движения.','Законы принимаются и применяются в рамках правовой системы страны.'],['Права человека','Права человека — базовые права и свободы, принадлежащие каждому человеку. Они закреплены в международных документах и национальных правовых системах.','Право на образование признаётся важным для развития человека и общества.','Права сопровождаются механизмами защиты и ответственностью институтов.'],['Как работает демократия','Демократия — система управления, в которой народ участвует в принятии общественно значимых решений напрямую или через представителей.','Выборы — один из способов участия граждан в политической жизни.','Демократические системы различаются по устройству и институтам.']]},
+ {id:'psychology',icon:'💬',name:'Психология и обучение',desc:'Эмоции, мотивация и мышление',topics:[['Как работает внимание','Внимание помогает выбирать информацию для обработки. Оно ограничено, поэтому переключение между задачами может требовать дополнительного времени.','При чтении в шумном месте бывает сложнее удерживать внимание.','Короткие перерывы и ясная цель помогают организовать занятия.'],['Эффективное повторение','Распределённая практика — повторение материала через увеличивающиеся промежутки времени. Она помогает долговременному запоминанию.','Можно повторить тему сегодня, завтра, через несколько дней и позже.','Попытка вспомнить ответ без подсказки часто полезнее простого перечитывания.'],['Критическое мышление','Критическое мышление — умение оценивать аргументы, проверять источники, замечать предположения и сопоставлять доказательства.','Перед тем как поделиться новостью, проверь автора, дату и подтверждения.','Сомнение — не отказ верить всему, а способ аккуратно проверять утверждения.']]},
+ {id:'sports',icon:'🏅',name:'Спорт и движение',desc:'Правила, история и биомеханика',topics:[['Как мышцы создают движение','Мышцы создают усилие, сокращаясь и передавая его костям через сухожилия. Движение координируется нервной системой.','При сгибании локтя мышцы плеча работают согласованно.','Мышцы часто действуют парами: одна группа сгибает сустав, другая разгибает.'],['Спортивная стратегия','Стратегия — общий план достижения цели в соревновании. Она зависит от правил, сильных сторон команды и ситуации.','В командной игре игроки распределяют роли и меняют тактику по ходу матча.','Хорошая стратегия сочетает подготовку, взаимодействие и адаптацию.'],['История Олимпийских игр','Современные Олимпийские игры — международное спортивное событие, вдохновлённое античными состязаниями Древней Греции.','Первые современные летние Игры прошли в Афинах в 1896 году.','Олимпийское движение включает множество видов спорта и стран.']]},
+ {id:'food',icon:'🍎',name:'Еда и сельское хозяйство',desc:'Питание, растения и производство пищи',topics:[['Фотосинтез и урожай','Растения используют световую энергию, воду и углекислый газ для образования органических веществ. Этот процесс лежит в основе многих пищевых цепей.','Зелёные листья поглощают свет и участвуют в фотосинтезе.','На урожай влияют почва, вода, температура, сорта растений и уход.'],['Почва как живая система','Почва состоит из минеральных частиц, органического вещества, воды, воздуха и множества организмов. Она поддерживает рост растений и круговорот веществ.','Дождевые черви помогают перемешивать и разрыхлять почву.','Здоровье почвы важно для сельского хозяйства и экосистем.'],['Путь продуктов до стола','Пищевая система включает выращивание, сбор, переработку, хранение, транспортировку и продажу продуктов.','Зерно может пройти путь от поля до мельницы, пекарни и магазина.','Сокращение пищевых потерь помогает экономить ресурсы.']]},
+ {id:'architecture',icon:'🏙️',name:'Архитектура и города',desc:'Здания, пространство и урбанистика',topics:[['Как устроен город','Городская среда включает жильё, транспорт, общественные пространства, инфраструктуру, рабочие места и природные территории.','Удобный общественный транспорт связывает районы города.','Планирование учитывает доступность, безопасность и экологию.'],['Архитектурные стили','Архитектурные стили отражают технологии, материалы, климат, культуру и эстетические идеи разных эпох.','Готические соборы часто узнают по стрельчатым аркам и высоким сводам.','Стили могут смешиваться и переосмысливаться современными архитекторами.'],['Устойчивые здания','Устойчивое проектирование стремится уменьшать воздействие зданий на окружающую среду и создавать комфортные условия для людей.','Хорошая теплоизоляция помогает снижать потребность в отоплении и охлаждении.','Учитывают энергию, воду, материалы, долговечность и качество воздуха.']]},
+ {id:'oceans',icon:'🌊',name:'Океаны и море',desc:'Морская жизнь, течения и глубины',topics:[['Океанические течения','Океанические течения — крупные перемещения водных масс. На них влияют ветер, вращение Земли, температура, солёность и очертания берегов.','Течения переносят тепло и влияют на климат прибрежных регионов.','Поверхностные и глубинные течения связаны в глобальную циркуляцию океана.'],['Жизнь коралловых рифов','Коралловые рифы — сложные морские экосистемы, созданные колониями коралловых организмов. Они поддерживают большое разнообразие видов.','Рифы служат укрытием и местом питания для многих рыб.','Температурный стресс может вызывать обесцвечивание кораллов.'],['Морские глубины','Глубоководная среда отличается высоким давлением, низкой температурой и отсутствием солнечного света на больших глубинах.','Некоторые глубоководные организмы используют биолюминесценцию.','Жизнь в глубинах приспособлена к особым условиям среды.']]},
+ {id:'climate',icon:'🌦️',name:'Климат и Земля',desc:'Атмосфера, ресурсы и изменения',topics:[['Парниковый эффект','Парниковые газы поглощают и переизлучают часть теплового инфракрасного излучения Земли. Естественный парниковый эффект делает планету пригоднее для жизни.','Водяной пар, углекислый газ и метан относятся к парниковым газам.','Рост концентрации некоторых парниковых газов усиливает потепление климата.'],['Круговорот углерода','Углерод перемещается между атмосферой, океаном, почвами, живыми организмами и горными породами.','Растения поглощают углекислый газ при фотосинтезе.','Сжигание ископаемого топлива быстро переносит углерод в атмосферу.'],['Природные ресурсы','Природные ресурсы — компоненты природы, используемые людьми. Они бывают возобновляемыми и невозобновляемыми.','Солнечная энергия возобновляется, а запасы нефти формируются очень долго.','Рациональное использование ресурсов снижает нагрузку на природу.']]},
+ {id:'business',icon:'💡',name:'Предпринимательство',desc:'Идеи, проекты и создание продуктов',topics:[['Как найти проблему для проекта','Полезный проект начинается с понимания потребности людей. Наблюдение, интервью и изучение существующих решений помогают уточнить проблему.','Приложение для школьного расписания может решать проблему забытых заданий.','Сначала проверяют, действительно ли проблема важна для будущих пользователей.'],['Прототип продукта','Прототип — упрощённая версия идеи, которую можно показать и проверить до полноценной разработки.','Бумажный макет приложения помогает проверить расположение экранов.','Раннее тестирование позволяет находить недочёты до больших затрат времени.'],['Командная работа','Командная работа объединяет навыки разных людей ради общей цели. Важны ясные роли, общение и согласование решений.','В проекте один участник исследует, другой проектирует, третий проверяет результат.','Обратная связь помогает улучшать общий результат.']]}
 ];
-let state={xp:Number(localStorage.getItem('ks_xp')||0),streak:Number(localStorage.getItem('ks_streak')||0),done:JSON.parse(localStorage.getItem('ks_done')||'{}')};
-let active=null,index=0,chosen=null,checked=false;
-function save(){localStorage.setItem('ks_xp',state.xp);localStorage.setItem('ks_streak',state.streak);localStorage.setItem('ks_done',JSON.stringify(state.done));}
-let selectedCourseId='math';
-function render(){
- document.getElementById('xp').textContent=state.xp;
- document.getElementById('streak').textContent=state.streak;
- document.getElementById('courses').innerHTML=courses.map(c=>`<article class="course ${c.id===selectedCourseId?'active-course':''}" onclick="selectCourse('${c.id}')"><div class="emoji">${c.icon}</div><h3>${c.name}</h3></article>`).join('');
- const selected=courses.find(c=>c.id===selectedCourseId)||courses[0];
- document.getElementById('activeCourseName').textContent=selected.name;
- document.getElementById('activeCourseDesc').textContent=selected.desc;
- document.getElementById('activeCourseIcon').textContent=selected.icon;
- const done=state.done[selected.id]||0;
- const nodes=[['📘','Знакомство с темой'],['✏️','Тренировка'],['⭐','Проверка знаний'],['🏆','Награда']];
- document.getElementById('learningPath').innerHTML='<div class="path-line"></div>'+nodes.map((n,i)=>{
-  const isDone=done>=3 && i<4;
-  const isCurrent=i===0 || (i===1 && done>0) || (i===2 && done>1);
-  const cls=isDone?'done':(isCurrent?'current':'locked');
-  const glyph=isDone?'✓':(isCurrent?n[0]:'🔒');
-  const label=isDone?'Пройдено':n[1];
-  return `<div class="path-node-wrap"><button class="path-node ${cls}" onclick="startLesson('${selected.id}')" aria-label="${label}">${glyph}<span class="node-caption">${label}</span></button></div>`;
- }).join('');
+let activeWorldCategory='all',activeWorldTopic=null;
+function renderWorldLibrary(){
+ const search=(document.getElementById('worldSearch')?.value||'').trim().toLowerCase();
+ const chosen=document.getElementById('worldCategory')?.value||activeWorldCategory;
+ activeWorldCategory=chosen;
+ const categories=WORLD_CATEGORIES;
+ const select=document.getElementById('worldCategory');
+ if(select.options.length===1){categories.forEach(c=>{let o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});}
+ const catWrap=document.getElementById('worldCategories');
+ catWrap.innerHTML=categories.map(c=>`<button class="world-cat ${chosen===c.id?'active':''}" onclick="setWorldCategory('${c.id}')"><span class="icon">${c.icon}</span><b>${c.name}</b><small>${c.desc}</small></button>`).join('');
+ let rows=[];categories.forEach(c=>{if(chosen!=='all'&&chosen!==c.id)return;c.topics.forEach((t,i)=>{if(!search||(c.name+' '+c.desc+' '+t.join(' ')).toLowerCase().includes(search))rows.push({category:c,topic:t,index:i});});});
+ document.getElementById('worldCount').textContent=`${rows.length} тем найдено · ${categories.length} направлений`;
+ document.getElementById('worldProgress').textContent=`${(state.worldCompleted||[]).length} изучено`;
+ document.getElementById('worldResultsTitle').textContent=search?'Результаты поиска':(chosen==='all'?'Популярные темы':categories.find(c=>c.id===chosen)?.name||'Темы');
+ document.getElementById('worldResults').innerHTML=rows.length?rows.map(r=>{let key=r.category.id+'-'+r.index;let done=(state.worldCompleted||[]).includes(key);return `<button class="world-result" onclick="openWorldTopic('${r.category.id}',${r.index})"><span class="topic-icon">${done?'✓':r.category.icon}</span><span class="topic-info"><b>${r.topic[0]}</b><small>${r.category.name} · ${done?'Изучено':'Короткое объяснение · пример · факт'}</small></span><span class="arrow">›</span></button>`;}).join(''):'<p class="muted">Ничего не найдено. Попробуй другое слово.</p>';
 }
-function selectCourse(id){selectedCourseId=id;render();document.querySelector('.module-banner').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function goToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.nav-item').forEach((b,i)=>b.classList.toggle('active',(id==='courses'&&i===0)||(id==='learningPath'&&i===1)));}
-function showAchievements(){alert('🏆 Твои награды скоро появятся здесь! Продолжай проходить уроки и зарабатывать XP.');}
-function startLesson(id){active=courses.find(c=>c.id===id);index=0;chosen=null;checked=false;document.getElementById('lesson').classList.add('active');document.getElementById('lessonCourse').textContent=active.icon+' '+active.name;showQuestion();document.getElementById('lesson').scrollIntoView({behavior:'smooth',block:'start'});}
-function showQuestion(){let q=active.questions[index];chosen=null;checked=false;document.getElementById('stepLabel').textContent=`Задание ${index+1} из ${active.questions.length}`;document.getElementById('lessonProgress').style.width=(index/active.questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('subq').textContent=q.sub;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent='Проверить';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');}
-function choose(i){if(checked)return;chosen=i;document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('nextBtn').disabled=false;}
-function nextQuestion(){let q=active.questions[index];if(!checked){checked=true;let buttons=[...document.querySelectorAll('.answer')];buttons[q.ok].classList.add('correct');if(chosen===q.ok){state.xp+=10;document.getElementById('feedback').textContent='✨ Верно! '+q.why;}else{buttons[chosen].classList.add('wrong');document.getElementById('feedback').textContent='Почти! '+q.why;}save();render();document.getElementById('nextBtn').textContent=index===2?'Завершить урок':'Дальше';return;}if(index<2){index++;showQuestion();}else{state.done[active.id]=3;state.streak=Math.max(1,state.streak);save();render();document.getElementById('lessonProgress').style.width='100%';document.getElementById('question').textContent='Урок завершён! 🎉';document.getElementById('subq').textContent='Ты сделал ещё один шаг в обучении.';document.getElementById('answers').innerHTML='<div class="note">Награда за правильные ответы уже добавлена к твоему опыту. Можешь выбрать другой курс или повторить этот урок.</div>';document.getElementById('feedback').textContent='';document.getElementById('nextBtn').textContent='Выбрать другой курс';document.getElementById('nextBtn').onclick=closeLesson;document.getElementById('nextBtn').disabled=false;}}
-function closeLesson(){document.getElementById('lesson').classList.remove('active');document.getElementById('nextBtn').onclick=nextQuestion;render();document.getElementById('courses').scrollIntoView({behavior:'smooth',block:'start'});}
-updateAccountButton();
+function setWorldCategory(id){activeWorldCategory=id;document.getElementById('worldCategory').value=id;renderWorldLibrary();}
+function openWorldTopic(categoryId,index){let c=WORLD_CATEGORIES.find(x=>x.id===categoryId),t=c?.topics[index];if(!t)return;activeWorldTopic={key:categoryId+'-'+index,category:c,topic:t};document.getElementById('worldTopicCategory').textContent=c.icon+' '+c.name;document.getElementById('worldTopicTitle').textContent=t[0];document.getElementById('worldTopicText').textContent=t[1];document.getElementById('worldTopicExample').textContent='💡 Пример: '+t[2];document.getElementById('worldTopicFact').textContent='📌 Запомни: '+t[3];let done=(state.worldCompleted||[]).includes(activeWorldTopic.key);document.getElementById('worldMarkButton').textContent=done?'✓ Уже изучено':'✓ Отметить изученным';document.getElementById('worldMarkButton').disabled=done;document.getElementById('worldTopicModal').classList.add('show');}
+function closeWorldTopic(){document.getElementById('worldTopicModal').classList.remove('show');activeWorldTopic=null;}
+function markWorldTopic(){if(!activeWorldTopic)return;state.worldCompleted=state.worldCompleted||[];if(!state.worldCompleted.includes(activeWorldTopic.key)){state.worldCompleted.push(activeWorldTopic.key);state.xp+=5;markStudy();persist();document.getElementById('worldMarkButton').textContent='✓ Изучено · +5 XP';document.getElementById('worldMarkButton').disabled=true;render();renderWorldLibrary();toast('Тема добавлена в изученное · +5 XP');}}
+
+const SUBJECTS=[
+ {id:"math",icon:"➗",name:"Математика",desc:"Числа, вычисления, алгебра и геометрия"},
+ {id:"english",icon:"🇬🇧",name:"Английский язык",desc:"Слова, грамматика, чтение и речь"},
+ {id:"science",icon:"🔬",name:"Естествознание",desc:"Наблюдай, исследуй и объясняй мир"},
+ {id:"biology",icon:"🌱",name:"Биология",desc:"Живые организмы и экосистемы"},
+ {id:"physics",icon:"⚡",name:"Физика",desc:"Движение, энергия, силы и свет"},
+ {id:"chemistry",icon:"🧪",name:"Химия",desc:"Вещества, реакции и элементы"},
+ {id:"history",icon:"🏛️",name:"История",desc:"Люди, цивилизации и события прошлого"},
+ {id:"geography",icon:"🌍",name:"География",desc:"Страны, карты, климат и планета"},
+ {id:"russian",icon:"📚",name:"Русский язык",desc:"Грамматика, орфография и литература"},
+ {id:"coding",icon:"💻",name:"Программирование",desc:"Алгоритмы, код и цифровое мышление"},
+ {id:"society",icon:"🤝",name:"Обществознание",desc:"Общество, права и экономика"},
+ {id:"art",icon:"🎨",name:"Искусство",desc:"Творчество, дизайн и визуальная культура"},
+ {id:"music",icon:"🎵",name:"Музыка",desc:"Ритм, мелодия и музыкальная культура"},
+ {id:"technology",icon:"🛠️",name:"Технологии и инженерия",desc:"Изобретения, конструкции и решения"}
+];
+
+// Starter curriculum: lessons are authored examples. Expand this library in reviewed batches.
+const TOPIC_BANK={
+ math:[
+  ["Счёт и числа","Числа помогают считать предметы и сравнивать количества. Начни с единицы и считай по порядку: 1, 2, 3… Каждому числу соответствует определённое количество.","Если на столе 3 яблока и добавить ещё 2, получится 5 яблок.", "Сколько будет 2 + 3?",["4","5","6"],1,"2 + 3 = 5."],
+  ["Сложение и вычитание","Сложение объединяет количества, а вычитание показывает, сколько останется или насколько одно число меньше другого.","7 − 2 = 5: было семь предметов, два убрали, осталось пять.","Чему равно 9 − 4?",["4","5","6"],1,"9 − 4 = 5."],
+  ["Умножение","Умножение — это быстрый способ сложить одинаковые группы. Например, 3 × 4 означает три группы по четыре.","4 + 4 + 4 = 12, значит 3 × 4 = 12.","Сколько будет 6 × 3?",["18","16","21"],0,"6 × 3 = 18."]
+ ],
+ english:[
+  ["Приветствия","В английском языке Hello означает «Привет». Good morning — «Доброе утро», а Goodbye — «До свидания».","Hello! My name is Alex. — Привет! Меня зовут Алекс.","Как сказать «Доброе утро»?",["Good night","Good morning","Goodbye"],1,"Good morning — доброе утро."],
+  ["Цвета","Названия цветов часто встречаются в повседневной речи: red — красный, blue — синий, green — зелёный.","The sky is blue. — Небо синее.","Как переводится green?",["Зелёный","Красный","Жёлтый"],0,"Green означает зелёный."],
+  ["Местоимения","Местоимения заменяют имена и названия. I — я, you — ты/вы, he — он, she — она, we — мы, they — они.","She is a student. — Она ученица.","Как переводится they?",["Мы","Они","Он"],1,"They означает «они»."]
+ ],
+ science:[
+  ["Живое и неживое","Живые организмы растут, используют энергию, реагируют на окружающую среду и размножаются. Камень и вода не являются организмами.","Кошка — живой организм, а игрушечная кошка — нет.","Что относится к живым организмам?",["Камень","Дерево","Стекло"],1,"Дерево растёт и является живым организмом."],
+  ["Вода вокруг нас","Вода встречается в природе в трёх состояниях: жидком, твёрдом и газообразном. Лёд — твёрдая вода, водяной пар — газ.","При охлаждении вода может замёрзнуть и превратиться в лёд.","Как называется твёрдое состояние воды?",["Пар","Лёд","Кислород"],1,"Лёд — твёрдое состояние воды."],
+  ["Погода и наблюдения","Погода описывает состояние атмосферы в определённом месте и в определённое время. Её признаки — температура, облачность, осадки и ветер.","Термометр помогает измерять температуру воздуха.","Чем измеряют температуру?",["Линейкой","Термометром","Компасом"],1,"Температуру измеряют термометром."]
+ ],
+ biology:[
+  ["Клетка — основа жизни","Клетка — наименьшая структурная единица большинства живых организмов. Некоторые организмы состоят из одной клетки, другие — из огромного числа клеток.","Клетки кожи и листа имеют разное строение и выполняют разные функции.","Что является основной единицей живого организма?",["Клетка","Гора","Облако"],0,"Клетка — основная структурная единица живого."],
+  ["Пищевые цепи","Пищевая цепь показывает, как энергия и вещества переходят между организмами. Часто она начинается с растения, которое использует энергию света.","Трава → заяц → лиса — пример простой пищевой цепи.","Кто обычно является производителем в пищевой цепи?",["Растение","Хищник","Гриб-паразит"],0,"Растения создают органические вещества с помощью фотосинтеза."],
+  ["Экосистемы","Экосистема включает живые организмы и неживую среду, которые взаимодействуют друг с другом.","Лесная экосистема включает деревья, животных, грибы, почву, воду и воздух.","Что входит в экосистему?",["Только животные","Живые организмы и среда","Только камни"],1,"Экосистема включает живые и неживые компоненты."]
+ ],
+ physics:[
+  ["Движение и скорость","Движение — изменение положения тела со временем. Средняя скорость показывает, какое расстояние пройдено за единицу времени.","Если велосипед проехал 20 км за 2 часа, средняя скорость равна 10 км/ч.","Скорость — это отношение…",["Времени к массе","Расстояния ко времени","Массы к объёму"],1,"Средняя скорость равна расстоянию, делённому на время."],
+  ["Силы вокруг нас","Сила может изменить скорость, направление движения или форму тела. Силы измеряют в ньютонах.","Толкая тележку, человек прикладывает к ней силу.","В каких единицах измеряют силу?",["Ньютонах","Метрах","Литрах"],0,"Единица силы в СИ — ньютон."],
+  ["Энергия","Энергия характеризует способность системы совершать работу или вызывать изменения. Она бывает кинетической, потенциальной, тепловой и других видов.","Движущийся мяч обладает кинетической энергией.","Как называется энергия движения?",["Потенциальная","Кинетическая","Химическая"],1,"Кинетическая энергия связана с движением."]
+ ],
+ chemistry:[
+  ["Вещества и материалы","Вещество — то, из чего состоят тела. Материалы используют для изготовления предметов, учитывая их свойства.","Стекло прозрачно и хрупко, а резина обычно эластична.","Какое свойство характерно для стекла?",["Прозрачность","Магнитность всегда","Растворимость в любом веществе"],0,"Обычное стекло прозрачно и может быть хрупким."],
+  ["Атомы и молекулы","Атомы — частицы химических элементов. Молекулы состоят из двух или более связанных атомов.","Молекула воды H₂O содержит два атома водорода и один атом кислорода.","Сколько атомов водорода в H₂O?",["Один","Два","Три"],1,"Индекс 2 показывает два атома водорода."],
+  ["Периодическая таблица","Периодическая таблица упорядочивает химические элементы по атомному номеру и показывает закономерности их свойств.","Символ O обозначает кислород, а Fe — железо.","Какой символ у кислорода?",["O","Au","Na"],0,"Кислород обозначается символом O."]
+ ],
+ history:[
+  ["Что изучает история","История исследует прошлое людей и обществ по источникам: документам, предметам, изображениям и устным свидетельствам.","Старинная монета может рассказать о торговле, правителях и технологиях своего времени.","Что может быть историческим источником?",["Старинная монета","Прогноз погоды на завтра","Вымышленный пароль"],0,"Монета — вещественный исторический источник."],
+  ["Древние цивилизации","Древние цивилизации развивались в разных регионах мира. Реки часто помогали земледелию, торговле и появлению городов.","Древний Египет развивался вдоль реки Нил.","Какая река была важна для Древнего Египта?",["Нил","Амазонка","Темза"],0,"Нил был жизненно важен для Египта."],
+  ["Хронология","Хронология помогает располагать события в последовательности времени. Даты до нашей эры отсчитываются в обратном направлении к началу нашей эры.","Событие 500 года произошло позже события 700 года до н. э.","Что помогает выстроить события по времени?",["Хронология","Геометрия","Орфография"],0,"Хронология изучает последовательность событий во времени."]
+ ],
+ geography:[
+  ["Планета Земля","Земля — планета Солнечной системы. Её поверхность включает океаны и сушу, а атмосфера помогает поддерживать условия для жизни.","На глобусе можно увидеть материки и океаны.","Какой океан самый большой?",["Тихий","Северный Ледовитый","Индийский"],0,"Тихий океан — крупнейший океан Земли."],
+  ["Материки и океаны","Материки — крупные массивы суши, окружённые океанами. Океаны соединяются между собой и влияют на климат.","Африка — материк, а Атлантический — океан.","Что из перечисленного является материком?",["Африка","Атлантический океан","Средиземное море"],0,"Африка — материк."],
+  ["Карты и условные знаки","Карта — уменьшенное изображение поверхности Земли или её части с помощью условных знаков и масштаба.","Масштаб помогает понять, какое расстояние на местности соответствует отрезку на карте.","Для чего нужен масштаб карты?",["Чтобы показать расстояния","Чтобы измерять температуру","Чтобы определять возраст"],0,"Масштаб связывает расстояние на карте с расстоянием на местности."]
+ ],
+ russian:[
+  ["Части речи","Части речи — группы слов, которые различаются значением, грамматическими признаками и ролью в предложении. Например, существительное называет предмет, глагол — действие.","В предложении «Птица летит» слово «птица» — существительное, «летит» — глагол.","Какая часть речи обозначает действие?",["Глагол","Прилагательное","Предлог"],0,"Глагол обозначает действие или состояние."],
+  ["Главные члены предложения","Подлежащее обычно называет того, о ком говорится, а сказуемое сообщает, что он делает или каков он.","В предложении «Кот спит» слово «кот» — подлежащее, «спит» — сказуемое.","Найди сказуемое: «Дети читают».",["Дети","Читают","Дети читают"],1,"«Читают» сообщает, что делают дети."],
+  ["Орфография","Орфография — система правил написания слов. Чтобы писать грамотно, важно знать правила и проверять сомнительные места.","В слове «вода» безударную гласную можно проверить словом «воды».","Какое слово проверяет безударную гласную в слове «вода»?",["воды","водитель","водяной"],0,"В слове «воды» гласная становится ударной."]
+ ],
+ coding:[
+  ["Что такое алгоритм","Алгоритм — последовательность понятных шагов, которая помогает решить задачу. Алгоритмы встречаются не только в компьютерах, но и в обычной жизни.","Рецепт приготовления бутерброда — простой бытовой алгоритм.","Что лучше всего описывает алгоритм?",["Случайный набор действий","Пошаговый план решения задачи","Только компьютер"],1,"Алгоритм — последовательность шагов для решения задачи."],
+  ["Переменные","Переменная — именованное место для хранения значения в программе. Значение может меняться во время работы программы.","В Python запись score = 10 сохраняет число 10 в переменной score.","Что хранит переменная?",["Значение","Только монитор","Электрический ток"],0,"Переменная хранит данные или значение."],
+  ["HTML и веб-страницы","HTML описывает структуру и содержание веб-страницы с помощью элементов и тегов. CSS отвечает за оформление, а JavaScript добавляет поведение.","Заголовок страницы можно обозначить тегом h1.","Для чего нужен HTML?",["Для структуры страницы","Для замены операционной системы","Для зарядки телефона"],0,"HTML задаёт структуру и содержание веб-страницы."]
+ ],
+ society:[
+  ["Правила и общество","Общественные правила помогают людям взаимодействовать, учитывать интересы друг друга и безопасно жить вместе.","Правило переходить дорогу на разрешающий сигнал помогает снизить риск аварий.","Зачем нужны общие правила?",["Для безопасного взаимодействия","Чтобы никто не учился","Чтобы запретить общение"],0,"Правила помогают согласовывать действия и защищать людей."],
+  ["Права и обязанности","Права дают человеку возможности и гарантии, а обязанности обозначают ответственность и необходимые действия.","Право на образование связано с обязанностями школы и ответственностью участников обучения.","Что описывает право?",["Гарантированную возможность","Случайную догадку","Только наказание"],0,"Право закрепляет возможности и гарантии человека."],
+  ["Основы экономики","Экономика изучает, как люди и общества используют ограниченные ресурсы для удовлетворения потребностей.","Если у тебя ограничено время, приходится выбирать, на что его потратить.","Почему людям приходится выбирать?",["Ресурсы ограничены","Все ресурсы бесконечны","Потребностей не существует"],0,"Ресурсы ограничены, поэтому приходится выбирать."]
+ ],
+ art:[
+  ["Цвет и настроение","Цвет может влиять на восприятие изображения. Художники используют контраст, сочетания и оттенки, чтобы передать настроение.","Тёплые оттенки часто ассоциируются с солнцем и теплом, холодные — с водой и льдом.","Какие цвета обычно относят к тёплым?",["Красный и оранжевый","Синий и голубой","Сине-зелёный и фиолетовый"],0,"Красный и оранжевый обычно относят к тёплым."],
+  ["Форма и композиция","Композиция — организация элементов изображения. Она помогает направлять внимание зрителя и создавать равновесие.","Крупный объект в центре может стать главным акцентом композиции.","Что такое композиция?",["Расположение элементов","Название краски","Звуковая волна"],0,"Композиция — организация элементов произведения."],
+  ["Наблюдение и рисунок","Рисунок с натуры начинается с наблюдения формы, пропорций, света и тени. Полезно сначала замечать крупные формы.","Перед деталями художник намечает общий силуэт предмета.","С чего удобно начать рисунок предмета?",["С общей формы","С самой мелкой детали","С подписи"],0,"Сначала намечают общую форму и пропорции."]
+ ],
+ music:[
+  ["Ритм","Ритм — организация звуков и пауз во времени. Он помогает музыке двигаться и задаёт ощущение пульса.","Равномерные хлопки могут обозначать простой музыкальный пульс.","Что организует длительности звуков и пауз?",["Ритм","Цвет","Перспектива"],0,"Ритм организует звуки и паузы во времени."],
+  ["Мелодия","Мелодия — последовательность музыкальных звуков, воспринимаемая как единое целое. Она часто является самой узнаваемой частью песни.","Если напеть главную музыкальную фразу, обычно получится мелодия.","Что такое мелодия?",["Последовательность музыкальных звуков","Список инструментов","Громкость записи"],0,"Мелодия — связная последовательность звуков."],
+  ["Музыкальные инструменты","Инструменты создают звук разными способами: струны колеблются, воздушный столб вибрирует, мембраны ударяются.","Скрипка относится к струнным смычковым инструментам.","К какой группе относится скрипка?",["Струнные","Ударные","Клавишные"],0,"Скрипка — струнный смычковый инструмент."]
+ ],
+ technology:[
+  ["Проектирование","Проектирование начинается с определения задачи и потребностей пользователя. Затем создают идеи, выбирают решение, делают прототип и проверяют его.","Перед созданием удобной бутылки важно понять, кто и как будет ею пользоваться.","С чего начинается проектирование?",["С определения задачи","С украшения готового изделия","С продажи"],0,"Сначала нужно понять задачу и требования."],
+  ["Простые механизмы","Простые механизмы помогают изменять величину или направление силы. К ним относят рычаг, блок, наклонную плоскость и другие устройства.","Качели-балансир работают как рычаг.","Что является простым механизмом?",["Рычаг","Облако","Карандашный рисунок"],0,"Рычаг относится к простым механизмам."],
+  ["Безопасность в интернете","Цифровая безопасность включает защиту личной информации, осторожность с неизвестными ссылками и использование надёжных способов входа.","Не следует сообщать одноразовые коды входа другим людям.","Что нельзя сообщать посторонним?",["Одноразовый код входа","Название любимой книги","Цвет школьной папки"],0,"Одноразовые коды нужно держать в секрете."]
+ ]
+};
+
+const CLASS_NAMES={1:"Начальный уровень",2:"Начальный уровень",3:"Начальный уровень",4:"Начальный уровень",5:"Средняя школа",6:"Средняя школа",7:"Средняя школа",8:"Средняя школа",9:"Средняя школа",10:"Старшая школа",11:"Старшая школа",12:"Старшая школа"};
+let selectedClass=1,selectedSubject="math",activeTopic=null,answerChosen=null,answerChecked=false,examState=null;
+const saved=JSON.parse(localStorage.getItem("kokastudy_state")||"{}");
+let state={xp:saved.xp||0,streak:saved.streak||0,done:saved.done||{},completed:saved.completed||[],coins:saved.coins||0,lastStudy:saved.lastStudy||"",worldCompleted:saved.worldCompleted||[]};
+let account=JSON.parse(localStorage.getItem("ks_account")||"null");
+function persist(){localStorage.setItem("kokastudy_state",JSON.stringify(state));}
+function today(){return new Date().toISOString().slice(0,10);}
+function markStudy(){let t=today();if(state.lastStudy!==t){let y=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastStudy===y?state.streak+1:1;state.lastStudy=t;}}
+function topicsFor(subjectId){let list=TOPIC_BANK[subjectId]||[];return list.map((x,i)=>({id:subjectId+"-"+selectedClass+"-"+i,subject:subjectId,title:x[0],explain:x[1],example:x[2],question:x[3],answers:x[4],correct:x[5],why:x[6],grade:selectedClass}));}
+function allTopicKey(t){return t.subject+"-"+t.grade+"-"+t.title;}
+function render(){
+ document.getElementById("xp").textContent=state.xp;document.getElementById("streak").textContent=state.streak;
+ document.getElementById("level").textContent=Math.floor(state.xp/100)+1;
+ document.getElementById("greeting").textContent=account?"Привет, "+account.name+"!":"Привет, исследователь!";
+ document.getElementById("classRow").innerHTML=Array.from({length:12},(_,i)=>i+1).map(n=>`<button class="class-btn ${n===selectedClass?"active":""}" onclick="selectClass(${n})">${n} класс</button>`).join("");
+ document.getElementById("subjects").innerHTML=SUBJECTS.map(s=>`<button class="subject ${s.id===selectedSubject?"active":""}" onclick="selectSubject('${s.id}')"><span class="icon">${s.icon}</span><b>${s.name}</b><small>${s.desc}</small></button>`).join("");
+ let sub=SUBJECTS.find(s=>s.id===selectedSubject),topics=topicsFor(selectedSubject);
+ document.getElementById("bannerTitle").textContent=sub.name+" · "+selectedClass+" класс;".replace(";","");
+ document.getElementById("bannerDesc").textContent=sub.desc+" — изучай темы с профессором Котокой.";
+ document.getElementById("bannerIcon").textContent=sub.icon;
+ document.getElementById("topicSubtitle").textContent=sub.name+" · "+selectedClass+" класс";
+ document.getElementById("topicCount").textContent=topics.length+" ТЕМЫ";
+ document.getElementById("topicList").innerHTML=topics.map((t,i)=>`<button class="topic" onclick="openTopic(${i})"><span class="topic-icon">${state.completed.includes(allTopicKey(t))?"✓":"📘"}</span><span class="topic-info"><b>${t.title}</b><small>${state.completed.includes(allTopicKey(t))?"Пройдено · Повторить урок":"Объяснение · Пример · Тест"}</small></span><span class="arrow">›</span></button>`).join("");
+ renderPath(topics);renderFlashcards();renderStats();renderAchievements();renderProfile();
+}
+function selectClass(n){selectedClass=n;closeLesson();render();toast("Выбран "+n+" класс");}
+function selectSubject(id){selectedSubject=id;closeLesson();render();document.getElementById("topicList").scrollIntoView({behavior:"smooth",block:"start"});}
+function renderPath(topics){let done=topics.filter(t=>state.completed.includes(allTopicKey(t))).length;document.getElementById("learningPath").innerHTML='<div class="path-line"></div>'+topics.map((t,i)=>{let isDone=state.completed.includes(allTopicKey(t));return `<div class="node-wrap"><button class="node ${isDone?"done":""}" onclick="openTopic(${i})">${isDone?"✓":(["📘","✏️","⭐"][i%3])}<span class="node-label">${t.title}</span></button></div>`}).join("");}
+function openTopic(index){activeTopic=topicsFor(selectedSubject)[index];answerChosen=null;answerChecked=false;let p=document.getElementById("lessonPanel");p.classList.add("active");document.getElementById("lessonMeta").textContent=SUBJECTS.find(s=>s.id===selectedSubject).name+" · "+selectedClass+" класс";document.getElementById("lessonTitle").textContent=activeTopic.title;document.getElementById("lessonExplain").textContent=activeTopic.explain;document.getElementById("lessonExample").textContent="💡 Пример: "+activeTopic.example;document.getElementById("stepLabel").textContent="Проверка знаний · 1 вопрос";document.getElementById("lessonProgress").style.width="35%";document.getElementById("question").textContent=activeTopic.question;document.getElementById("answers").innerHTML=activeTopic.answers.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");document.getElementById("feedback").textContent="Профессор Котока: внимательно прочитай объяснение и выбери ответ!";document.getElementById("lessonAction").disabled=true;document.getElementById("lessonAction").textContent="Проверить";document.getElementById("lessonAction").onclick=checkAnswer;p.scrollIntoView({behavior:"smooth",block:"start"});}
+function chooseAnswer(i){if(answerChecked)return;answerChosen=i;document.querySelectorAll(".answer").forEach((b,j)=>b.classList.toggle("selected",j===i));document.getElementById("lessonAction").disabled=false;}
+function checkAnswer(){if(!activeTopic)return;if(!answerChecked){answerChecked=true;let buttons=[...document.querySelectorAll("#answers .answer")];buttons[activeTopic.correct].classList.add("correct");if(answerChosen===activeTopic.correct){state.xp+=10;state.coins+=2;document.getElementById("feedback").textContent="✨ Верно! Профессор Котока гордится тобой. "+activeTopic.why;markStudy();}else{buttons[answerChosen].classList.add("wrong");document.getElementById("feedback").textContent="Почти! Давай запомним: "+activeTopic.why;}document.getElementById("lessonProgress").style.width="100%";document.getElementById("lessonAction").textContent="Завершить урок";persist();renderStats();return;}let key=allTopicKey(activeTopic);if(!state.completed.includes(key))state.completed.push(key);persist();document.getElementById("lessonTitle").textContent="Урок завершён! 🎉";document.getElementById("lessonExplain").textContent="Профессор Котока: отличная работа! Ты можешь повторить тему или выбрать следующую.";document.getElementById("lessonExample").textContent="Награда: "+(answerChosen===activeTopic.correct?"10 XP и 2 монеты за правильный ответ.":"Тема добавлена в пройденные. Попробуй ещё раз, чтобы закрепить знания.");document.getElementById("question").textContent="Продолжай исследовать мир знаний!";document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="";document.getElementById("lessonAction").textContent="Закрыть урок";document.getElementById("lessonAction").onclick=closeLesson;render();}
+function closeLesson(){document.getElementById("lessonPanel").classList.remove("active");activeTopic=null;document.getElementById("lessonAction").onclick=checkAnswer;}
+function renderFlashcards(){let sample=(TOPIC_BANK[selectedSubject]||[]).slice(0,2);document.getElementById("flashcards").innerHTML=sample.map((x,i)=>`<button class="flashcard" onclick="this.querySelector('small').textContent=this.dataset.back" data-back="${x[1].replace(/"/g,"&quot;")}"><b>${x[0]}</b><small>Нажми, чтобы увидеть объяснение</small></button>`).join("");}
+function startExam(){let topics=topicsFor(selectedSubject);let questions=topics.map(t=>({q:t.question,a:t.answers,correct:t.correct,why:t.why}));let score=0,idx=0;function ask(){if(idx>=questions.length){document.getElementById("examResult").textContent=`Тренировка завершена: ${score} из ${questions.length} правильных ответов. ${score===questions.length?"Прекрасно!":"Повтори темы и попробуй снова."}`;return;}let q=questions[idx],choice=prompt(`Вопрос ${idx+1}/${questions.length}\n${q.q}\n\n${q.a.map((a,i)=>(i+1)+". "+a).join("\n")}\n\nВведи номер ответа:`);if(choice===null){document.getElementById("examResult").textContent="Тренировка остановлена.";return;}let n=Number(choice)-1;if(n===q.correct){score++;}idx++;ask();}document.getElementById("examResult").textContent="Тренировка началась…";ask();}
+function renderStats(){document.getElementById("statXP").textContent=state.xp;document.getElementById("statLessons").textContent=state.completed.length;document.getElementById("statTopics").textContent=state.completed.length;document.getElementById("statStreak").textContent=state.streak;}
+function renderAchievements(){let defs=[["🌱","Первый шаг","Пройди первый урок",state.completed.length>=1],["⭐","Набираем опыт","Заработай 50 XP",state.xp>=50],["📚","Любознательный","Пройди 5 тем",state.completed.length>=5],["🔥","Учебная серия","Занимайся два дня подряд",state.streak>=2],["🏆","Мастер знаний","Заработай 250 XP",state.xp>=250]];document.getElementById("achievements").innerHTML=defs.map(d=>`<div class="achievement"><span>${d[0]}</span><div><b>${d[1]}</b><small>${d[2]} · ${d[3]?"Получено":"Ещё впереди"}</small></div></div>`).join("");}
+function renderProfile(){document.getElementById("profileInfo").textContent=account?`${account.name} · ${account.email} · Почта подтверждена в этой демоверсии`:"Ты пока не вошёл в аккаунт. Можно продолжать обучение и сохранять прогресс на этом устройстве.";document.getElementById("accountButton").textContent=account?"🐱":"👤";}
+function navigate(id){let el=id==="top"?document.querySelector("main"):document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-item").forEach((b,i)=>b.classList.toggle("active",(id==="top"&&i===0)||(id==="topicList"&&i===1)||(id==="achievementsSection"&&i===2)||(id==="profileSection"&&i===3)));}
+function resetProgress(){if(!confirm("Сбросить учебный прогресс на этом устройстве?"))return;state={xp:0,streak:0,done:{},completed:[],coins:0,lastStudy:""};persist();render();toast("Прогресс сброшен");}
+function toast(s){let el=document.getElementById("toast");el.textContent=s;el.style.display="block";setTimeout(()=>el.style.display="none",2200);}
+
+// Email verification demo: code is generated and checked in this browser, not on a server.
+let pendingEmail="",pendingName="",pendingCode="",expiresAt=0,authStage="details",authMode="login";
+function setAuthMode(mode){authMode=mode;authStage="details";document.getElementById("detailsFields").style.display="block";document.getElementById("codeFields").style.display="none";document.getElementById("accountName").style.display=mode==="register"?"block":"none";document.querySelector('label[for="accountName"]').style.display=mode==="register"?"block":"none";document.getElementById("accountName").value="";document.getElementById("accountEmail").value=account?.email||"";document.getElementById("accountTitle").textContent=mode==="login"?"Войти в KokaStudy AI":"Создать аккаунт";document.getElementById("authIntro").textContent=mode==="login"?"Введи почту, чтобы получить код входа.":"Укажи имя и почту для регистрации.";document.getElementById("authAction").textContent="Отправить код";document.getElementById("authAction").onclick=handleAccount;document.getElementById("authMessage").textContent="";document.getElementById("modeLogin").style.borderColor=mode==="login"?"var(--orange)":"";document.getElementById("modeRegister").style.borderColor=mode==="register"?"var(--orange)":"";}
+function openAccount(){document.getElementById("accountModal").classList.add("show");if(account){authStage="signed";document.getElementById("accountTitle").textContent="Твой аккаунт";document.getElementById("authIntro").textContent="Вход выполнен: "+account.email;document.getElementById("modeLogin").style.display="none";document.getElementById("modeRegister").style.display="none";document.getElementById("detailsFields").style.display="block";document.getElementById("accountName").style.display="block";document.querySelector('label[for="accountName"]').style.display="block";document.getElementById("accountName").value=account.name;document.getElementById("accountName").disabled=true;document.getElementById("accountEmail").value=account.email;document.getElementById("accountEmail").disabled=true;document.getElementById("authAction").textContent="Выйти из аккаунта";document.getElementById("authAction").onclick=handleAccount;}else{document.getElementById("modeLogin").style.display="";document.getElementById("modeRegister").style.display="";document.getElementById("accountName").disabled=false;document.getElementById("accountEmail").disabled=false;setAuthMode("login");}}
+function closeAccount(){document.getElementById("accountModal").classList.remove("show");}
+async function handleAccount(){let msg=document.getElementById("authMessage"),btn=document.getElementById("authAction");if(authStage==="signed"){localStorage.removeItem("ks_account");account=null;renderProfile();document.getElementById("accountButton").textContent="👤";closeAccount();toast("Ты вышел из аккаунта");return;}if(authStage==="details"){pendingEmail=document.getElementById("accountEmail").value.trim().toLowerCase();pendingName=document.getElementById("accountName").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pendingEmail)){msg.textContent="Введи корректный адрес электронной почты.";return;}if(authMode==="register"&&!pendingName){msg.textContent="Введи имя.";return;}if(!window.emailjs){msg.textContent="EmailJS не загрузился. Проверь интернет.";return;}pendingCode=String(Math.floor(100000+Math.random()*900000));expiresAt=Date.now()+10*60*1000;btn.disabled=true;btn.textContent="Отправляем…";try{await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:pendingEmail,email:pendingEmail,user_name:pendingName||"Ученик",verification_code:pendingCode,app_name:"KokaStudy AI"});authStage="code";document.getElementById("detailsFields").style.display="none";document.getElementById("codeFields").style.display="block";document.getElementById("authIntro").textContent="Код отправлен на "+pendingEmail+". Проверь входящие и папку «Спам». Он действует 10 минут.";btn.textContent="Подтвердить код";msg.textContent="Письмо отправлено. Не сообщай код другим людям.";}catch(e){console.error(e);msg.textContent="Не удалось отправить письмо. Проверь настройки EmailJS и шаблон.";}finally{btn.disabled=false;}return;}if(authStage==="code"){if(Date.now()>expiresAt){msg.textContent="Код истёк. Закрой окно и запроси новый.";return;}if(document.getElementById("verificationCode").value.trim()!==pendingCode){msg.textContent="Неверный код. Попробуй ещё раз.";return;}if(authMode==="login"&&account&&account.email!==pendingEmail){msg.textContent="В этой демоверсии локальный профиль привязан к другому адресу.";return;}account={name:pendingName||(account?.email===pendingEmail?account.name:pendingEmail.split("@")[0]),email:pendingEmail,verified:true};localStorage.setItem("ks_account",JSON.stringify(account));authStage="signed";renderProfile();document.getElementById("authMessage").textContent="Почта подтверждена! Добро пожаловать.";btn.textContent="Готово";btn.onclick=closeAccount;document.getElementById("accountButton").textContent="🐱";}}
+document.getElementById("accountModal").addEventListener("click",e=>{if(e.target.id==="accountModal")closeAccount();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAccount();});
 render();
+renderWorldLibrary();
+document.getElementById("worldTopicModal").addEventListener("click",e=>{if(e.target.id==="worldTopicModal")closeWorldTopic();});
 </script>
-</body></html>
+</body>
+</html>
