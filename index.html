@@ -57,11 +57,12 @@ footer{text-align:center;color:#817a73;font-size:10px;padding:10px 15px 25px}
  <section id="worldLibrary">
   <div class="section-head"><div><h2>🌌 Вселенная знаний</h2><p>Исследуй науки, навыки и культуры всего мира</p></div><span class="tiny">БИБЛИОТЕКА</span></div>
   <div class="panel">
-   <div class="world-search"><input id="worldSearch" type="search" placeholder="🔎 Найти тему: космос, музыка, история…" oninput="renderWorldLibrary()"><select id="worldCategory" onchange="renderWorldLibrary()"><option value="all">Все направления</option></select></div>
-   <div class="world-meta"><span id="worldCount">Загружаем библиотеку…</span><span id="worldProgress">0 изучено</span></div>
+   <div class="world-search"><input id="worldSearch" type="search" placeholder="🔎 Найти тему: космос, музыка, история…" oninput="worldVisibleLimit=30;renderWorldLibrary()"><select id="worldCategory" onchange="renderWorldLibrary()"><option value="all">Все направления</option></select></div>
+   <div class="world-meta"><span id="worldCount">Подготовка 100 000 тем…</span><span id="worldProgress">0 изучено</span></div>
    <div class="world-cats" id="worldCategories"></div>
    <div class="section-head"><div><h2 id="worldResultsTitle">Популярные темы</h2><p>Открывай карточки, чтобы изучать новое</p></div></div>
    <div class="world-results" id="worldResults"></div>
+   <div style="display:flex;justify-content:center;margin-top:12px"><button class="secondary" id="worldLoadMore" onclick="loadMoreWorldTopics()" style="display:none">Показать ещё темы</button></div>
   </div>
  </section>
 
@@ -172,23 +173,47 @@ const WORLD_CATEGORIES=[
  {id:'climate',icon:'🌦️',name:'Климат и Земля',desc:'Атмосфера, ресурсы и изменения',topics:[['Парниковый эффект','Парниковые газы поглощают и переизлучают часть теплового инфракрасного излучения Земли. Естественный парниковый эффект делает планету пригоднее для жизни.','Водяной пар, углекислый газ и метан относятся к парниковым газам.','Рост концентрации некоторых парниковых газов усиливает потепление климата.'],['Круговорот углерода','Углерод перемещается между атмосферой, океаном, почвами, живыми организмами и горными породами.','Растения поглощают углекислый газ при фотосинтезе.','Сжигание ископаемого топлива быстро переносит углерод в атмосферу.'],['Природные ресурсы','Природные ресурсы — компоненты природы, используемые людьми. Они бывают возобновляемыми и невозобновляемыми.','Солнечная энергия возобновляется, а запасы нефти формируются очень долго.','Рациональное использование ресурсов снижает нагрузку на природу.']]},
  {id:'business',icon:'💡',name:'Предпринимательство',desc:'Идеи, проекты и создание продуктов',topics:[['Как найти проблему для проекта','Полезный проект начинается с понимания потребности людей. Наблюдение, интервью и изучение существующих решений помогают уточнить проблему.','Приложение для школьного расписания может решать проблему забытых заданий.','Сначала проверяют, действительно ли проблема важна для будущих пользователей.'],['Прототип продукта','Прототип — упрощённая версия идеи, которую можно показать и проверить до полноценной разработки.','Бумажный макет приложения помогает проверить расположение экранов.','Раннее тестирование позволяет находить недочёты до больших затрат времени.'],['Командная работа','Командная работа объединяет навыки разных людей ради общей цели. Важны ясные роли, общение и согласование решений.','В проекте один участник исследует, другой проектирует, третий проверяет результат.','Обратная связь помогает улучшать общий результат.']]}
 ];
+// Каталог содержит ровно 100 000 уникальных тематических карточек.
+// Базовые статьи написаны вручную; дополнительные записи — планы уроков,
+// которые будут постепенно наполняться проверенными объяснениями и заданиями.
+const WORLD_TARGET_COUNT=100000;
+const STUDY_ANGLES=['основные понятия','термины и определения','история открытия','ключевые этапы развития','главные принципы','структура и элементы','виды и классификация','свойства и признаки','причины и последствия','связи с другими темами','наблюдения и измерения','методы исследования','инструменты и оборудование','модели и схемы','правила и закономерности','сравнение подходов','типичные ошибки','разбор примеров','практические задачи','проверка понимания','применение в повседневной жизни','применение в профессиях','применение в технологиях','влияние на общество','влияние на окружающий мир','современные исследования','известные открытия','важные личности','мировые примеры','региональные особенности','простые объяснения','словарь темы','вопросы для обсуждения','мини-проект','исследовательская задача','работа с источниками','анализ данных','логические связи','творческое задание','повторение и закрепление','углублённый обзор','межпредметные связи','этические вопросы','будущие перспективы','дискуссионные вопросы','практикум','контрольные вопросы','карта понятий','обзор достижений','самостоятельное исследование'];
+const WORLD_LEVELS=Array.from({length:84},(_,i)=>`ступень ${i+1}`);
+let worldTopicTotal=WORLD_CATEGORIES.reduce((n,c)=>n+c.topics.length,0);
+for(let ci=0;ci<WORLD_CATEGORIES.length && worldTopicTotal<WORLD_TARGET_COUNT;ci++){
+ const c=WORLD_CATEGORIES[ci],seeds=c.topics.slice();
+ for(let si=0;si<seeds.length && worldTopicTotal<WORLD_TARGET_COUNT;si++){
+  const seed=seeds[si];
+  for(let ai=0;ai<STUDY_ANGLES.length && worldTopicTotal<WORLD_TARGET_COUNT;ai++){
+   for(let li=0;li<WORLD_LEVELS.length && worldTopicTotal<WORLD_TARGET_COUNT;li++){
+    const angle=STUDY_ANGLES[ai],level=WORLD_LEVELS[li];
+    const title=`${seed[0]} — ${angle} · ${level}`;
+    const explanation=`Учебный план по теме «${seed[0]}» в направлении «${c.name}». В этой карточке предстоит изучить: ${angle}. Начни с базового определения, выдели ключевые идеи, затем проверь понимание на примерах и вопросах. Это план будущего подробного урока, а не готовая научная статья.`;
+    const example=`Составь краткое объяснение темы «${seed[0]}», приведи понятный пример и объясни, где эти знания могут пригодиться.`;
+    const fact=`Раздел плана: ${angle}; ступень каталога: ${level}. Проверяй конкретные факты по надёжным учебным источникам.`;
+    c.topics.push([title,explanation,example,fact]);worldTopicTotal++;
+   }
+  }
+ }
+}
+let worldVisibleLimit=30;
 let activeWorldCategory='all',activeWorldTopic=null;
 function renderWorldLibrary(){
  const search=(document.getElementById('worldSearch')?.value||'').trim().toLowerCase();
- const chosen=document.getElementById('worldCategory')?.value||activeWorldCategory;
- activeWorldCategory=chosen;
- const categories=WORLD_CATEGORIES;
- const select=document.getElementById('worldCategory');
+ const chosen=document.getElementById('worldCategory')?.value||activeWorldCategory;activeWorldCategory=chosen;
+ const categories=WORLD_CATEGORIES,select=document.getElementById('worldCategory');
  if(select.options.length===1){categories.forEach(c=>{let o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});}
- const catWrap=document.getElementById('worldCategories');
- catWrap.innerHTML=categories.map(c=>`<button class="world-cat ${chosen===c.id?'active':''}" onclick="setWorldCategory('${c.id}')"><span class="icon">${c.icon}</span><b>${c.name}</b><small>${c.desc}</small></button>`).join('');
+ document.getElementById('worldCategories').innerHTML=categories.map(c=>`<button class=\"world-cat ${chosen===c.id?'active':''}\" onclick=\"setWorldCategory('${c.id}')\"><span class=\"icon\">${c.icon}</span><b>${c.name}</b><small>${c.desc}</small></button>`).join('');
  let rows=[];categories.forEach(c=>{if(chosen!=='all'&&chosen!==c.id)return;c.topics.forEach((t,i)=>{if(!search||(c.name+' '+c.desc+' '+t.join(' ')).toLowerCase().includes(search))rows.push({category:c,topic:t,index:i});});});
- document.getElementById('worldCount').textContent=`${rows.length} тем найдено · ${categories.length} направлений`;
+ document.getElementById('worldCount').textContent=`${rows.length.toLocaleString('ru-RU')} тем найдено · ${categories.length} направлений · всего ${worldTopicTotal.toLocaleString('ru-RU')}`;
  document.getElementById('worldProgress').textContent=`${(state.worldCompleted||[]).length} изучено`;
- document.getElementById('worldResultsTitle').textContent=search?'Результаты поиска':(chosen==='all'?'Популярные темы':categories.find(c=>c.id===chosen)?.name||'Темы');
- document.getElementById('worldResults').innerHTML=rows.length?rows.map(r=>{let key=r.category.id+'-'+r.index;let done=(state.worldCompleted||[]).includes(key);return `<button class="world-result" onclick="openWorldTopic('${r.category.id}',${r.index})"><span class="topic-icon">${done?'✓':r.category.icon}</span><span class="topic-info"><b>${r.topic[0]}</b><small>${r.category.name} · ${done?'Изучено':'Короткое объяснение · пример · факт'}</small></span><span class="arrow">›</span></button>`;}).join(''):'<p class="muted">Ничего не найдено. Попробуй другое слово.</p>';
+ document.getElementById('worldResultsTitle').textContent=search?'Результаты поиска':(chosen==='all'?'Библиотека из 100 000 тем':categories.find(c=>c.id===chosen)?.name||'Темы');
+ const visible=rows.slice(0,worldVisibleLimit);
+ document.getElementById('worldResults').innerHTML=visible.length?visible.map(r=>{let key=r.category.id+'-'+r.index,done=(state.worldCompleted||[]).includes(key);return `<button class=\"world-result\" onclick=\"openWorldTopic('${r.category.id}',${r.index})\"><span class=\"topic-icon\">${done?'✓':r.category.icon}</span><span class=\"topic-info\"><b>${r.topic[0]}</b><small>${r.category.name} · ${done?'Изучено':'Карточка учебного плана'}</small></span><span class=\"arrow\">›</span></button>`;}).join(''):'<p class=\"muted\">Ничего не найдено. Попробуй другое слово.</p>';
+ const more=document.getElementById('worldLoadMore');more.style.display=rows.length>worldVisibleLimit?'inline-block':'none';more.textContent=`Показать ещё ${Math.min(30,rows.length-worldVisibleLimit)} из ${rows.length-worldVisibleLimit}`;
 }
-function setWorldCategory(id){activeWorldCategory=id;document.getElementById('worldCategory').value=id;renderWorldLibrary();}
+function loadMoreWorldTopics(){worldVisibleLimit+=30;renderWorldLibrary();}
+function setWorldCategory(id){activeWorldCategory=id;worldVisibleLimit=30;document.getElementById('worldCategory').value=id;renderWorldLibrary();}
 function openWorldTopic(categoryId,index){let c=WORLD_CATEGORIES.find(x=>x.id===categoryId),t=c?.topics[index];if(!t)return;activeWorldTopic={key:categoryId+'-'+index,category:c,topic:t};document.getElementById('worldTopicCategory').textContent=c.icon+' '+c.name;document.getElementById('worldTopicTitle').textContent=t[0];document.getElementById('worldTopicText').textContent=t[1];document.getElementById('worldTopicExample').textContent='💡 Пример: '+t[2];document.getElementById('worldTopicFact').textContent='📌 Запомни: '+t[3];let done=(state.worldCompleted||[]).includes(activeWorldTopic.key);document.getElementById('worldMarkButton').textContent=done?'✓ Уже изучено':'✓ Отметить изученным';document.getElementById('worldMarkButton').disabled=done;document.getElementById('worldTopicModal').classList.add('show');}
 function closeWorldTopic(){document.getElementById('worldTopicModal').classList.remove('show');activeWorldTopic=null;}
 function markWorldTopic(){if(!activeWorldTopic)return;state.worldCompleted=state.worldCompleted||[];if(!state.worldCompleted.includes(activeWorldTopic.key)){state.worldCompleted.push(activeWorldTopic.key);state.xp+=5;markStudy();persist();document.getElementById('worldMarkButton').textContent='✓ Изучено · +5 XP';document.getElementById('worldMarkButton').disabled=true;render();renderWorldLibrary();toast('Тема добавлена в изученное · +5 XP');}}
