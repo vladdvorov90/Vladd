@@ -27,7 +27,6 @@
         box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;}
   .q{font-size:20px;text-align:center;margin:10px 0;min-height:28px;}
   .meta{font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px;}
-  .rule{background:#ffe066;border-radius:4px;padding:0 2px;}
   .progress{font-size:12px;color:#666;text-align:center;margin-top:6px;}
   .hidden{display:none!important;}
   .userbar{display:flex;justify-content:space-between;align-items:center;
@@ -38,18 +37,18 @@
   .subjects button{padding:9px 12px;border:none;border-radius:10px;background:#e7ecff;
                    color:#1c2333;font-size:13px;cursor:pointer;}
   .subjects button.active{background:var(--accent);color:#fff;}
-  .auth{max-width:380px;margin:60px auto;background:var(--card);border-radius:16px;
+  .auth{max-width:380px;margin:40px auto;background:var(--card);border-radius:16px;
         padding:24px;box-shadow:0 6px 22px rgba(0,0,0,.08);}
   .auth h2{font-size:20px;text-align:center;margin:0 0 8px;}
   .auth p{font-size:13px;color:#666;text-align:center;margin:0 0 16px;}
   .auth input{margin-bottom:10px;}
   .auth button{width:100%;padding:12px;font-size:16px;margin-bottom:8px;}
-  .err-txt{color:var(--err);font-size:13px;text-align:center;margin-top:8px;min-height:18px;}
+  .err-txt{color:var(--err);font-size:12px;text-align:center;margin-top:8px;min-height:18px;word-break:break-word;}
 </style>
 </head>
 <body>
 
-<!-- ========== ЭКРАН ВХОДА (email + код) ========== -->
+<!-- ========== ЭКРАН ВХОДА ========== -->
 <div id="authScreen" class="auth">
   <h2>🐱 Вход в учебник</h2>
   <p id="authHint">Введите почту — пришлём код подтверждения</p>
@@ -110,13 +109,12 @@
 
 <script>
 /* ===================== НАСТРОЙКИ EMAILJS ===================== */
-const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";     // ← вписать свой
-const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";     // ← вписать свой
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";    // ← вписать свой
-const EMAILJS_READY = EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY";
+const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
+const EMAILJS_SERVICE_ID  = "service_KokaLingo";
+const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
 
-if (typeof emailjs !== "undefined" && EMAILJS_READY) {
-  emailjs.init(EMAILJS_PUBLIC_KEY);
+if (typeof emailjs !== "undefined") {
+  try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e) { console.error(e); }
 }
 
 /* ===================== УТИЛИТЫ ===================== */
@@ -137,7 +135,6 @@ function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
 function getCurrentUser(){ return localStorage.getItem(CUR_KEY) || ""; }
 function setCurrentUser(name){ localStorage.setItem(CUR_KEY, name); }
 
-/* Прогресс под ключом с email пользователя */
 let data = { topics:{}, srs:{} };
 
 function loadProgress(){
@@ -159,10 +156,7 @@ const recordAnswer=(id,ok)=>{const t=data.topics[id]||(data.topics[id]={stats:{}
 const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
 const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
 
-/* ===================== АВТОРИЗАЦИЯ (email + код) ===================== */
-const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
-const EMAILJS_SERVICE_ID  = "service_KokaLingo";
-const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
+/* ===================== АВТОРИЗАЦИЯ ===================== */
 const authScreen = document.getElementById("authScreen");
 const appScreen = document.getElementById("appScreen");
 const emailStep = document.getElementById("emailStep");
@@ -199,25 +193,28 @@ async function sendCode() {
 
   sendCodeBtn.disabled = true;
   sendCodeBtn.textContent = "Отправляем...";
+  showErr("Отправка кода...");
 
   try {
-    if (!EMAILJS_READY || typeof emailjs === "undefined") {
-      alert("ТЕСТ-РЕЖИМ (EmailJS не настроен)\n\nКод: " + code);
-    } else {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email: email,
-        message: "Ваш код подтверждения для входа в Учебник с котом: " + code + "\n\nКод действует 10 минут.",
-        code: code,
-      });
-    }
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: email,
+      email: email,
+      code: code,
+      passcode: code,
+      message: "Ваш код подтверждения для входа в Учебник с котом: " + code + "\n\nКод действует 10 минут.",
+      time: "10 минут"
+    });
+
+    showErr("");
     codeEmail.textContent = email;
     emailStep.classList.add("hidden");
     codeStep.classList.remove("hidden");
     codeInput.value = "";
     codeInput.focus();
   } catch (e) {
-    console.error(e);
-    showErr("Ошибка отправки: " + (e?.text || e?.message || "проверьте настройки EmailJS"));
+    console.error("EMAILJS ERROR:", e);
+    const msg = e?.text || e?.message || (typeof e === "string" ? e : JSON.stringify(e));
+    showErr("Ошибка отправки: " + msg);
   } finally {
     sendCodeBtn.disabled = false;
     sendCodeBtn.textContent = "Получить код";
@@ -291,6 +288,7 @@ function initVoices(){
   const voices=speechSynthesis.getVoices();
   if(!voices.length) return;
   const sel=document.getElementById("voiceSel");
+  if(!sel) return;
   sel.innerHTML="";
   voices.forEach(v=>{
     const o=document.createElement("option");
@@ -316,9 +314,10 @@ function say(text,lang){
   if(currentVoice)u.voice=currentVoice;
   u.lang=lang||currentVoice?.lang||"ru-RU";
   u.rate=1.0; u.pitch=1.15;
-  document.getElementById("cat").classList.add("talking");
-  u.onend=()=>document.getElementById("cat").classList.remove("talking");
-  u.onerror=()=>document.getElementById("cat").classList.remove("talking");
+  const cat=document.getElementById("cat");
+  if(cat) cat.classList.add("talking");
+  u.onend=()=>cat&&cat.classList.remove("talking");
+  u.onerror=()=>cat&&cat.classList.remove("talking");
   speechSynthesis.speak(u);
 }
 
@@ -332,7 +331,7 @@ const PHRASES={
 };
 let lastSpoke=0;
 const pick=t=>{const a=PHRASES[t]||[];return a[rand(0,a.length-1)];};
-const setBubble=t=>document.getElementById("bubble").textContent=t;
+const setBubble=t=>{const el=document.getElementById("bubble"); if(el) el.textContent=t;};
 function react(type,opts={}){
   const now=Date.now();
   if(type==="correct"&&opts.fast&&now-lastSpoke<800)return;
@@ -383,7 +382,7 @@ function vocabTask(w,t,lang,task){
 for(const[w,t]of EN_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("english","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"en",task));
 for(const[w,t]of DE_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("german","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"de",task));
 
-/* --- Математика --- */
+/* --- Математика (школьная) --- */
 const addSub=(maxA,maxB,op)=>()=>{let a=rand(1,maxA),b=rand(1,maxB);if(op==="-"){if(a<b)[a,b]=[b,a];}const ans=op==="+"?a+b:a-b;return{prompt:`${a} ${op} ${b} = ?`,answer:String(ans),explain:`${a} ${op} ${b} = ${ans}`};};
 const mulGen=(maxA,maxB)=>()=>{const a=rand(2,maxA),b=rand(2,maxB);return{prompt:`${a} × ${b} = ?`,answer:String(a*b),explain:`${a} × ${b} = ${a*b}`};};
 const divGen=(maxB)=>()=>{const b=rand(2,maxB),ans=rand(2,9),a=b*ans;return{prompt:`${a} ÷ ${b} = ?`,answer:String(ans),explain:`${b} × ${ans} = ${a}`};};
