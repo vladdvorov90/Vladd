@@ -1,633 +1,76 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Учебник с котом</title>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>KokaStudy AI — Учись. Играй. Развивайся.</title>
 <style>
-  :root{--bg:#f6f8ff;--card:#fff;--accent:#7c3aed;--ok:#2f9e44;--err:#e03131;}
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-       background:var(--bg);color:#1c2333;padding:14px;max-width:760px;margin:0 auto;}
-  h1{font-size:18px;text-align:center;margin:6px 0;}
-  .cat{font-size:64px;text-align:center;transition:transform .2s;}
-  .cat.talking{animation:b .5s infinite alternate;}
-  @keyframes b{from{transform:scale(1)}to{transform:scale(1.12)}}
-  .bubble{background:var(--card);border-radius:14px;padding:10px 14px;
-          box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;min-height:40px;font-size:15px;}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
-  .row>*{flex:1;min-width:120px;}
-  select,input{padding:10px;border-radius:10px;border:1px solid #d1d5db;font-size:14px;width:100%;}
-  button{padding:10px 14px;border:none;border-radius:10px;background:var(--accent);
-         color:#fff;font-size:14px;cursor:pointer;}
-  button.sec{background:#eef1ff;color:#1c2333;}
-  button:disabled{opacity:.5;}
-  .card{background:var(--card);border-radius:14px;padding:14px;
-        box-shadow:0 4px 14px rgba(0,0,0,.07);margin-bottom:10px;}
-  .q{font-size:20px;text-align:center;margin:10px 0;min-height:28px;}
-  .meta{font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px;}
-  .progress{font-size:12px;color:#666;text-align:center;margin-top:6px;}
-  .hidden{display:none!important;}
-  .userbar{display:flex;justify-content:space-between;align-items:center;
-           background:var(--card);border-radius:10px;padding:8px 12px;
-           margin-bottom:10px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
-  .userbar b{color:var(--accent);}
-  .subjects{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;}
-  .subjects button{padding:9px 12px;border:none;border-radius:10px;background:#e7ecff;
-                   color:#1c2333;font-size:13px;cursor:pointer;}
-  .subjects button.active{background:var(--accent);color:#fff;}
-  .auth{max-width:380px;margin:40px auto;background:var(--card);border-radius:16px;
-        padding:24px;box-shadow:0 6px 22px rgba(0,0,0,.08);}
-  .auth h2{font-size:20px;text-align:center;margin:0 0 8px;}
-  .auth p{font-size:13px;color:#666;text-align:center;margin:0 0 16px;}
-  .auth input{margin-bottom:10px;}
-  .auth button{width:100%;padding:12px;font-size:16px;margin-bottom:8px;}
-  .err-txt{color:var(--err);font-size:12px;text-align:center;margin-top:8px;min-height:18px;word-break:break-word;}
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--orange:#ff8a24;--orange2:#ffad59;--text:#f7f4ef;--muted:#aaa39b;--green:#65c98b;--line:#333}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#38200f 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#111e;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px}
+.top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:-.5px;font-size:19px}.brand span{color:var(--orange)}.stats{display:flex;gap:8px}.pill{background:var(--panel2);border:1px solid var(--line);border-radius:30px;padding:7px 10px;font-size:13px;font-weight:750}
+main{max-width:980px;margin:auto;padding:22px 16px 90px}.hero{background:linear-gradient(125deg,#332012,#1d1b19 65%);border:1px solid #593719;border-radius:24px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.05;margin:0 0 9px}.hero p{color:#d7c8ba;margin:0;max-width:510px}.mascot{font-size:64px;filter:drop-shadow(0 7px 12px #0008)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 13px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.course{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.2s}.course:hover{border-color:#a65b22;transform:translateY(-2px)}.course-top{display:flex;justify-content:space-between;align-items:center}.emoji{font-size:30px}.tag{font-size:11px;color:var(--orange2);background:#482a16;padding:5px 8px;border-radius:20px}.course h3{margin:12px 0 5px}.course p{margin:0;color:var(--muted);font-size:13px;min-height:36px}.progress{height:7px;background:#373737;border-radius:10px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffc078);width:0%}.course-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+button{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:13px;padding:12px 16px;background:var(--orange);color:#211307;transition:.15s}button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#303030;color:var(--text);border:1px solid #444}.small{padding:9px 12px;font-size:13px}.lesson-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px}.lesson-panel.active{display:block}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.question{font-size:23px;font-weight:850;margin:23px 0 7px}.subq{color:var(--muted);margin-bottom:18px}.answers{display:grid;gap:10px}.answer{background:#262626;color:var(--text);border:1px solid #444;text-align:left;border-radius:14px;padding:14px}.answer.selected{border-color:var(--orange);background:#392514}.answer.correct{border-color:var(--green);background:#173526}.answer.wrong{border-color:#e16b62;background:#3b211f}.feedback{min-height:25px;margin:14px 0;color:var(--muted);font-weight:650}.lesson-actions{display:flex;justify-content:space-between;gap:10px;align-items:center}.path{display:flex;gap:8px;flex-wrap:wrap}.path span{background:#282828;border:1px solid #3c3c3c;padding:8px 11px;border-radius:12px;font-size:12px}.note{border:1px solid #45403a;background:#211f1c;color:#c9c0b6;padding:13px;border-radius:14px;font-size:13px;line-height:1.5;margin-top:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f7f4ef;color:#18120c;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:10}
+footer{max-width:980px;margin:auto;padding:0 16px 28px;color:#817a73;font-size:12px;text-align:center}
+@media(max-width:520px){.hero{padding:18px}.mascot{font-size:48px}.stats .pill{font-size:11px;padding:6px 8px}.lesson-panel{padding:15px}.question{font-size:20px}}
 </style>
 </head>
 <body>
-
-<!-- ========== ЭКРАН ВХОДА ========== -->
-<div id="authScreen" class="auth">
-  <h2>🐱 Вход в учебник</h2>
-  <p id="authHint">Введите почту — пришлём код подтверждения</p>
-
-  <div id="emailStep">
-    <input id="loginEmail" placeholder="your@email.com" type="email" autocomplete="email"/>
-    <button id="sendCodeBtn">Получить код</button>
-  </div>
-
-  <div id="codeStep" class="hidden">
-    <p style="color:#2f9e44;font-size:13px;text-align:center;margin:0 0 8px;">
-      Код отправлен на <b id="codeEmail"></b>
-    </p>
-    <input id="codeInput" placeholder="6-значный код" inputmode="numeric" maxlength="6" autocomplete="one-time-code"/>
-    <button id="verifyBtn">Подтвердить</button>
-    <button class="sec" id="resendBtn">Отправить ещё раз</button>
-    <button class="sec" id="changeEmailBtn">Изменить почту</button>
-  </div>
-
-  <div class="err-txt" id="authErr"></div>
-</div>
-
-<!-- ========== ГЛАВНЫЙ ЭКРАН ========== -->
-<div id="appScreen" class="hidden">
-  <div class="userbar">
-    <span>👤 Ученик: <b id="curUser"></b></span>
-    <button class="sec" id="logoutBtn" style="padding:6px 10px;font-size:12px;">Сменить</button>
-  </div>
-
-  <h1>🐱 Учебник с котом</h1>
-
-  <div class="row"><select id="voiceSel" title="Голос кота"></select></div>
-
-  <div class="subjects" id="subjects"></div>
-
-  <div class="row">
-    <select id="catSel"></select>
-    <select id="topicSel"></select>
-  </div>
-  <div class="row">
-    <button id="randomBtn" class="sec">🎲 Случайная тема</button>
-    <button id="startBtn">Начать</button>
-  </div>
-
-  <div class="cat" id="cat">🐱</div>
-  <div class="bubble" id="bubble">Привет! Выбери предмет, тему или нажми «Случайная тема».</div>
-
-  <div class="card">
-    <div class="meta" id="meta"></div>
-    <div class="q" id="question">—</div>
-    <div id="controls"></div>
-  </div>
-
-  <div class="progress" id="progress"></div>
-  <div class="progress" id="weak"></div>
-  <div class="progress" id="totalInfo"></div>
-</div>
-
+<header><div class="top"><div class="brand">☕ Koka<span>Study</span> AI</div><div class="stats"><div class="pill">⭐ <b id="xp">0</b> XP</div><div class="pill">🔥 <b id="streak">0</b></div></div></div></header>
+<main>
+<section class="hero"><div><h1>Учись. Играй.<br><span style="color:var(--orange)">Развивайся.</span></h1><p>Небольшие уроки каждый день — большие знания со временем. Выбери направление и начни!</p></div><div class="mascot" aria-label="Кофейный робот">🤖</div></section>
+<div class="section-head"><div><h2>Твои направления</h2><div class="muted">Выбери курс для первого занятия</div></div><div class="muted">6 курсов</div></div>
+<section class="grid" id="courses"></section>
+<section class="lesson-panel" id="lesson">
+ <div class="lesson-top"><div><div class="muted" id="lessonCourse">Урок</div><b id="stepLabel">Задание 1 из 3</b></div><button class="secondary small" onclick="closeLesson()">✕ Закрыть</button></div>
+ <div class="progress"><span id="lessonProgress"></span></div>
+ <div class="question" id="question"></div><div class="subq" id="subq"></div>
+ <div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="lesson-actions"><span class="muted" id="lessonHint">Выбери один ответ</span><button id="nextBtn" disabled onclick="nextQuestion()">Проверить</button></div>
+</section>
+<div class="section-head"><div><h2>Твой учебный путь</h2><div class="muted">Прогресс сохраняется на этом устройстве</div></div></div>
+<div class="path"><span>🌱 Начало пути</span><span>📘 Первые знания</span><span>🏅 Уверенный ученик</span><span>🚀 Мастер</span></div>
+<div class="note">Это первая демонстрационная версия KokaStudy AI. В ней уже работают курсы, задания, проверка ответов и сохранение XP. Пока это не подключённая нейросеть: объяснения и вопросы подготовлены заранее. Новые уроки и ИИ-репетитора добавим на следующих этапах.</div>
+</main>
+<footer>KokaStudy AI · Учебный прототип · Версия 0.1</footer>
+<div class="toast" id="toast"></div>
 <script>
-/* ===================== НАСТРОЙКИ EMAILJS ===================== */
-const EMAILJS_PUBLIC_KEY  = "w1RJ6HZFqkFdmFcWX";
-const EMAILJS_SERVICE_ID = "primary_service";
-const EMAILJS_TEMPLATE_ID = "template_0vo4srn";
-
-if (typeof emailjs !== "undefined") {
-  try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e) { console.error(e); }
-}
-
-/* ===================== УТИЛИТЫ ===================== */
-const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const norm=s=>(s||"").toString().toLowerCase().trim()
-  .replace(/ё/g,"е").replace(/[.,!?;:«»"']/g,"").replace(/\s+/g," ");
-const normWord=s=>(s||"").toString().toLowerCase().trim().replace(/[\s\-]/g,"");
-
-/* ===================== АККАУНТЫ ===================== */
-const USERS_KEY="edu-users";
-const CUR_KEY="edu-current-user";
-
-function getUsers(){
-  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
-  catch { return {}; }
-}
-function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
-function getCurrentUser(){ return localStorage.getItem(CUR_KEY) || ""; }
-function setCurrentUser(name){ localStorage.setItem(CUR_KEY, name); }
-
-let data = { topics:{}, srs:{} };
-
-function loadProgress(){
-  const u=getCurrentUser();
-  if(!u) return;
-  try {
-    data = JSON.parse(localStorage.getItem("edu-progress-"+u)) || {topics:{},srs:{}};
-  } catch { data={topics:{},srs:{}}; }
-}
-function save(){
-  const u=getCurrentUser();
-  if(!u) return;
-  localStorage.setItem("edu-progress-"+u, JSON.stringify(data));
-}
-
-const getDifficulty=id=>data.topics[id]?.difficulty??2;
-const setDifficulty=(id,d)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.difficulty=Math.max(1,Math.min(5,d));save();};
-const recordAnswer=(id,ok)=>{const t=data.topics[id]||(data.topics[id]={stats:{}});t.stats.total=(t.stats.total||0)+1;t.stats.correct=(t.stats.correct||0)+(ok?1:0);save();};
-const getStats=id=>data.topics[id]?.stats||{total:0,correct:0};
-const getWeakTopics=()=>Object.entries(data.topics).filter(([,t])=>{const s=t.stats||{};return(s.total||0)>=5&&((s.correct||0)/s.total)<0.7;}).map(([id])=>id);
-
-/* ===================== АВТОРИЗАЦИЯ ===================== */
-const authScreen = document.getElementById("authScreen");
-const appScreen = document.getElementById("appScreen");
-const emailStep = document.getElementById("emailStep");
-const codeStep = document.getElementById("codeStep");
-const loginEmail = document.getElementById("loginEmail");
-const sendCodeBtn = document.getElementById("sendCodeBtn");
-const codeInput = document.getElementById("codeInput");
-const verifyBtn = document.getElementById("verifyBtn");
-const resendBtn = document.getElementById("resendBtn");
-const changeEmailBtn = document.getElementById("changeEmailBtn");
-const authErr = document.getElementById("authErr");
-const codeEmail = document.getElementById("codeEmail");
-
-let pendingCode = null;
-let pendingEmail = null;
-let pendingExpiry = 0;
-
-function genCode() {
-  const arr = new Uint32Array(1);
-  crypto.getRandomValues(arr);
-  return String(100000 + (arr[0] % 900000));
-}
-function showErr(t) { authErr.textContent = t || ""; }
-
-async function sendCode() {
-  const email = loginEmail.value.trim().toLowerCase();
-  showErr("");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr("Введите корректный email"); return; }
-
-  const code = genCode();
-  pendingCode = code;
-  pendingEmail = email;
-  pendingExpiry = Date.now() + 10 * 60 * 1000;
-
-  sendCodeBtn.disabled = true;
-  sendCodeBtn.textContent = "Отправляем...";
-  showErr("Отправка кода...");
-
-  try {
-    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-      to_email: email,
-      email: email,
-      code: code,
-      passcode: code,
-      message: "Ваш код подтверждения для входа в Учебник с котом: " + code + "\n\nКод действует 10 минут.",
-      time: "10 минут"
-    });
-
-    showErr("");
-    codeEmail.textContent = email;
-    emailStep.classList.add("hidden");
-    codeStep.classList.remove("hidden");
-    codeInput.value = "";
-    codeInput.focus();
-  } catch (e) {
-    console.error("EMAILJS ERROR:", e);
-    const msg = e?.text || e?.message || (typeof e === "string" ? e : JSON.stringify(e));
-    showErr("Ошибка отправки: " + msg);
-  } finally {
-    sendCodeBtn.disabled = false;
-    sendCodeBtn.textContent = "Получить код";
-  }
-}
-
-function verifyCode() {
-  showErr("");
-  const code = codeInput.value.trim().replace(/\s/g, "");
-  if (!pendingCode) { showErr("Сначала запросите код"); return; }
-  if (Date.now() > pendingExpiry) { showErr("Код устарел. Запросите новый."); return; }
-  if (code.length !== 6 || !/^\d+$/.test(code)) { showErr("Код — 6 цифр"); return; }
-  if (code !== pendingCode) { showErr("Неверный код"); return; }
-
-  const users = getUsers();
-  if (!users[pendingEmail]) {
-    users[pendingEmail] = { created: Date.now(), email: pendingEmail };
-    saveUsers(users);
-  }
-  setCurrentUser(pendingEmail);
-  loadProgress();
-  showApp();
-
-  pendingCode = null; pendingEmail = null; pendingExpiry = 0;
-  codeInput.value = ""; loginEmail.value = "";
-  codeStep.classList.add("hidden");
-  emailStep.classList.remove("hidden");
-}
-
-sendCodeBtn.onclick = sendCode;
-verifyBtn.onclick = verifyCode;
-resendBtn.onclick = sendCode;
-changeEmailBtn.onclick = () => {
-  pendingCode = null; pendingEmail = null;
-  codeStep.classList.add("hidden");
-  emailStep.classList.remove("hidden");
-  showErr("");
-};
-
-loginEmail.addEventListener("keydown", e => { if (e.key === "Enter") sendCode(); });
-codeInput.addEventListener("keydown", e => { if (e.key === "Enter") verifyCode(); });
-codeInput.addEventListener("input", () => {
-  codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
-});
-
-document.getElementById("logoutBtn").onclick = () => {
-  setCurrentUser("");
-  appScreen.classList.add("hidden");
-  authScreen.classList.remove("hidden");
-  pendingCode = null; pendingEmail = null;
-  codeInput.value = "";
-  codeStep.classList.add("hidden");
-  emailStep.classList.remove("hidden");
-  showErr("");
-};
-
-function showApp() {
-  authScreen.classList.add("hidden");
-  appScreen.classList.remove("hidden");
-  document.getElementById("curUser").textContent = getCurrentUser();
-  initVoices();
-  if (!currentSubject) {
-    document.querySelector('[data-subj="english"]')?.click();
-  }
-}
-
-/* ===================== ГОЛОС ===================== */
-let currentVoice=null;
-function initVoices(){
-  if(!("speechSynthesis"in window)) return;
-  const voices=speechSynthesis.getVoices();
-  if(!voices.length) return;
-  const sel=document.getElementById("voiceSel");
-  if(!sel) return;
-  sel.innerHTML="";
-  voices.forEach(v=>{
-    const o=document.createElement("option");
-    o.value=v.name; o.textContent=`${v.name} (${v.lang})`;
-    sel.appendChild(o);
-  });
-  const ru=voices.filter(v=>/ru/i.test(v.lang));
-  const fem=ru.find(v=>/female|жен|irina|milena|alena|svetlana|elena|tatiana|katerina|amina|katya/i.test(v.name))
-        ||ru.find(v=>/google/i.test(v.name))
-        ||ru[0]||voices[0];
-  if(fem){sel.value=fem.name;currentVoice=fem;}
-  sel.onchange=()=>{currentVoice=voices.find(v=>v.name===sel.value)||null;};
-}
-if("speechSynthesis"in window){
-  speechSynthesis.onvoiceschanged=initVoices;
-  initVoices();
-}
-
-function say(text,lang){
-  if(!("speechSynthesis"in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  if(currentVoice)u.voice=currentVoice;
-  u.lang=lang||currentVoice?.lang||"ru-RU";
-  u.rate=1.0; u.pitch=1.15;
-  const cat=document.getElementById("cat");
-  if(cat) cat.classList.add("talking");
-  u.onend=()=>cat&&cat.classList.remove("talking");
-  u.onerror=()=>cat&&cat.classList.remove("talking");
-  speechSynthesis.speak(u);
-}
-
-/* ===================== КОТ ===================== */
-const PHRASES={
-  start:["Начнём!","Поехали!","Готов? Вперёд!","Я рядом."],
-  correct:["Молодец!","Отлично!","Верно!","Так держать!","Точно!"],
-  wrong:["Почти! Попробуем ещё.","Не переживай, разберёмся.","Ошибка — шаг к пониманию.","Давай подумаем вместе."],
-  finish:["Ты справился!","Отличная работа!","Урок окончен."],
-  hint:["Подсказка:","Смотри внимательнее:","Попробуй так:"]
-};
-let lastSpoke=0;
-const pick=t=>{const a=PHRASES[t]||[];return a[rand(0,a.length-1)];};
-const setBubble=t=>{const el=document.getElementById("bubble"); if(el) el.textContent=t;};
-function react(type,opts={}){
-  const now=Date.now();
-  if(type==="correct"&&opts.fast&&now-lastSpoke<800)return;
-  const text=opts.text||pick(type);lastSpoke=now;say(text);setBubble(text);return text;
-}
-
-/* ===================== ЧИСЛА ПРОПИСЬЮ ===================== */
-const EN_ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
-const EN_TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
-function enNum(n){
-  if(n<20)return EN_ONES[n];
-  if(n<100){const t=Math.floor(n/10),o=n%10;return EN_TENS[t]+(o?"-"+EN_ONES[o]:"");}
-  if(n<1000){const h=Math.floor(n/100),r=n%100;return EN_ONES[h]+" hundred"+(r?" "+enNum(r):"");}
-  const th=Math.floor(n/1000),r=n%1000;return enNum(th)+" thousand"+(r?" "+enNum(r):"");
-}
-const DE_ONES=["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
-const DE_TENS=["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
-function deNum(n){
-  if(n<20)return DE_ONES[n];
-  if(n<100){const t=Math.floor(n/10),o=n%10;if(!o)return DE_TENS[t];const ones=o===1?"ein":DE_ONES[o];return ones+"und"+DE_TENS[t];}
-  if(n<1000){const h=Math.floor(n/100),r=n%100;const hs=h===1?"ein":DE_ONES[h];return hs+"hundert"+(r?deNum(r):"");}
-  const th=Math.floor(n/1000),r=n%1000;const ts=th===1?"ein":DE_ONES[th];return ts+"tausend"+(r?deNum(r):"");
-}
-
-/* ===================== КАТАЛОГ ===================== */
-const CATALOG=[];
-const addTopic=(subject,category,title,gen,opts={})=>CATALOG.push({id:subject+":"+CATALOG.length,subject,category,title,gen,...opts});
-
-function numTask(n,word,lang,task){
-  const L=lang==="en"?"английски":"немецки";const langCode=lang==="en"?"en-US":"de-DE";
-  if(task==="fwd")return{prompt:`Как по-${L} число ${n}?`,answer:word,explain:`${n} = ${word}`};
-  if(task==="bwd")return{prompt:`Что за число: «${word}»?`,answer:String(n),explain:`${word} = ${n}`};
-  if(task==="listen")return{prompt:`Послушай и напиши число цифрами`,audio:word,lang:langCode,answer:String(n),explain:`${word} = ${n}`};
-  return{prompt:`Послушай и напиши слово`,audio:word,lang:langCode,answer:word,explain:`${n} = ${word}`};
-}
-for(let n=1;n<=2000;n++){const w=enNum(n);for(const t of["fwd","bwd","listen","spell"])addTopic("english","Числа",`${n} • ${t}`,()=>numTask(n,w,"en",t));}
-for(let n=1;n<=400;n++){const w=deNum(n);for(const t of["fwd","bwd","listen","spell"])addTopic("german","Числа",`${n} • ${t}`,()=>numTask(n,w,"de",t));}
-
-const EN_VOCAB=[["cat","кошка"],["dog","собака"],["book","книга"],["apple","яблоко"],["house","дом"],["water","вода"],["sun","солнце"],["moon","луна"],["tree","дерево"],["flower","цветок"],["car","машина"],["road","дорога"],["city","город"],["country","страна"],["people","люди"],["friend","друг"],["family","семья"],["mother","мать"],["father","отец"],["child","ребёнок"],["food","еда"],["bread","хлеб"],["milk","молоко"],["tea","чай"],["coffee","кофе"],["table","стол"],["chair","стул"],["window","окно"],["door","дверь"],["room","комната"],["school","школа"],["teacher","учитель"],["student","студент"],["lesson","урок"],["question","вопрос"],["answer","ответ"],["time","время"],["day","день"],["night","ночь"],["morning","утро"],["evening","вечер"],["year","год"],["month","месяц"],["week","неделя"],["red","красный"],["blue","синий"],["green","зелёный"],["yellow","жёлтый"],["black","чёрный"],["white","белый"],["big","большой"],["small","маленький"],["good","хороший"],["bad","плохой"],["new","новый"],["old","старый"],["run","бегать"],["go","идти"],["see","видеть"],["eat","есть"]];
-const DE_VOCAB=[["Katze","кошка"],["Hund","собака"],["Buch","книга"],["Apfel","яблоко"],["Haus","дом"],["Wasser","вода"],["Sonne","солнце"],["Mond","луна"],["Baum","дерево"],["Blume","цветок"],["Auto","машина"],["Straße","дорога"],["Stadt","город"],["Land","страна"],["Leute","люди"],["Freund","друг"],["Familie","семья"],["Mutter","мать"],["Vater","отец"],["Kind","ребёнок"],["Essen","еда"],["Brot","хлеб"],["Milch","молоко"],["Tee","чай"],["Kaffee","кофе"],["Tisch","стол"],["Stuhl","стул"],["Fenster","окно"],["Tür","дверь"],["Zimmer","комната"],["Schule","школа"],["Lehrer","учитель"],["Student","студент"],["Stunde","урок"],["Frage","вопрос"],["Antwort","ответ"],["Zeit","время"],["Tag","день"],["Nacht","ночь"],["Morgen","утро"],["Abend","вечер"],["Jahr","год"],["Monat","месяц"],["Woche","неделя"],["rot","красный"],["blau","синий"],["grün","зелёный"],["gelb","жёлтый"],["schwarz","чёрный"],["weiß","белый"],["groß","большой"],["klein","маленький"],["gut","хороший"],["schlecht","плохой"],["neu","новый"],["alt","старый"],["laufen","бегать"],["gehen","идти"],["sehen","видеть"],["essen","есть"]];
-function vocabTask(w,t,lang,task){
-  const L=lang==="en"?"английски":"немецки";const langCode=lang==="en"?"en-US":"de-DE";
-  if(task==="fwd")return{prompt:`Как переводится «${w}»?`,answer:t,explain:`${w} — ${t}`};
-  if(task==="bwd")return{prompt:`Как по-${L} «${t}»?`,answer:w,explain:`${t} — ${w}`};
-  if(task==="listen")return{prompt:`Послушай и напиши по-русски`,audio:w,lang:langCode,answer:t,explain:`${w} — ${t}`};
-  return{prompt:`Послушай и напиши слово`,audio:w,lang:langCode,answer:w,explain:`${w} — ${t}`};
-}
-for(const[w,t]of EN_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("english","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"en",task));
-for(const[w,t]of DE_VOCAB)for(const task of["fwd","bwd","listen","spell"])addTopic("german","Слова",`${w} • ${task}`,()=>vocabTask(w,t,"de",task));
-
-/* --- Математика (школьная) --- */
-const addSub=(maxA,maxB,op)=>()=>{let a=rand(1,maxA),b=rand(1,maxB);if(op==="-"){if(a<b)[a,b]=[b,a];}const ans=op==="+"?a+b:a-b;return{prompt:`${a} ${op} ${b} = ?`,answer:String(ans),explain:`${a} ${op} ${b} = ${ans}`};};
-const mulGen=(maxA,maxB)=>()=>{const a=rand(2,maxA),b=rand(2,maxB);return{prompt:`${a} × ${b} = ?`,answer:String(a*b),explain:`${a} × ${b} = ${a*b}`};};
-const divGen=(maxB)=>()=>{const b=rand(2,maxB),ans=rand(2,9),a=b*ans;return{prompt:`${a} ÷ ${b} = ?`,answer:String(ans),explain:`${b} × ${ans} = ${a}`};};
-const sqGen=()=>{const n=rand(1,15);return{prompt:`${n}² = ?`,answer:String(n*n),explain:`${n} × ${n} = ${n*n}`};};
-const cubeGen=()=>{const n=rand(1,10);return{prompt:`${n}³ = ?`,answer:String(n*n*n),explain:`${n}×${n}×${n} = ${n*n*n}`};};
-const sqrtGen=()=>{const n=rand(2,15);return{prompt:`√${n*n} = ?`,answer:String(n),explain:`${n}² = ${n*n}`};};
-const fracAddGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);if(a+b>=d){a=1;b=1;}const num=a+b;const gcd=(x,y)=>y?gcd(y,x%y):x;const g=gcd(num,d);return{prompt:`${a}/${d} + ${b}/${d} = ?`,answer:`${num/g}/${d/g}`,explain:`${a+b}/${d} = ${num/g}/${d/g}`};};
-const fracCompareGen=()=>{const d=rand(2,9);let a=rand(1,d-1),b=rand(1,d-1);while(a===b)b=rand(1,d-1);return{prompt:`Что больше: ${a}/${d} или ${b}/${d}? (> или <)`,answer:a>b?">":"<",explain:`${a}/${d} ${a>b?">":"<"} ${b}/${d}`};};
-const decAddGen=()=>{const a=rand(1,99)/10,b=rand(1,99)/10;return{prompt:`${a} + ${b} = ?`,answer:String(Math.round((a+b)*10)/10),explain:`${a} + ${b} = ${Math.round((a+b)*10)/10}`};};
-const pctGen=()=>{const p=[5,10,20,25,50][rand(0,4)],n=rand(10,200);const ans=Math.round(n*p/100);return{prompt:`${p}% от ${n} = ?`,answer:String(ans),explain:`${n} × ${p}/100 = ${ans}`};};
-const eqLinGen=()=>{const a=rand(2,9),x=rand(1,12),b=rand(1,20);return{prompt:`${a}x + ${b} = ${a*x+b}. Найди x.`,answer:String(x),explain:`${a}x = ${a*x}; x = ${x}`};};
-const eqMulGen=()=>{const a=rand(2,9),x=rand(1,12);return{prompt:`${a}x = ${a*x}. Найди x.`,answer:String(x),explain:`x = ${a*x}/${a} = ${x}`};};
-const rectAreaGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Площадь прямоугольника ${a}×${b} = ?`,answer:String(a*b),explain:`S = ${a}×${b} = ${a*b}`};};
-const rectPerGen=()=>{const a=rand(2,20),b=rand(2,20);return{prompt:`Периметр прямоугольника ${a}×${b} = ?`,answer:String(2*(a+b)),explain:`P = 2(${a}+${b}) = ${2*(a+b)}`};};
-const triAreaGen=()=>{const a=rand(2,20),h=rand(2,20);const ans=a*h/2;return{prompt:`Площадь треугольника: основание ${a}, высота ${h} = ?`,answer:String(ans),explain:`S = ${a}×${h}/2 = ${ans}`};};
-const pythGen=()=>{const tri=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25]];const[a,b,c]=tri[rand(0,tri.length-1)];return{prompt:`Катеты ${a} и ${b}. Гипотенуза = ?`,answer:String(c),explain:`c = √(${a}²+${b}²) = ${c}`};};
-const arithSeqGen=()=>{const a1=rand(1,10),d=rand(1,5),n=rand(5,15);const an=a1+(n-1)*d;return{prompt:`Арифм. прогрессия: a₁=${a1}, d=${d}. Найди a${n} = ?`,answer:String(an),explain:`a${n} = ${a1} + ${n-1}×${d} = ${an}`};};
-const roundGen=()=>{const n=rand(11,999);const to=[10,100][rand(0,1)];const ans=Math.round(n/to)*to;return{prompt:`Округли ${n} до ${to} = ?`,answer:String(ans),explain:`${n} ≈ ${ans}`};};
-const MATH_SCHOOL=[
-  ["Арифметика","Сложение до 10",addSub(10,10,"+")],
-  ["Арифметика","Сложение до 20",addSub(20,20,"+")],
-  ["Арифметика","Сложение до 50",addSub(50,50,"+")],
-  ["Арифметика","Сложение до 100",addSub(100,100,"+")],
-  ["Арифметика","Вычитание до 10",addSub(10,10,"-")],
-  ["Арифметика","Вычитание до 20",addSub(20,20,"-")],
-  ["Арифметика","Вычитание до 50",addSub(50,50,"-")],
-  ["Арифметика","Вычитание до 100",addSub(100,100,"-")],
-  ["Арифметика","Умножение 2–9",mulGen(9,9)],
-  ["Арифметика","Умножение до 20",mulGen(20,9)],
-  ["Арифметика","Деление 2–9",divGen(9)],
-  ["Арифметика","Квадраты 1–15",sqGen],
-  ["Арифметика","Кубы 1–10",cubeGen],
-  ["Арифметика","Квадратные корни",sqrtGen],
-  ["Арифметика","Округление",roundGen],
-  ["Дроби","Сложение дробей",fracAddGen],
-  ["Дроби","Сравнение дробей",fracCompareGen],
-  ["Десятичные","Сложение",decAddGen],
-  ["Проценты","Процент от числа",pctGen],
-  ["Уравнения","ax + b = c",eqLinGen],
-  ["Уравнения","ax = b",eqMulGen],
-  ["Геометрия","Площадь прямоугольника",rectAreaGen],
-  ["Геометрия","Периметр прямоугольника",rectPerGen],
-  ["Геометрия","Площадь треугольника",triAreaGen],
-  ["Геометрия","Теорема Пифагора",pythGen],
-  ["Прогрессии","Арифметическая прогрессия",arithSeqGen]
+const courses=[
+ {id:'en',icon:'🇬🇧',name:'Английский язык',desc:'Слова, простые фразы и грамматика.',level:'Начальный',questions:[
+  {q:'Как переводится слово “apple”?',sub:'Выбери правильный перевод.',a:['Яблоко','Апельсин','Банан'],ok:0,why:'Apple — это яблоко.'},
+  {q:'Выбери правильное приветствие:',sub:'Как сказать «Доброе утро»?',a:['Good night','Good morning','Goodbye'],ok:1,why:'Good morning означает «Доброе утро».'},
+  {q:'Как будет «спасибо» по-английски?',sub:'Одно из самых полезных слов.',a:['Please','Sorry','Thank you'],ok:2,why:'Thank you — «спасибо».'}]},
+ {id:'math',icon:'➗',name:'Математика',desc:'Счёт, примеры и логические задачи.',level:'Начальный',questions:[
+  {q:'Сколько будет 8 × 7?',sub:'Вспомни таблицу умножения.',a:['54','56','64'],ok:1,why:'8 × 7 = 56.'},
+  {q:'Чему равна четверть от 20?',sub:'Раздели число на четыре равные части.',a:['4','5','10'],ok:1,why:'20 ÷ 4 = 5.'},
+  {q:'Реши: 15 + 19 = ?',sub:'Сложи десятки и единицы.',a:['32','33','34'],ok:2,why:'15 + 19 = 34.'}]},
+ {id:'ru',icon:'🇷🇺',name:'Русский язык',desc:'Орфография, части речи и пунктуация.',level:'Начальный',questions:[
+  {q:'Как правильно пишется?',sub:'Выбери нормативный вариант.',a:['Калидор','Коридор','Каридор'],ok:1,why:'Правильно: коридор.'},
+  {q:'Какая часть речи обозначает действие?',sub:'Например: бежать, читать, думать.',a:['Существительное','Глагол','Прилагательное'],ok:1,why:'Глагол обозначает действие или состояние.'},
+  {q:'Сколько гласных букв в русском алфавите?',sub:'Посчитай буквы, обозначающие гласные звуки.',a:['6','10','12'],ok:1,why:'Гласных букв десять: а, е, ё, и, о, у, ы, э, ю, я.'}]},
+ {id:'world',icon:'🌍',name:'История и география',desc:'Страны, события и устройство мира.',level:'Начальный',questions:[
+  {q:'Какая планета известна как Красная планета?',sub:'Её поверхность богата оксидами железа.',a:['Венера','Марс','Юпитер'],ok:1,why:'Марс называют Красной планетой.'},
+  {q:'Какой океан самый большой?',sub:'Он занимает огромную часть Тихоокеанского региона.',a:['Атлантический','Индийский','Тихий'],ok:2,why:'Тихий океан — крупнейший на Земле.'},
+  {q:'На каком континенте находится Египет?',sub:'Большая часть страны расположена на этом материке.',a:['Африка','Европа','Южная Америка'],ok:0,why:'Египет находится в Северной Африке.'}]},
+ {id:'code',icon:'💻',name:'Программирование',desc:'Алгоритмы, логика и основы кода.',level:'Начальный',questions:[
+  {q:'Что такое алгоритм?',sub:'Подумай о последовательности действий.',a:['Набор случайных символов','Пошаговый план решения задачи','Только компьютерная игра'],ok:1,why:'Алгоритм — это конечная последовательность понятных шагов для задачи.'},
+  {q:'Для чего используют HTML?',sub:'Вспомни, из чего состоит веб-страница.',a:['Для структуры веб-страниц','Для монтажа видео','Для очистки памяти'],ok:0,why:'HTML задаёт структуру и содержание веб-страницы.'},
+  {q:'Что обычно хранит переменная?',sub:'Она помогает работать с данными.',a:['Только картинку','Значение или данные','Только звук'],ok:1,why:'Переменная — именованное место для хранения значения.'}]},
+ {id:'science',icon:'🧪',name:'Наука и окружающий мир',desc:'Природа, физика и интересные факты.',level:'Начальный',questions:[
+  {q:'Какой газ необходим человеку для дыхания?',sub:'Он содержится в воздухе.',a:['Кислород','Гелий','Водород'],ok:0,why:'Для клеточного дыхания человеку необходим кислород.'},
+  {q:'При какой температуре вода замерзает при обычном давлении?',sub:'Вспомни шкалу Цельсия.',a:['0 °C','10 °C','100 °C'],ok:0,why:'При обычном атмосферном давлении вода замерзает примерно при 0 °C.'},
+  {q:'Как называется процесс, при котором растения используют свет для создания питательных веществ?',sub:'Этот процесс помогает поддерживать жизнь на Земле.',a:['Испарение','Фотосинтез','Конденсация'],ok:1,why:'Это фотосинтез.'}]}
 ];
-for(const[c,t,g]of MATH_SCHOOL)addTopic("math",c,t,g);
-
-/* --- Высшая математика --- */
-const derivPolyGen=()=>{const n=rand(2,6),a=rand(1,5);return{prompt:`Производная от ${a}x^${n} = ?`,answer:`${a*n}x^${n-1}`,explain:`(${a}x^${n})' = ${a*n}x^${n-1}`};};
-const derivTrigGen=()=>{const f=["sin x","cos x","tan x","e^x","ln x"];const d=["cos x","−sin x","1/cos²x","e^x","1/x"];const i=rand(0,f.length-1);return{prompt:`Производная от ${f[i]} = ?`,answer:d[i],explain:`(${f[i]})' = ${d[i]}`};};
-const integrGen=()=>{const n=rand(1,6);return{prompt:`∫ x^${n} dx = ?`,answer:`x^${n+1}/${n+1} + C`,explain:`∫x^${n}dx = x^${n+1}/${n+1}+C`};};
-const det2Gen=()=>{const a=rand(1,9),b=rand(1,9),c=rand(1,9),d=rand(1,9);return{prompt:`det [[${a},${b}],[${c},${d}]] = ?`,answer:String(a*d-b*c),explain:`${a}·${d} − ${b}·${c} = ${a*d-b*c}`};};
-const vecLenGen=()=>{const a=rand(1,5),b=rand(1,5);return{prompt:`|вектор (${a},${b})| = ?`,answer:String(Math.round(Math.sqrt(a*a+b*b)*100)/100),explain:`√(${a}²+${b}²)`};};
-const combGen=()=>{const n=rand(3,9),k=rand(1,n-1);const C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);};return{prompt:`C(${n}, ${k}) = ?`,answer:String(C(n,k)),explain:`C(${n},${k}) = ${C(n,k)}`};};
-const probGen=()=>{const cases=[["Выпадет 6 на кубике","1/6"],["Выпадет чётное на кубике","1/2"],["Ровно 1 орёл из 2 монет","1/2"],["Ровно 2 орла из 2 монет","1/4"]];const[c,a]=cases[rand(0,cases.length-1)];return{prompt:`Вероятность: ${c} = ?`,answer:a,explain:`Ответ: ${a}`};};
-const limitGen=()=>{const a=rand(1,5),b=rand(1,9);return{prompt:`lim(x→${a}) (x²+${b}) = ?`,answer:String(a*a+b),explain:`Подставляем x=${a}: ${a*a+b}`};};
-const complexGen=()=>{const a=rand(1,6),b=rand(1,6);return{prompt:`|${a}+${b}i| = ?`,answer:String(Math.round(Math.sqrt(a*a+b*b)*100)/100),explain:`√(${a}²+${b}²)`};};
-const seriesGeoGen=()=>{const a=rand(1,5),q=[2,3][rand(0,1)],n=rand(2,5);const s=a*(Math.pow(q,n)-1)/(q-1);return{prompt:`Сумма геом. прогрессии: a=${a}, q=${q}, n=${n} = ?`,answer:String(s),explain:`S = ${a}(${q}^${n}−1)/(${q}−1) = ${s}`};};
-const MATH_INST=[
-  ["Производные","Многочлен",derivPolyGen],
-  ["Производные","Табличные",derivTrigGen],
-  ["Интегралы","Степень",integrGen],
-  ["Матрицы","Определитель 2×2",det2Gen],
-  ["Векторы","Длина",vecLenGen],
-  ["Комбинаторика","Сочетания",combGen],
-  ["Вероятность","Классика",probGen],
-  ["Пределы","Полином",limitGen],
-  ["Комплексные","Модуль",complexGen],
-  ["Ряды","Геометрическая сумма",seriesGeoGen]
-];
-for(const[c,t,g]of MATH_INST)addTopic("math_inst",c,t,g);
-
-/* --- Институт: Q/A банки --- */
-const QA={
-  physics:[["Формула второго закона Ньютона","F=ma"],["Единица силы в СИ","ньютон"],["Формула кинетической энергии","E=mv²/2"],["Формула потенциальной энергии","E=mgh"],["Формула импульса","p=mv"],["Формула давления","p=F/S"],["Формула плотности","ρ=m/V"],["Формула работы","A=Fs"],["Формула мощности","N=A/t"],["Закон Ома","I=U/R"],["Формула мощности тока","P=UI"],["Количество теплоты при нагреве","Q=cmΔT"],["Скорость волны","v=λf"],["Период колебаний","T=1/f"],["Формула тонкой линзы","1/F=1/d+1/f"],["Закон всемирного тяготения","F=Gm₁m₂/r²"],["Центростремительное ускорение","a=v²/r"],["Ускорение свободного падения","9.8 м/с²"],["Единица энергии в СИ","джоуль"],["Единица мощности в СИ","ватт"]],
-  chemistry:[["Формула количества вещества","n=m/M"],["Число Авогадро","6.02×10²³"],["Молярный объём газа при н.у.","22.4 л/моль"],["Формула концентрации","C=n/V"],["Формула массовой доли","w=m(в-ва)/m(р-ра)"],["pH нейтральной среды","7"],["Формула воды","H₂O"],["Формула поваренной соли","NaCl"],["Формула углекислого газа","CO₂"],["Формула серной кислоты","H₂SO₄"],["Формула аммиака","NH₃"],["Формула метана","CH₄"],["Валентность кислорода","2"],["Валентность водорода","1"],["Атомный номер углерода","6"],["Атомный номер кислорода","8"],["Атомный номер железа","26"],["Символ натрия","Na"],["Символ калия","K"],["Символ кальция","Ca"]],
-  biology:[["Основная единица жизни","клетка"],["Молекула наследственности","ДНК"],["Органоид «энергостанция»","митохондрия"],["Процесс синтеза органики на свету","фотосинтез"],["Газ, поглощаемый при фотосинтезе","CO₂"],["Газ, выделяемый при фотосинтезе","O₂"],["Число хромосом у человека","46"],["Основной пигмент крови","гемоглобин"],["Орган, качающий кровь","сердце"],["Орган дыхания у человека","лёгкие"],["Орган фильтрации крови","почки"],["Клетки для иммунитета","лейкоциты"],["Клетки для переноса кислорода","эритроциты"],["Наука о наследственности","генетика"],["Основной источник энергии клетки","АТФ"],["Органоид синтеза белка","рибосома"],["Тип деления половых клеток","мейоз"],["Тип деления соматических клеток","митоз"],["Группа крови «универсальный донор»","I (0)"],["Что изучает ботаника","растения"]],
-  history:[["Год начала Второй мировой войны","1939"],["Год окончания Второй мировой войны","1945"],["Год Октябрьской революции","1917"],["Год падения Берлинской стены","1989"],["Год открытия Америки Колумбом","1492"],["Год начала Первой мировой","1914"],["Год окончания Первой мировой","1918"],["Год распада СССР","1991"],["Год основания Санкт-Петербурга","1703"],["Год Полтавской битвы","1709"],["Год Бородинского сражения","1812"],["Год отмены крепостного права","1861"],["Год Куликовской битвы","1380"],["Год взятия Константинополя","1453"],["Год Французской революции","1789"],["Год начала Великой депрессии","1929"],["Год первого полёта в космос","1961"],["Год высадки на Луну","1969"],["Год изобретения печатного станка","1440"],["Год Декларации независимости США","1776"]],
-  philosophy:[["Автор «Государства»","Платон"],["Автор «Никомаховой этики»","Аристотель"],["Автор «Критики чистого разума»","Кант"],["Автор «Так говорил Заратустра»","Ницше"],["Автор «Левиафана»","Гоббс"],["Автор «Об общественном договоре»","Руссо"],["Автор «Бытие и время»","Хайдеггер"],["Автор «Капитала»","Маркс"],["Понятие «бытие» изучает","онтология"],["Наука о познании","гносеология"],["Наука о морали","этика"],["Наука о красоте","эстетика"],["Автор «Я мыслю, следовательно, существую»","Декарт"],["Автор «Опыт о человеческом разумении»","Локк"],["Автор «Республики»","Платон"]],
-  economics:[["Закон спроса: при росте цены спрос","падает"],["Закон предложения: при росте цены предложение","растёт"],["Формула прибыли","π=TR−TC"],["Формула выручки","TR=P×Q"],["ВВП расшифровывается","валовый внутренний продукт"],["Инфляция — это","рост общего уровня цен"],["Формула эластичности спроса","(ΔQ/Q)/(ΔP/P)"],["Центральный банк отвечает за","денежно-кредитную политику"],["Основной налог на доходы физлиц в РФ","НДФЛ"],["Ставка НДФЛ в РФ (базовая)","13%"],["Формула средних издержек","AC=TC/Q"],["Формула предельных издержек","MC=ΔTC/ΔQ"],["Рыночная структура с одним продавцом","монополия"],["Рыночная структура со многими продавцами","конкуренция"],["Функция денег «мера стоимости»","измерение ценности"]],
-  programming:[["Сложность бинарного поиска","O(log n)"],["Сложность пузырьковой сортировки","O(n²)"],["Сложность быстрой сортировки","O(n log n)"],["Структура данных LIFO","стек"],["Структура данных FIFO","очередь"],["Структура данных «ключ-значение»","хеш-таблица"],["Что делает return","возвращает значение из функции"],["Цикл с условием входа","while"],["Цикл с известным числом итераций","for"],["Рекурсия — это","вызов функцией самой себя"],["Тип данных для целых чисел в JS","number"],["Тип данных для строк в JS","string"],["Оператор строгого равенства в JS","==="],["Что выведет: console.log(2+2)","4"],["Что выведет: typeof []","object"],["HTTP-метод для получения данных","GET"],["HTTP-метод для отправки данных","POST"],["Код состояния «OK»","200"],["Код состояния «Not Found»","404"],["Код состояния «Internal Server Error»","500"]],
-  english_grammar:[["Present Simple: he ___ (go) to school","goes"],["Past Simple: I ___ (see) him yesterday","saw"],["Future Simple: I ___ (call) you","will call"],["Present Continuous: She ___ (read) now","is reading"],["Present Perfect: They ___ (finish) the task","have finished"],["Past Perfect: He ___ (leave) before I came","had left"],["Conditional I: If it rains, I ___ stay home","will"],["Conditional II: If I were you, I ___ go","would"],["Passive: The book ___ (write) in 1990","was written"],["Article: ___ sun rises in the east","The"],["Article: I have ___ cat","a"],["Article: She is ___ doctor","a"],["Plural of child","children"],["Plural of mouse","mice"],["Comparative of good","better"],["Superlative of bad","worst"],["Preposition: depend ___","on"],["Preposition: interested ___","in"],["Preposition: good ___ math","at"],["Modal: You ___ smoke here (запрет)","mustn't"],["Modal: She ___ swim very well (умеет)","can"],["Question: ___ you like tea?","Do"],["Question: Where ___ he live?","does"],["Tag: You are tired, ___?","aren't you"],["Tag: She doesn't know, ___?","does she"]],
-  german_grammar:[["Артикль: ___ Mann (муж.)","der"],["Артикль: ___ Frau (жен.)","die"],["Артикль: ___ Kind (ср.)","das"],["Винительный: ich sehe ___ Mann","den"],["Дательный: ich gebe ___ Frau das Buch","der"],["Родительный: das Buch ___ Mannes","des"],["Множественное: das Kind → ___","die Kinder"],["Множественное: der Tisch → ___","die Tische"],["Спряжение: ich ___ (gehen)","gehe"],["Спряжение: du ___ (gehen)","gehst"],["Спряжение: er ___ (gehen)","geht"],["Спряжение: wir ___ (gehen)","gehen"],["Perfekt: ich ___ gegangen","bin"],["Perfekt: ich ___ gemacht","habe"],["Präteritum: ich ___ (sein)","war"],["Präteritum: ich ___ (haben)","hatte"],["Модальный: ich ___ (können) schwimmen","kann"],["Модальный: du ___ (müssen) gehen","musst"],["Отрицание: ich habe ___ Zeit","keine"],["Предлог: ich fahre ___ Berlin","nach"],["Предлог: ich wohne ___ Berlin","in"],["Предлог: ich komme ___ Russland","aus"],["Порядок: Gestern ___ ich ins Kino","ging"],["Придаточное: ..., weil ich müde ___","bin"],["Вопрос: ___ heißt du?","Wie"]],
-  russian:[["Подлежащее: «Мама мыла раму»","мама"],["Сказуемое: «Кот пьёт молоко»","пьёт"],["Подлежащее: «Дети играют во дворе»","дети"],["Сказуемое: «Я читаю книгу»","читаю"],["Дополнение: «Мама мыла раму»","раму"],["Обстоятельство: «Дети играют во дворе»","во дворе"],["Вставь букву: ж_знь","и"],["Вставь букву: ч_до","у"],["Вставь букву: щ_ка","у"],["Вставь букву: ч_ща","а"],["Вставь букву: ш_на","и"],["Вставь букву: ж_раф","и"],["Как пишется: (жи/шы)","жи"],["Как пишется: (ча/чя)","ча"],["Как пишется: (щу/щю)","щу"],["Корень в слове «лесник»","лес"],["Приставка в слове «пришёл»","при"],["Суффикс в слове «домик»","ик"],["Окончание в слове «книга»","а"],["Сколько звуков в слове «ёж»","3"],["Сколько букв в слове «ёж»","2"],["Сколько слогов в слове «молоко»","3"],["Ударение в слове «звонит» на","и"],["Ударение в слове «торты» на","о"],["Ударение в слове «красивее» на","и"]]
-};
-for(const[subj,items]of Object.entries(QA)){
-  for(const[q,a]of items)addTopic(subj,"Теория",q,()=>({prompt:q,answer:a,explain:`Ответ: ${a}`}));
-}
-
-/* ===================== ПРЕДМЕТЫ ===================== */
-const SUBJECTS=[
-  {id:'english',name:'English'},{id:'german',name:'Deutsch'},{id:'russian',name:'Русский'},
-  {id:'math',name:'Математика'},{id:'math_inst',name:'Высшая мат.'},{id:'physics',name:'Физика'},
-  {id:'chemistry',name:'Химия'},{id:'biology',name:'Биология'},{id:'history',name:'История'},
-  {id:'philosophy',name:'Философия'},{id:'economics',name:'Экономика'},{id:'programming',name:'Программирование'}
-];
-const subjBox=document.getElementById("subjects");
-SUBJECTS.forEach(s=>{
-  const b=document.createElement("button");
-  b.dataset.subj=s.id; b.textContent=s.name;
-  b.onclick=()=>{
-    subjBox.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    currentSubject=s.id;
-    fillCategories();
-  };
-  subjBox.appendChild(b);
-});
-
-/* ===================== КАТЕГОРИИ/ТЕМЫ ===================== */
-const catSel=document.getElementById("catSel");
-const topicSel=document.getElementById("topicSel");
-let currentSubject=null;
-
-function fillCategories(){
-  const cats=[...new Set(CATALOG.filter(t=>t.subject===currentSubject).map(t=>t.category))];
-  catSel.innerHTML="";
-  cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;catSel.appendChild(o);});
-  fillTopics();
-}
-catSel.onchange=fillTopics;
-
-function fillTopics(){
-  const list=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
-  topicSel.innerHTML="";
-  const cap=list.length>400?list.slice(0,400):list;
-  cap.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.title;topicSel.appendChild(o);});
-  if(list.length>400){
-    const o=document.createElement("option");o.value="__random__";o.textContent=`🎲 Случайная из ${list.length}`;
-    topicSel.appendChild(o);
-  }
-}
-
-/* ===================== ЗАПУСК ЗАДАНИЯ ===================== */
-const questionEl=document.getElementById("question");
-const controls=document.getElementById("controls");
-const metaEl=document.getElementById("meta");
-const progressEl=document.getElementById("progress");
-const weakEl=document.getElementById("weak");
-
-function clearControls(){controls.innerHTML="";}
-
-let currentTopic=null;
-let currentCtx=null;
-
-function startTopic(topic){
-  currentTopic=topic;
-  currentCtx={topicId:topic.id,consecutiveWrong:0,consecutiveCorrect:0};
-  react("start");
-  metaEl.textContent=`${topic.subject} • ${topic.category} • ${topic.title}`;
-  const problem=topic.gen();
-  questionEl.textContent=problem.prompt;
-  clearControls();
-
-  if(problem.audio){
-    const btn=document.createElement("button");
-    btn.className="sec";btn.textContent="🔊 Озвучить";
-    btn.onclick=()=>say(problem.audio,problem.lang);
-    controls.appendChild(btn);
-    setTimeout(()=>say(problem.audio,problem.lang),600);
-  }
-
-  const inp=document.createElement("input");
-  inp.id="answer";inp.placeholder="Твой ответ";
-  controls.appendChild(inp);
-
-  const btn=document.createElement("button");
-  btn.id="submit";btn.textContent="Ответить";
-  controls.appendChild(btn);
-
-  const step={
-    prompt:problem.prompt,
-    input(){return new Promise(resolve=>{btn.onclick=()=>resolve({answer:inp.value});});},
-    check(answer){
-      let ok;
-      const a=norm(answer),b=norm(problem.answer);
-      if(problem.lang||topic.subject==="english"||topic.subject==="german"){
-        ok=normWord(answer)===normWord(problem.answer);
-      }else{
-        ok=a===b;
-      }
-      return{correct:ok,explain:ok?null:(problem.explain||`Правильно: ${problem.answer}`)};
-    }
-  };
-
-  runStep(step,currentCtx).then(()=>{
-    updateProgress(topic.subject);
-  });
-}
-
-async function runStep(step,ctx){
-  const t0=Date.now();
-  const result=await step.input();
-  const elapsed=Date.now()-t0;
-  const checked=step.check(result.answer);
-  const correct=checked.correct;
-  recordAnswer(ctx.topicId,correct);
-  if(correct)react("correct",{fast:elapsed<1200});
-  else{react("wrong");if(checked.explain)react("hint",{text:checked.explain});}
-  const d=getDifficulty(ctx.topicId);
-  if(!correct&&ctx.consecutiveWrong+1>=2){setDifficulty(ctx.topicId,d-1);ctx.consecutiveWrong=0;ctx.consecutiveCorrect=0;}
-  else if(correct&&ctx.consecutiveCorrect+1>=3){setDifficulty(ctx.topicId,d+1);ctx.consecutiveCorrect=0;ctx.consecutiveWrong=0;}
-  else{ctx.consecutiveWrong=correct?0:ctx.consecutiveWrong+1;ctx.consecutiveCorrect=correct?ctx.consecutiveCorrect+1:0;}
-  return correct;
-}
-
-function updateProgress(subject){
-  const s=getStats(currentTopic.id);
-  const pct=s.total?Math.round(s.correct/s.total*100):0;
-  progressEl.textContent=`Правильно: ${s.correct}/${s.total} (${pct}%)`;
-  const weak=getWeakTopics();
-  weakEl.textContent=weak.length?"Слабые темы: "+weak.slice(0,5).join(", "):"";
-}
-
-/* ===================== КНОПКИ ===================== */
-document.getElementById("randomBtn").onclick=()=>{
-  if(!currentSubject){react("start");return;}
-  const pool=CATALOG.filter(t=>t.subject===currentSubject);
-  const t=pool[rand(0,pool.length-1)];
-  startTopic(t);
-};
-document.getElementById("startBtn").onclick=()=>{
-  if(!currentSubject){react("start");return;}
-  const id=topicSel.value;
-  if(id==="__random__"){
-    const pool=CATALOG.filter(t=>t.subject===currentSubject&&t.category===catSel.value);
-    startTopic(pool[rand(0,pool.length-1)]);
-    return;
-  }
-  const t=CATALOG.find(x=>x.id===id);
-  if(t)startTopic(t);
-};
-
-/* ===================== СТАРТ ===================== */
-document.getElementById("totalInfo").textContent="Всего тем в каталоге: "+CATALOG.length.toLocaleString("ru");
-
-const savedUser = getCurrentUser();
-if (savedUser && getUsers()[savedUser]) {
-  loadProgress();
-  showApp();
-}
-
-setBubble("Привет! Выбери предмет, тему или нажми «Случайная тема».");
-if("speechSynthesis"in window)speechSynthesis.getVoices();
+let state={xp:Number(localStorage.getItem('ks_xp')||0),streak:Number(localStorage.getItem('ks_streak')||0),done:JSON.parse(localStorage.getItem('ks_done')||'{}')};
+let active=null,index=0,chosen=null,checked=false;
+function save(){localStorage.setItem('ks_xp',state.xp);localStorage.setItem('ks_streak',state.streak);localStorage.setItem('ks_done',JSON.stringify(state.done));}
+function render(){document.getElementById('xp').textContent=state.xp;document.getElementById('streak').textContent=state.streak;document.getElementById('courses').innerHTML=courses.map(c=>{let n=state.done[c.id]||0,p=Math.round(n/3*100);return `<article class="course"><div class="course-top"><span class="emoji">${c.icon}</span><span class="tag">${c.level}</span></div><h3>${c.name}</h3><p>${c.desc}</p><div class="progress"><span style="width:${p}%"></span></div><div class="course-foot"><span>${n}/3 заданий пройдено</span><button class="small" onclick="startLesson('${c.id}')">${n>=3?'Повторить':'Начать'}</button></div></article>`}).join('');}
+function startLesson(id){active=courses.find(c=>c.id===id);index=0;chosen=null;checked=false;document.getElementById('lesson').classList.add('active');document.getElementById('lessonCourse').textContent=active.icon+' '+active.name;showQuestion();document.getElementById('lesson').scrollIntoView({behavior:'smooth',block:'start'});}
+function showQuestion(){let q=active.questions[index];chosen=null;checked=false;document.getElementById('stepLabel').textContent=`Задание ${index+1} из ${active.questions.length}`;document.getElementById('lessonProgress').style.width=(index/active.questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('subq').textContent=q.sub;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent='Проверить';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');}
+function choose(i){if(checked)return;chosen=i;document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('nextBtn').disabled=false;}
+function nextQuestion(){let q=active.questions[index];if(!checked){checked=true;let buttons=[...document.querySelectorAll('.answer')];buttons[q.ok].classList.add('correct');if(chosen===q.ok){state.xp+=10;document.getElementById('feedback').textContent='✨ Верно! '+q.why;}else{buttons[chosen].classList.add('wrong');document.getElementById('feedback').textContent='Почти! '+q.why;}save();render();document.getElementById('nextBtn').textContent=index===2?'Завершить урок':'Дальше';return;}if(index<2){index++;showQuestion();}else{state.done[active.id]=3;state.streak=Math.max(1,state.streak);save();render();document.getElementById('lessonProgress').style.width='100%';document.getElementById('question').textContent='Урок завершён! 🎉';document.getElementById('subq').textContent='Ты сделал ещё один шаг в обучении.';document.getElementById('answers').innerHTML='<div class="note">Награда за правильные ответы уже добавлена к твоему опыту. Можешь выбрать другой курс или повторить этот урок.</div>';document.getElementById('feedback').textContent='';document.getElementById('nextBtn').textContent='Выбрать другой курс';document.getElementById('nextBtn').onclick=closeLesson;document.getElementById('nextBtn').disabled=false;}}
+function closeLesson(){document.getElementById('lesson').classList.remove('active');document.getElementById('nextBtn').onclick=nextQuestion;render();document.getElementById('courses').scrollIntoView({behavior:'smooth',block:'start'});}
+render();
 </script>
-</body>
-</html>
+</body></html>
